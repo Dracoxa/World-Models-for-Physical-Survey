@@ -211,9 +211,8 @@ def clean_latex(text: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def parse_bibtex(bib_path: Path) -> dict[str, dict[str, str]]:
+def parse_bibtex_text(text: str) -> dict[str, dict[str, str]]:
     """Parse balanced-brace BibTeX entries into a dictionary keyed by citation key."""
-    text = bib_path.read_text(encoding="utf-8")
     entries: dict[str, dict[str, str]] = {}
     i = 0
     n = len(text)
@@ -309,6 +308,14 @@ def short_authors(author_str: str) -> str:
     return f"{surname(authors[0])} et al."
 
 
+def parse_bibtex(src_dir: Path) -> dict[str, dict[str, str]]:
+    direct = src_dir / "paper" / "references.bib"
+    if direct.is_file():
+        return parse_bibtex_text(direct.read_text(encoding="utf-8"))
+    with zipfile.ZipFile(src_dir / "Overleaf-ready.zip") as zf:
+        return parse_bibtex_text(zf.read("references.bib").decode("utf-8"))
+
+
 def sync_assets(r6_dir: Path, assets_dir: Path) -> dict[str, dict[str, int]]:
     assets_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(r6_dir / "Journal-preview.pdf", assets_dir / "survey.pdf")
@@ -317,19 +324,29 @@ def sync_assets(r6_dir: Path, assets_dir: Path) -> dict[str, dict[str, int]]:
 
     dims: dict[str, dict[str, int]] = {}
     figs_src = r6_dir / "paper" / "figures"
-    for target_stem, src_name in FIGURE_MAP:
-        src_pdf = figs_src / src_name
-        dst_pdf = assets_dir / f"{target_stem}.pdf"
-        dst_png = assets_dir / f"{target_stem}.png"
-        dst_webp = assets_dir / f"{target_stem}.webp"
-        shutil.copy2(src_pdf, dst_pdf)
-        subprocess.run(
-            ["pdftoppm", "-png", "-r", "220", "-singlefile", str(dst_pdf), str(assets_dir / target_stem)],
-            check=True,
-        )
-        with Image.open(dst_png) as im:
-            dims[target_stem] = {"width": im.width, "height": im.height}
-            im.save(dst_webp, format="WEBP", quality=88, method=6)
+    overleaf_zip = r6_dir / "Overleaf-ready.zip"
+    zf = zipfile.ZipFile(overleaf_zip) if (not figs_src.is_dir() and overleaf_zip.is_file()) else None
+    try:
+        for target_stem, src_name in FIGURE_MAP:
+            dst_pdf = assets_dir / f"{target_stem}.pdf"
+            dst_png = assets_dir / f"{target_stem}.png"
+            dst_webp = assets_dir / f"{target_stem}.webp"
+            if figs_src.is_dir():
+                shutil.copy2(figs_src / src_name, dst_pdf)
+            elif zf is not None:
+                dst_pdf.write_bytes(zf.read(f"figures/{src_name}"))
+            else:
+                raise FileNotFoundError(f"Missing figure source for {src_name} in {r6_dir}")
+            subprocess.run(
+                ["pdftoppm", "-png", "-r", "220", "-singlefile", str(dst_pdf), str(assets_dir / target_stem)],
+                check=True,
+            )
+            with Image.open(dst_png) as im:
+                dims[target_stem] = {"width": im.width, "height": im.height}
+                im.save(dst_webp, format="WEBP", quality=88, method=6)
+    finally:
+        if zf is not None:
+            zf.close()
     return dims
 
 
@@ -344,7 +361,7 @@ def _read_analysis_csv(src_dir: Path, rel_name: str) -> list[dict[str, str]]:
 
 
 def build_evidence_json(src_dir: Path) -> dict:
-    bib = parse_bibtex(src_dir / "paper" / "references.bib")
+    bib = parse_bibtex(src_dir)
 
     papers_rows = _read_analysis_csv(src_dir, "papers.csv")
     comps_rows = _read_analysis_csv(src_dir, "comparisons.csv")
@@ -580,7 +597,7 @@ def main() -> None:
         "--r6",
         dest="src",
         type=Path,
-        default=Path(__file__).resolve().parents[2] / "outputs" / "WM_r9_34页候选_20261202",
+        default=Path(__file__).resolve().parents[2] / "outputs" / "WM_r9_语言精修_20261203",
     )
     args = parser.parse_args()
 

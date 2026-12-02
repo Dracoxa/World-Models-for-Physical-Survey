@@ -85,7 +85,7 @@
           <article class="finding-col">
             <span class="finding-idx">01 · Training vs. Inference</span>
             <h3>Future supervision aids learning even without deployment generation</h3>
-            <p>Across reviewed objective ablations, removing future supervision lowers policy success even when the deployed policy reads only current observations—though in moving scenes, gains can depend on whether physics advances during inference.</p>
+            <p>Across reviewed objective ablations, removing future supervision lowers policy success even when the deployed policy generates only actions from current observations and task instructions—though in moving scenes, gains can depend on whether physics advances during inference.</p>
             <div class="finding-stat">Fast-WAM Base: 91.8% vs. 83.8% · FoveaWAM (+4.3 pp native, −0.2 pp paused)</div>
           </article>
 
@@ -118,7 +118,7 @@
                 data-fig-webp="assets/figure-01.webp"
                 data-fig-pdf="assets/figure-01.pdf"
                 data-fig-w="2934" data-fig-h="1724"
-                data-fig-cap="Figure 1 (§1.2). Organization of the four-part survey. Scenes and curves are conceptual illustrations, not reported experiments; prediction quality, decision utility, and execution reliability require distinct evaluation.">Fig. 1 · Roadmap</button>
+                data-fig-cap="Figure 1 (§1.2). Four-part survey overview with schematic scenes and curves. The RoboDojo percentage (24.3%) counts observed cells with positive progress and zero completion.">Fig. 1 · Roadmap</button>
               <button type="button" class="fig-tab" data-fig-tab="2"
                 data-fig-num="2"
                 data-fig-src="assets/figure-02.png"
@@ -139,7 +139,7 @@
                 data-fig-webp="assets/figure-04.webp"
                 data-fig-pdf="assets/figure-04.pdf"
                 data-fig-w="2934" data-fig-h="1650"
-                data-fig-cap="Figure 4 (§3.3). Training and deployment information paths in Fast-WAM Base (supervision only), V-JEPA Policy (predictor-context readout), and Fast-WAM Joint (joint video–action generation).">Fig. 4 · Action Paths</button>
+                data-fig-cap="Figure 4 (§3.3). Training and deployment predictive paths in Fast-WAM Base (supervision only), V-JEPA Policy (predictor-context readout), and Fast-WAM Joint (joint video–action generation); task-instruction inputs are omitted from the schematic.">Fig. 4 · Action Paths</button>
               <button type="button" class="fig-tab" data-fig-tab="5"
                 data-fig-num="5"
                 data-fig-src="assets/figure-05.png"
@@ -172,7 +172,7 @@
               </picture>
             </a>
             <div class="fig-stage-bar">
-              <p id="active-fig-cap"><strong>Figure 1 (§1.2).</strong> Organization of the four-part survey. Scenes and curves are conceptual illustrations, not reported experiments; prediction quality, decision utility, and execution reliability require distinct evaluation.</p>
+              <p id="active-fig-cap"><strong>Figure 1 (§1.2).</strong> Four-part survey overview with schematic scenes and curves. The RoboDojo percentage (24.3%) counts observed cells with positive progress and zero completion.</p>
               <div class="fig-links">
                 <button type="button" id="active-fig-zoom">Inspect large view</button>
                 <a id="active-fig-pdf" href="assets/figure-01.pdf" target="_blank" rel="noopener">Vector PDF ↗</a>
@@ -265,7 +265,7 @@
               </div>
               <a class="mono" href="explorer.html#benchmarks">All 66 configs →</a>
             </div>
-            <p><strong>858 / 3,536</strong> cells show positive Score with 0% SR (every config affected; median <strong>13</strong>, range <strong>3–26</strong>). On <code>organize_table</code>, VPP2 scores <strong>63.17</strong> at <strong>7.33%</strong> SR; WALL-OSS matches VPP2 on Memory.</p>
+            <p><strong>858 / 3,536</strong> observed cells show positive Score with 0% SR (every config affected; median <strong>13</strong>, range <strong>3–26</strong>). On <code>organize_table</code>, VPP2 scores <strong>63.17</strong> at <strong>7.33%</strong> SR; comparing WALL-OSS-1.0-lite and VPP2 (Table 8A, 9 of 66 configs), both match on Memory while diverging on Open and Precision.</p>
             <div class="mini-bars">
               <div class="mini-bar-row">
                 <span class="mono">Memory SR</span>
@@ -308,34 +308,34 @@
         <div class="test-card-grid">
           <article class="test-card">
             <span class="badge badge-comp">Test 01 · Planning (L5)</span>
-            <h3>Candidate availability vs. scoring rule</h3>
+            <h3>Candidate scoring</h3>
             <dl class="test-dl">
               <dt>Arms &amp; controls</dt>
-              <dd>At matched physical resets, hold candidate pool, continuation policy, and budget K fixed; compare (A) uniform selection, (B) a visual-consistency score, and (C) predicted task completion on identical forecasts and context (randomize order, log rejected branches, keep K=1 reference).</dd>
+              <dd>At matched physical resets, hold candidate pool, continuation policy, and budget K fixed; compare (A) uniform selection, (B) visual consistency, and (C) predicted completion on shared forecasts and task context (report K=1 separately as a lower-budget reference). Randomize execution order, log all candidate scores, and estimate rejected candidates' outcomes in separate matched-reset trials or simulator replays (reported separately).</dd>
               <dt>Metrics &amp; decisive criterion</dt>
-              <dd>All-starts completion difference, mixed-outcome fraction, scoring latency, and predicted-vs.-realized cross-check; failing to beat uniform at acceptable latency counts against the scorer.</dd>
+              <dd>Compare observed all-starts terminal completion against equal-budget A at acceptable latency; report mixed-outcome fraction and compare forecasts with measured outcomes to distinguish forecast and valuation errors.</dd>
             </dl>
           </article>
 
           <article class="test-card">
             <span class="badge badge-comp">Test 02 · Contact Planning (L2, L4, L5)</span>
-            <h3>Predictive dynamics vs. goal geometry</h3>
+            <h3>Predictive inputs and contact cost</h3>
             <dl class="test-dl">
               <dt>Arms &amp; controls</dt>
               <dd>Train (A) visual dynamics and (B) vision–tactile dynamics with matched data and training budgets under one frozen visual encoder, visual goal cost, search budget, and replanning rule; in (C), reuse B's predictor and add a prespecified cost on predicted contact.</dd>
               <dt>Metrics &amp; decisive criterion</dt>
-              <dd>Multi-step rollout error (L2), object/contact response (L4), closed-loop completion (L5), and latency; compare B vs. A for predictive input at fixed cost, and C vs. B for the contact term at fixed predictor, by task.</dd>
+              <dd>Multi-step rollout error (L2), observed object/contact responses (L4), closed-loop completion (L5), and latency; compare B−A for predictive inputs at fixed cost, and C−B for the contact cost at fixed predictor, by task.</dd>
             </dl>
           </article>
 
           <article class="test-card">
             <span class="badge badge-comp">Test 03 · Action Generation (L5)</span>
-            <h3>Training supervision vs. deployment readout</h3>
+            <h3>Supervision and future-feature readout</h3>
             <dl class="test-dl">
               <dt>Arms &amp; controls</dt>
-              <dd>Train two models with matched architecture, data, action loss, update count, and three-mode readout schedule (adding future supervision only to the second; log extra compute). Disable readout for (A) and (B); on B's checkpoint, compare (C) pure-future readout and (D) matched-compute fixed-token readout seen during training.</dd>
+              <dd>Train (A) without and (B) with future supervision under matched architecture (including auxiliary heads), data, action loss, updates, and three-mode readout schedule (only B receives the future-target loss; log extra compute); both deploy with readout off. On B's checkpoint, compare (C) reading future features separately from text reasoning tokens and (D) computing the same features while substituting a fixed token seen in training before readout.</dd>
               <dt>Metrics &amp; decisive criterion</dt>
-              <dd>Completion, decision latency, and throughput. B−A estimates the training effect at fixed updates; C must exceed both B and D by the prespecified margin at acceptable latency to attribute value to future features, while intervals straddling the threshold remain inconclusive.</dd>
+              <dd>Report completion, decision latency, and throughput. B−A tests supervision at fixed updates; C must beat both B and D by the prespecified margin at acceptable latency, while a precise C−B gain below that margin favors readout off.</dd>
             </dl>
           </article>
 
