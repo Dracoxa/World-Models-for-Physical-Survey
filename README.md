@@ -1,8 +1,6 @@
-<p align="right"><a name="english"></a><strong>English</strong> · <a href="#user-content-chinese" lang="zh-CN">简体中文</a></p>
+<p align="right"><a name="english"></a><a href="#user-content-english" lang="en">English</a> · <a href="#user-content-chinese" lang="zh-CN">简体中文</a></p>
 
-<p align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="64" height="64" alt=""></p>
-
-<h1 align="center">World Models for Physical AI: A Survey</h1>
+<h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; World Models for Physical AI: A Survey</h1>
 
 <p align="center"><strong>When does predicting the consequences of an action help a robot make a better decision?</strong><br>
 We examine 105 comparisons from 82 studies to trace what changes when robots use predictions to learn a policy, compare plans, or correct a movement in progress.</p>
@@ -43,11 +41,9 @@ We examine 105 comparisons from 82 studies to trace what changes when robots use
 
 ---
 
-<p align="right"><a name="chinese"></a><a href="#user-content-english" lang="en">English</a> · <strong>简体中文</strong></p>
+<p align="right"><a name="chinese"></a><a href="#user-content-english">↑ 返回页首</a></p>
 
-<p align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="64" height="64" alt=""></p>
-
-<h1 align="center">面向物理智能的世界模型综述</h1>
+<h1 align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; 面向物理智能的世界模型综述</h1>
 
 <p align="center"><strong>预测动作后果，什么时候能帮机器人做出更好的决策？</strong><br>
 我们梳理了 82 篇论文中的 105 项实验比较，考察机器人在学习策略、选择方案或修正正在执行的动作时，哪些环节能从预测中获益。</p>
