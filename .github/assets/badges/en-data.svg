@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="138" height="30" viewBox="0 0 138 30" role="img" aria-label="Companion Data">
-  <rect x="0.5" y="0.5" width="137" height="29" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <g transform="translate(11, 7.5) scale(0.625)" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="32" viewBox="0 0 141 32" role="img" aria-label="Evidence data">
+  <rect x=".5" y=".5" width="140" height="31" rx="6" fill="#fbfcfa" stroke="#c5d3cf"/>
+  <g transform="translate(11 7)" fill="none" stroke="#3a7469" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="7.9" cy="4.1" rx="5.8" ry="2.2"/><path d="M2.1 4.1v7.6c0 1.2 2.6 2.2 5.8 2.2h1M2.2 7.8c0 1.2 2.5 2.2 5.7 2.2h1M13.4 9.7v6.1M10.9 13.4l2.5 2.4 2.5-2.4M13.7 4.1V7"/>
   </g>
-  <text x="79" y="19.5" fill="#1e293b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Companion Data</text>
+  <text x="39" y="20.3" fill="#243e3a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Evidence data</text>
 </svg>

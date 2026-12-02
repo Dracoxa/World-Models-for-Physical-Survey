@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="104" height="30" viewBox="0 0 104 30" role="img" aria-label="项目官网">
-  <rect width="104" height="30" rx="7" fill="#1d4ed8"/>
-  <g transform="translate(11, 7.5) scale(0.625)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="32" viewBox="0 0 108 32" role="img" aria-label="项目主页">
+  <rect x=".5" y=".5" width="107" height="31" rx="6" fill="#fbfcfa" stroke="#c5d3cf"/>
+  <g transform="translate(11 7)" fill="none" stroke="#3a7469" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="1.7" y="2.3" width="14.6" height="13.4" rx="1.8"/><path d="M1.9 6.1h14.2M5 4.2h.1M7.5 4.2h.1M7 12.6l4.1-4.1M7.8 8.5h3.3v3.3"/>
   </g>
-  <text x="62" y="19.5" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" text-anchor="middle">项目官网</text>
+  <text x="39" y="20.3" fill="#243e3a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">项目主页</text>
 </svg>
