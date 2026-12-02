@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="244" viewBox="0 0 520 244" role="img" aria-labelledby="title">
+  <title id="title">World Models</title>
+  <style>
+    .wordmark { fill: #202b30; }
+    @media (prefers-color-scheme: dark) { .wordmark { fill: #edf4f2; } }
+  </style>
+  <g transform="translate(189.6 8) scale(2.2)">
+    <defs><clipPath id="world"><circle cx="32" cy="32" r="29"/></clipPath></defs>
+  <g clip-path="url(#world)">
+    <circle cx="32" cy="32" r="29" fill="#166c73"/>
+    <g fill="none" stroke-linejoin="round">
+      <path d="M-7 11 16 32 27 19 42 32 63 8 73 14" stroke="#e8f6e8" stroke-width="4.4"/>
+      <path d="M-7 26 16 47 27 34 42 47 63 23 73 29" stroke="#e8f6e8" stroke-width="4.4"/>
+      <path d="M-7 41 16 62 27 49 42 62 63 38 73 44" stroke="#e8f6e8" stroke-width="4.4"/>
+    </g>
+  </g>
+  </g>
+  <text class="wordmark" x="260" y="208" text-anchor="middle" font-family="Avenir Next, Avenir, Helvetica Neue, Arial, sans-serif" font-size="70" font-weight="700" letter-spacing="-2.8">World Models</text>
+</svg>

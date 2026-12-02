@@ -3,7 +3,11 @@
 
 <p align="right"><a name="english"></a><strong>English</strong> · <a href="#user-content-chinese" lang="zh-CN">简体中文</a></p>
 
-<h1><img src=".github/assets/emblem.svg" width="60" height="42" align="absmiddle" alt=""> World Models for Physical AI</h1>
+<p align="center">
+  <img src=".github/assets/readme-cover-en.svg" width="520" alt="World Models">
+</p>
+
+# World Models for Physical AI
 
 **Interfaces, Experimental Evidence, and Downstream Utility**
 
@@ -50,7 +54,11 @@
 
 <p align="right"><a name="chinese"></a><a href="#user-content-english" lang="en">English</a> · <strong>简体中文</strong></p>
 
-<h1><img src=".github/assets/emblem.svg" width="60" height="42" align="absmiddle" alt=""> 面向物理智能的世界模型</h1>
+<p align="center">
+  <img src=".github/assets/readme-cover-zh.svg" width="520" alt="世界模型">
+</p>
+
+# 面向物理智能的世界模型
 
 **接口、实验证据与下游效用**
 
