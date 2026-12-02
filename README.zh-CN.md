@@ -1,4 +1,4 @@
-<p align="right"><a href="README.md" lang="en">English</a> · <strong>简体中文</strong></p>
+<p align="right"><a href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#readme" lang="en">English</a> · <strong>简体中文</strong></p>
 
 <h1><img src=".github/assets/emblem.svg" width="44" height="44" align="absmiddle" alt=""> 面向物理智能的世界模型</h1>
 
