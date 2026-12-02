@@ -39,9 +39,11 @@ We examine 105 comparisons from 82 studies to trace what changes when robots use
 
 </details>
 
+<a name="chinese"></a>
+
 ---
 
-<p align="right"><a name="chinese"></a><a href="#user-content-english">↑ 返回页首</a></p>
+<p align="right"><a href="#user-content-english">↑ 返回页首</a></p>
 
 <h1 align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; 面向物理智能的世界模型综述</h1>
 
