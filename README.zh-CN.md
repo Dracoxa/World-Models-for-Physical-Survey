@@ -1,22 +1,21 @@
 <p align="right"><a href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#user-content-english" lang="en">English</a> · <strong>简体中文</strong></p>
 
+<p align="center"><img src=".github/assets/survey-globe.svg" width="40" height="40" align="absmiddle" alt=""> &nbsp; <strong>研究综述</strong></p>
+
+<h1 align="center">面向物理智能的世界模型</h1>
+
+<p align="center"><em>接口、实验证据与下游效用</em></p>
+
+<p align="center"><strong>预测一个动作的后果，什么时候能帮机器人做出更好的决策？</strong><br>
+我们梳理了 82 篇论文中的 105 项实验比较，考察机器人在学习策略、选择方案或修正正在执行的动作时，哪些环节能从预测中获益。</p>
+
 <p align="center">
-  <img src=".github/assets/readme-cover-zh.svg" width="520" alt="世界模型">
-</p>
-
-# 面向物理智能的世界模型
-
-**接口、实验证据与下游效用**
-
-<p>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/zh-pdf.svg" alt="论文 · 34 页" height="30"></a>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/"><img src=".github/assets/badges/zh-website.svg" alt="项目官网" height="30"></a>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html"><img src=".github/assets/badges/en-explorer.svg" alt="Evidence Explorer（英文）" height="30"></a>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf"><img src=".github/assets/badges/zh-review.svg" alt="审稿版 · 32 页" height="30"></a>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip"><img src=".github/assets/badges/zh-data.svg" alt="证据附录包" height="30"></a>
 </p>
-
-**预测未来，什么时候能帮机器人选对动作？** 这篇综述追踪预测信息从模型到策略的路径，考察哪些实验证明它改变了规划、学习或执行的结果。
 
 ## 从预测到决策
 
