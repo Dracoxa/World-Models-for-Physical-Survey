@@ -703,6 +703,7 @@ section.band.band-surface { background: var(--bg-surface); }
 .badge-improves { background: var(--teal-soft); color: var(--teal); }
 .badge-mixed { background: var(--terra-soft); color: var(--terra); }
 .badge-worsens { background: var(--crimson-soft); color: var(--crimson); }
+.badge-no_change { background: var(--bg-stone); color: var(--ink-soft); }
 .badge-unclear { background: var(--bg-stone); color: var(--ink-mute); }
 
 .comp-contrast-col { font-size: 0.89rem; color: var(--ink); line-height: 1.42; min-width: 0; }

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Synchronize r6 manuscript artifacts, figures, and deterministic JSON data for docs/."""
+"""Synchronize finalized r9 manuscript artifacts, figures, and deterministic JSON data for docs/."""
 
 from __future__ import annotations
 
 import argparse
 import csv
+import io
 import json
 import re
 import shutil
 import subprocess
 import zipfile
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from PIL import Image
 
@@ -33,12 +34,15 @@ USE_ORDER = [
 ]
 
 SYSTEM_ALIASES = {
+    "apon2026actrosetta": "ActRosetta",
     "assran2025vjepa2": "V-JEPA 2",
     "bai2026laravla": "LaRA-VLA",
     "bar2025nwm": "NWM",
+    "bolla2026detecting": "Detecting Is Not Choosing",
     "chua2018pets": "PETS",
     "du2023unipi": "UniPi",
     "ebert2018visualforesight": "Visual Foresight",
+    "fan2026dreamavoid": "DreamAvoid",
     "guan2026jopat": "JOPAT",
     "hafner2019planet": "PlaNet",
     "hafner2020dreamer": "Dreamer",
@@ -46,26 +50,40 @@ SYSTEM_ALIASES = {
     "huang2026fomofd": "FoMo-FD",
     "huang2026scvc": "SCVC",
     "janner2019mbpo": "MBPO",
+    "jiang2026futurertc": "FutureRTC",
+    "kim2026cosmospolicy": "Cosmos Policy",
     "kipf2020cswm": "C-SWM",
     "li2026dream2fix": "Dream2Fix",
+    "li2026dypesvla": "DyPES-VLA",
     "lingbot": "LingBot-VA",
     "liu2026physicallygroundedjepa": "Physically Grounded JEPA",
     "lu2026dawn": "DAWN",
+    "ma2026tacpac": "TacPAC",
     "patel2026pgrd": "PGRD",
     "pfaff2021meshgraphnets": "MeshGraphNets",
+    "qin2026dextouch": "DexTouch-WM",
     "sanchez2020gns": "GNS",
+    "shan2026watcher": "WAtcher",
     "thomas2021imagining": "SMBPO",
     "vpp2": "VPP2",
     "wang2024drivewm": "Drive-WM",
     "wang2026interactive": "IWS",
     "wang2026simtorealwam": "Sim-to-Real WAM",
+    "wei2026aegisvla": "Aegis-VLA",
+    "won2026affect": "AFFECT",
+    "wu2025forewarn": "FOREWARN",
     "xwam": "X-WAM",
     "yang2024unisim": "UniSim",
     "yang2025driveoccworld": "Drive-OccWorld",
     "ye2026dreamzero": "DreamZero",
+    "yin2026foveawam": "FoveaWAM",
+    "yuan2026fastwam": "Fast-WAM",
     "yuan2026visualqualitystudytesttime": "Beyond Visual Quality",
+    "zhang2026contactworld": "ContactWorld",
+    "zhang2026vjepapolicy": "V-JEPA Policy",
     "zhao2026geometricverification": "GeoBoN",
     "zhen2025tesseract": "TesserAct",
+    "zheng2026omnivta": "OmniVTA",
 }
 
 # Exact r6 paper figure numbering -> docs/assets/figure-01..07
@@ -315,21 +333,42 @@ def sync_assets(r6_dir: Path, assets_dir: Path) -> dict[str, dict[str, int]]:
     return dims
 
 
-def build_evidence_json(r6_dir: Path) -> dict:
-    bib = parse_bibtex(r6_dir / "paper" / "references.bib")
-    analysis_dir = r6_dir / "analysis"
+def _read_analysis_csv(src_dir: Path, rel_name: str) -> list[dict[str, str]]:
+    """Read an analysis CSV either from src_dir/analysis/ or from src_dir/Evidence-companion.zip."""
+    direct = src_dir / "analysis" / rel_name
+    if direct.is_file():
+        return list(csv.DictReader(direct.open(encoding="utf-8")))
+    with zipfile.ZipFile(src_dir / "Evidence-companion.zip") as zf:
+        text = zf.read(f"analysis/{rel_name}").decode("utf-8")
+        return list(csv.DictReader(io.StringIO(text)))
 
-    papers_rows = list(csv.DictReader((analysis_dir / "papers.csv").open(encoding="utf-8")))
-    comps_rows = list(csv.DictReader((analysis_dir / "comparisons.csv").open(encoding="utf-8")))
-    coding_rows = list(csv.DictReader((analysis_dir / "coding_decisions.csv").open(encoding="utf-8")))
-    summary_rows = list(csv.DictReader((analysis_dir / "summary.csv").open(encoding="utf-8")))
-    illus_rows = list(csv.DictReader((analysis_dir / "illustrations.csv").open(encoding="utf-8")))
+
+def build_evidence_json(src_dir: Path) -> dict:
+    bib = parse_bibtex(src_dir / "paper" / "references.bib")
+
+    papers_rows = _read_analysis_csv(src_dir, "papers.csv")
+    comps_rows = _read_analysis_csv(src_dir, "comparisons.csv")
+    coding_rows = _read_analysis_csv(src_dir, "coding_decisions.csv")
+    summary_rows = _read_analysis_csv(src_dir, "summary.csv")
+    illus_rows = _read_analysis_csv(src_dir, "illustrations.csv")
+    shared_rows = _read_analysis_csv(src_dir, "shared_arms.csv")
 
     coding_by_rec = {
         int(r["comparison_record"]): r
         for r in coding_rows
         if r["comparison_record"].strip().isdigit()
     }
+    shared_by_rec: dict[int, list[dict[str, str]]] = defaultdict(list)
+    for sr in shared_rows:
+        rec_no = int(sr["comparison_record"])
+        shared_by_rec[rec_no].append(
+            {
+                "shared_arm_id": sr["shared_arm_id"],
+                "reported_arm": sr["reported_arm"],
+                "relationship": sr["relationship"],
+                "note": sr["note"],
+            }
+        )
     illus_by_use = {r["use"]: r for r in illus_rows}
 
     comparisons = []
@@ -352,6 +391,7 @@ def build_evidence_json(r6_dir: Path) -> dict:
         comparisons.append(
             {
                 "id": idx,
+                "record_id": row.get("record_id") or f"R{idx:03d}",
                 "key": key,
                 "alias": SYSTEM_ALIASES.get(key, ""),
                 "title": bib_info.get("title", key),
@@ -372,21 +412,13 @@ def build_evidence_json(r6_dir: Path) -> dict:
                 "url": row["url"],
                 "granularity": granularity,
                 "rationale": dec.get("rationale", ""),
+                "provenance": dec.get("provenance", ""),
+                "shared_arms": shared_by_rec.get(idx, []),
             }
         )
 
-    # Verify Table 9 exact counts per use
+    # Verify Table 9 exact counts per use from summary.csv
     summary_map = {r["use"]: r for r in summary_rows}
-    # Sensitivity papers remaining per use: Action generation 4->2, Execution 6(2)->1, Any use 29->26
-    sensitivity_map = {
-        "Predictive representation": 0,
-        "Policy training": 14,
-        "Planning and selection": 9,
-        "Action generation": 2,
-        "Assessment": 0,
-        "Execution and intervention": 1,
-        "Any use": 26,
-    }
     illus_dim_map = {
         "Predictive representation": "L2",
         "Policy training": "L5",
@@ -398,8 +430,6 @@ def build_evidence_json(r6_dir: Path) -> dict:
 
     summary_by_use = []
     for use_key in USE_ORDER:
-        label = USE_LABELS[use_key] if use_key != "generate" else "Action generation"
-        # match CSV string exactly
         csv_name = {
             "representation": "Predictive representation",
             "train": "Policy training",
@@ -417,7 +447,7 @@ def build_evidence_json(r6_dir: Path) -> dict:
                 "core_papers": int(sr["screened"]),
                 "execution_papers": int(sr["downstream"]),
                 "component_papers": int(sr["specific"]),
-                "sensitivity_papers": sensitivity_map[csv_name],
+                "sensitivity_papers": int(sr["specific_sensitivity"]),
                 "illus_dim": illus_dim_map[csv_name],
                 "illus_study": il["study"],
                 "illus_result": il["reported_result"],
@@ -426,32 +456,42 @@ def build_evidence_json(r6_dir: Path) -> dict:
         )
 
     any_sr = summary_map["Any use"]
-    assert len(papers_rows) == 75
-    assert len(comparisons) == 93
-    assert int(any_sr["screened"]) == 75
-    assert int(any_sr["downstream"]) == 56
-    assert int(any_sr["specific"]) == 29
+    assert len(papers_rows) == 82
+    assert len(comparisons) == 105
+    assert int(any_sr["screened"]) == 82
+    assert int(any_sr["downstream"]) == 63
+    assert int(any_sr["specific"]) == 36
+    assert int(any_sr["specific_sensitivity"]) == 33
 
     return {
         "meta": {
             "core_papers": len(papers_rows),
             "comparisons": len(comparisons),
+            "total_references": len(bib),
             "execution_papers": int(any_sr["downstream"]),
             "component_papers": int(any_sr["specific"]),
-            "sensitivity_papers": 26,
+            "sensitivity_papers": int(any_sr["specific_sensitivity"]),
             "component_records": sum(1 for c in comparisons if c["specific"]),
             "bundled_records_omitted": sum(1 for c in comparisons if c["bundled_omitted"]),
+            "shared_arm_groups": len({r["shared_arm_id"] for r in shared_rows}),
+            "shared_arm_links": len(shared_rows),
             "component_directions": dict(component_directions),
-            "evidence_map_date": "2026-11-22",
+            "evidence_map_date": "2026-11-29",
         },
         "summary_by_use": summary_by_use,
         "comparisons": comparisons,
     }
 
 
-def build_benchmarks_json(r6_dir: Path) -> dict:
-    zpath = r6_dir / "analysis" / "benchmark_tasks.zip"
-    with zipfile.ZipFile(zpath) as zf:
+def build_benchmarks_json(src_dir: Path) -> dict:
+    direct_zip = src_dir / "analysis" / "benchmark_tasks.zip"
+    if direct_zip.is_file():
+        bm_zf = zipfile.ZipFile(direct_zip)
+    else:
+        with zipfile.ZipFile(src_dir / "Evidence-companion.zip") as ev_zf:
+            bm_bytes = ev_zf.read("analysis/benchmark_tasks.zip")
+        bm_zf = zipfile.ZipFile(io.BytesIO(bm_bytes))
+    with bm_zf as zf:
         rt_rows = list(csv.DictReader(zf.open("benchmark_tasks/derived/robotwin_profiles.csv").read().decode("utf-8").splitlines()))
         rd_rows = list(csv.DictReader(zf.open("benchmark_tasks/derived/robodojo_profiles.csv").read().decode("utf-8").splitlines()))
         rd_cells = list(csv.DictReader(zf.open("benchmark_tasks/derived/robodojo_cells.csv").read().decode("utf-8").splitlines()))
@@ -536,9 +576,11 @@ def build_benchmarks_json(r6_dir: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
+        "--src",
         "--r6",
+        dest="src",
         type=Path,
-        default=Path(__file__).resolve().parents[2] / "outputs" / "WM_Style_Revision_20261124_r6",
+        default=Path(__file__).resolve().parents[2] / "outputs" / "WM_r9_34页候选_20261202",
     )
     args = parser.parse_args()
 
@@ -547,9 +589,9 @@ def main() -> None:
     data_dir = assets_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
 
-    dims = sync_assets(args.r6, assets_dir)
-    evidence = build_evidence_json(args.r6)
-    benchmarks = build_benchmarks_json(args.r6)
+    dims = sync_assets(args.src, assets_dir)
+    evidence = build_evidence_json(args.src)
+    benchmarks = build_benchmarks_json(args.src)
     evidence["figure_dims"] = dims
 
     (data_dir / "evidence.json").write_text(
@@ -564,6 +606,7 @@ def main() -> None:
         f"and benchmarks.json ({benchmarks['robotwin']['total_configs']} RT / "
         f"{benchmarks['robodojo']['total_configs']} RD)."
     )
+    print("Figure dimensions:", json.dumps(dims))
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility</title>
-  <meta name="description" content="A survey of when world-model predictions improve physical decisions, with 93 comparison records from 75 studies and task-level views of RoboTwin 2.0 and RoboDojo.">
+  <meta name="description" content="A survey of when world-model predictions improve physical decisions, with 105 comparison records from 82 studies and task-level views of RoboTwin 2.0 and RoboDojo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -36,34 +36,34 @@
       <div class="wrap">
         <p class="hero-kicker">
           <span class="dot" aria-hidden="true"></span>
-          <span>Anonymous Survey Manuscript · November 2026</span>
+          <span>Survey Manuscript · December 2026</span>
         </p>
         <h1>World Models for Physical AI: <em>Interfaces, Experimental Evidence, and Downstream Utility</em></h1>
         <p class="hero-lead">
-          Learned world models predict how physical environments evolve, yet higher forecast fidelity does not automatically improve physical behavior. Forecasts enter Physical AI systems through distinct interfaces—training supervision, candidate scoring, action generation, evaluation, or runtime correction—and each role requires its own experimental control.
+          Learned world models predict how physical environments evolve, yet higher forecast fidelity does not automatically improve physical behavior. Forecasts enter Physical AI systems through distinct interfaces—training supervision, candidate-plan scoring, action-generation context, world-model-based policy evaluation, or runtime correction—and each role requires its own experimental control.
         </p>
 
         <div class="hero-cta">
-          <a class="btn btn-primary" href="assets/survey.pdf" target="_blank" rel="noopener">Read the survey (PDF)</a>
+          <a class="btn btn-primary" href="assets/survey.pdf" target="_blank" rel="noopener">Read the survey (PDF · 34 pp)</a>
           <a class="btn btn-accent" href="explorer.html">Open Evidence Explorer →</a>
           <a class="btn" href="https://github.com/Dracoxa/World-Models-for-Physical-Survey" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
         <p class="hero-sublinks">
-          Also available: <a href="assets/survey-review.pdf" target="_blank" rel="noopener">Line-numbered PDF</a> · <a href="assets/Evidence-companion.zip">Reproducible Evidence Companion (.zip)</a>
+          Also available: <a href="assets/survey-review.pdf" target="_blank" rel="noopener">Line-numbered PDF (32 pp)</a> · <a href="assets/Evidence-companion.zip">Reproducible Evidence Companion (.zip)</a>
         </p>
 
         <div class="metric-ruler" role="region" aria-label="Corpus scale">
           <div class="metric-item">
-            <span class="metric-num">75</span>
-            <span class="metric-txt">core Physical AI studies (110 total references)</span>
+            <span class="metric-num">82</span>
+            <span class="metric-txt">core Physical AI studies (143 total references)</span>
           </div>
           <div class="metric-item">
-            <span class="metric-num">93</span>
-            <span class="metric-txt">source-linked comparisons (56 execution studies)</span>
+            <span class="metric-num">105</span>
+            <span class="metric-txt">source-linked comparisons (63 execution studies)</span>
           </div>
           <div class="metric-item">
-            <span class="metric-num">29 <small>(26)</small></span>
-            <span class="metric-txt">studies with component tests (30 records)</span>
+            <span class="metric-num">36 <small>(33)</small></span>
+            <span class="metric-txt">studies with component tests (39 records)</span>
           </div>
           <div class="metric-item">
             <span class="metric-num">1,650 &amp; 3,536</span>
@@ -85,8 +85,8 @@
           <article class="finding-col">
             <span class="finding-idx">01 · Training vs. Inference</span>
             <h3>Future supervision aids learning even without deployment generation</h3>
-            <p>Across reviewed objective ablations, removing future supervision lowers policy success even when the deployed policy reads only current observations. By contrast, isolated execution tests of deployment-time future reading remain sparse.</p>
-            <div class="finding-stat">Fast-WAM Base: 91.8% vs. 83.8% · DyPES-VLA &amp; Cosmos Policy</div>
+            <p>Across reviewed objective ablations, removing future supervision lowers policy success even when the deployed policy reads only current observations—though in moving scenes, gains can depend on whether physics advances during inference.</p>
+            <div class="finding-stat">Fast-WAM Base: 91.8% vs. 83.8% · FoveaWAM (+4.3 pp native, −0.2 pp paused)</div>
           </article>
 
           <article class="finding-col">
@@ -117,7 +117,7 @@
                 data-fig-src="assets/figure-01.png"
                 data-fig-webp="assets/figure-01.webp"
                 data-fig-pdf="assets/figure-01.pdf"
-                data-fig-w="2882" data-fig-h="1748"
+                data-fig-w="2934" data-fig-h="1724"
                 data-fig-cap="Figure 1 (§1.2). Organization of the four-part survey. Scenes and curves are conceptual illustrations, not reported experiments; prediction quality, decision utility, and execution reliability require distinct evaluation.">Fig. 1 · Roadmap</button>
               <button type="button" class="fig-tab" data-fig-tab="2"
                 data-fig-num="2"
@@ -145,7 +145,7 @@
                 data-fig-src="assets/figure-05.png"
                 data-fig-webp="assets/figure-05.webp"
                 data-fig-pdf="assets/figure-05.pdf"
-                data-fig-w="2891" data-fig-h="1339"
+                data-fig-w="1892" data-fig-h="726"
                 data-fig-cap="Figure 5 (§3.4). DexTouch-WM evaluator correlation (Table III) vs. recomputed policy-training scores (Table IV): higher evaluator agreement (WM-Mix, 0.844) coexists with lower training scores for π₀.₅ and X-VLA.">Fig. 5 · Eval vs. Train</button>
               <button type="button" class="fig-tab" data-fig-tab="6"
                 data-fig-num="6"
@@ -159,8 +159,8 @@
                 data-fig-src="assets/figure-07.png"
                 data-fig-webp="assets/figure-07.webp"
                 data-fig-pdf="assets/figure-07.pdf"
-                data-fig-w="8800" data-fig-h="4218"
-                data-fig-cap="Figure 7 (§4.4). Three claim-matched evidence contrasts: recursive fidelity vs. planning (GNS/ContactWorld), evaluator agreement vs. training gain (DexTouch-WM), and anticipation vs. correction (FutureRTC/TacPAC).">Fig. 7 · Synthesis</button>
+                data-fig-w="2857" data-fig-h="1128"
+                data-fig-cap="Figure 7 (§4.4). From world-model design to claim-matched evidence: three contrasts distinguish recursive fidelity from planning utility (GNS/ContactWorld), evaluator agreement from training outcomes (DexTouch-WM), and anticipation from correction (FutureRTC/TacPAC).">Fig. 7 · Synthesis</button>
             </div>
           </div>
 
@@ -168,7 +168,7 @@
             <a class="fig-stage-img" id="active-fig-link" href="assets/figure-01.png" aria-label="Inspect Figure 1">
               <picture>
                 <source id="active-fig-webp" srcset="assets/figure-01.webp" type="image/webp">
-                <img id="active-fig-img" src="assets/figure-01.png" width="2882" height="1748" alt="Figure 1 from the manuscript">
+                <img id="active-fig-img" src="assets/figure-01.png" width="2934" height="1724" alt="Figure 1 from the manuscript">
               </picture>
             </a>
             <div class="fig-stage-bar">
@@ -196,7 +196,7 @@
         <div class="sec-head">
           <p class="sec-num">02 · Evidence &amp; Benchmark Snapshot</p>
           <h2>Where published controls concentrate—and where leaderboard scores break</h2>
-          <p>Toggle the sensitivity check on Table 9 or open the interactive explorer to filter all 93 within-study comparisons and 99 benchmark configurations.</p>
+          <p>Toggle the sensitivity check on Table 9 or open the interactive explorer to filter all 105 extracted comparisons and 99 benchmark configurations.</p>
         </div>
 
         <div class="coverage-panel" data-cov-mode-root="home">
@@ -206,15 +206,15 @@
               <span style="font-size:0.84rem; color:var(--ink-mute);">Click any row to inspect matching studies in the Explorer.</span>
             </div>
             <div class="seg-toggle" role="group" aria-label="Sensitivity check toggle">
-              <button type="button" class="seg-btn active" data-cov-mode="full">Full component set (29)</button>
-              <button type="button" class="seg-btn" data-cov-mode="strict">Sensitivity check (−4 bundled → 26)</button>
+              <button type="button" class="seg-btn active" data-cov-mode="full">Full component set (36)</button>
+              <button type="button" class="seg-btn" data-cov-mode="strict">Sensitivity check (−5 bundled → 33)</button>
             </div>
           </div>
 
           <div class="cov-legend">
-            <span><span class="cov-dot" style="background:rgba(20,24,31,0.12);"></span>Core papers (75)</span>
-            <span><span class="cov-dot" style="background:rgba(29,78,216,0.28);"></span>Execution outcome (56)</span>
-            <span><span class="cov-dot" style="background:var(--cobalt);"></span>Component test (29 → 26)</span>
+            <span><span class="cov-dot" style="background:rgba(20,24,31,0.12);"></span>Core papers (82)</span>
+            <span><span class="cov-dot" style="background:rgba(29,78,216,0.28);"></span>Execution outcome (63)</span>
+            <span><span class="cov-dot" style="background:var(--cobalt);"></span>Component test (36 → 33)</span>
           </div>
 
           <div class="cov-rows" id="cov-rows">
@@ -289,8 +289,8 @@
 
         <div class="cta-strip">
           <div>
-            <strong>Need to inspect individual papers, confounders, or task tables?</strong>
-            <span>Search all 93 source-linked comparisons and 99 benchmark profiles without cluttering the overview.</span>
+            <strong>Need to inspect individual papers, shared arms, confounders, or task tables?</strong>
+            <span>Search all 105 source-linked comparisons and 99 benchmark profiles without cluttering the overview.</span>
           </div>
           <a class="btn btn-primary" href="explorer.html">Launch Evidence &amp; Benchmark Explorer →</a>
         </div>
@@ -301,7 +301,7 @@
     <section class="band" id="tests">
       <div class="wrap">
         <div class="sec-head">
-          <p class="sec-num">03 · Falsifiable Follow-Up Agenda (Table 10)</p>
+          <p class="sec-num">03 · Proposed Follow-Up Protocols (Table 10)</p>
           <h2>Four controlled protocols to resolve the open execution-loop splits</h2>
         </div>
 
@@ -311,9 +311,9 @@
             <h3>Candidate availability vs. scoring rule</h3>
             <dl class="test-dl">
               <dt>Arms &amp; controls</dt>
-              <dd>Fix reproducible resets, randomized branch order, candidate pool, continuation policy, and budget K; compare (A) uniform, (B) offline proxy, and (C) candidate scorer (+ K=1 reference &amp; rejected outcomes).</dd>
+              <dd>At matched physical resets, hold candidate pool, continuation policy, and budget K fixed; compare (A) uniform selection, (B) a visual-consistency score, and (C) predicted task completion on identical forecasts and context (randomize order, log rejected branches, keep K=1 reference).</dd>
               <dt>Metrics &amp; decisive criterion</dt>
-              <dd>All-starts completion diff, mixed-outcome fraction, latency, and predicted-vs.-realized cross-check; failing to beat uniform at acceptable latency counts against the scorer.</dd>
+              <dd>All-starts completion difference, mixed-outcome fraction, scoring latency, and predicted-vs.-realized cross-check; failing to beat uniform at acceptable latency counts against the scorer.</dd>
             </dl>
           </article>
 
@@ -322,9 +322,9 @@
             <h3>Predictive dynamics vs. goal geometry</h3>
             <dl class="test-dl">
               <dt>Arms &amp; controls</dt>
-              <dd>Fix sensors, a frozen shared encoder &amp; goal metric, search budget, and replanning; independently swap visual vs. vision–tactile dynamics and contact cost terms (retrain missing modalities—no OOD zero-masking).</dd>
+              <dd>Train (A) visual dynamics and (B) vision–tactile dynamics with matched data and training budgets under one frozen visual encoder, visual goal cost, search budget, and replanning rule; in (C), reuse B's predictor and add a prespecified cost on predicted contact.</dd>
               <dt>Metrics &amp; decisive criterion</dt>
-              <dd>Rollout error (L2), object response (L4), closed-loop completion (L5), and latency; lower rollout error without higher completion establishes only an L2 fidelity gain.</dd>
+              <dd>Multi-step rollout error (L2), object/contact response (L4), closed-loop completion (L5), and latency; compare B vs. A for predictive input at fixed cost, and C vs. B for the contact term at fixed predictor, by task.</dd>
             </dl>
           </article>
 
@@ -333,9 +333,9 @@
             <h3>Training supervision vs. deployment readout</h3>
             <dl class="test-dl">
               <dt>Arms &amp; controls</dt>
-              <dd>Under one dual-mode architecture and fixed data, compare (A) no future supervision, (B) training-only supervision (deployment readout off), and (C) deployment readout of pure future latents (decoupled from text CoT) at matched compute.</dd>
+              <dd>Train two models with matched architecture, data, action loss, update count, and three-mode readout schedule (adding future supervision only to the second; log extra compute). Disable readout for (A) and (B); on B's checkpoint, compare (C) pure-future readout and (D) matched-compute fixed-token readout seen during training.</dd>
               <dt>Metrics &amp; decisive criterion</dt>
-              <dd>Closed-loop completion, wall-clock latency, and throughput; only a net gain of C over B under matched compute and latency establishes independent test-time readout value.</dd>
+              <dd>Completion, decision latency, and throughput. B−A estimates the training effect at fixed updates; C must exceed both B and D by the prespecified margin at acceptable latency to attribute value to future features, while intervals straddling the threshold remain inconclusive.</dd>
             </dl>
           </article>
 
@@ -344,9 +344,9 @@
             <h3>Deadline-bound runtime correction</h3>
             <dl class="test-dl">
               <dt>Arms &amp; controls</dt>
-              <dd>Fix observations, base chunk, committed prefix, compute budget, editable window, and hard deadline without pausing physics or hardware; compare (A) unassisted, (B) reactive no-cache, and (C) cached predictive suffix correction.</dd>
+              <dd>Match observation history, base chunk, action index, and committed prefix up to intervention; hold compute budget, editable window, and deadline fixed in continuous closed loop; compare (A) unassisted execution, (B) reactive no-cache correction, and (C) cached predictive suffix correction.</dd>
               <dt>Metrics &amp; decisive criterion</dt>
-              <dd>Net completion across all attempts (including late updates), p50/p95 end-to-end latency, and missed-deadline rate; gains below threshold count against runtime predictive access.</dd>
+              <dd>Net completion across all attempts (including nominal runs and late updates), p50/p95 end-to-end latency, and missed-deadline rate; precisely estimated net gains below threshold count against runtime predictive access.</dd>
             </dl>
           </article>
         </div>
@@ -363,26 +363,26 @@
 
         <div class="bib-card">
           <div class="bib-head">
-            <span>BibTeX (Anonymous Survey Manuscript)</span>
+            <span>BibTeX (Survey Manuscript)</span>
             <div style="display:flex; align-items:center; gap:12px;">
               <span id="copy-status" class="mono" style="font-size:0.78rem; color:var(--teal);" aria-live="polite"></span>
               <button type="button" class="nav-pill" data-copy="#bibtex-entry" style="cursor:pointer;">Copy BibTeX</button>
             </div>
           </div>
-          <pre class="bib-pre" id="bibtex-entry">@misc{anonymous2026worldmodelsphysical,
+          <pre class="bib-pre" id="bibtex-entry">@misc{worldmodelsphysical2026,
   title  = {World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility},
-  author = {{Anonymous Author(s)}},
+  author = {{Author details pending}},
   year   = {2026},
   url    = {https://dracoxa.github.io/World-Models-for-Physical-Survey/},
-  note   = {Anonymous survey manuscript}
+  note   = {Survey manuscript}
 }</pre>
         </div>
 
         <div class="inline-artifacts">
-          <a href="assets/survey.pdf" target="_blank" rel="noopener">Survey PDF ↗</a>
-          <a href="assets/survey-review.pdf" target="_blank" rel="noopener">Line-numbered PDF ↗</a>
+          <a href="assets/survey.pdf" target="_blank" rel="noopener">Survey PDF (34 pp) ↗</a>
+          <a href="assets/survey-review.pdf" target="_blank" rel="noopener">Line-numbered PDF (32 pp) ↗</a>
           <a href="assets/Evidence-companion.zip">Evidence Companion (.zip)</a>
-          <a href="explorer.html">Interactive 93-Comparison &amp; Benchmark Explorer →</a>
+          <a href="explorer.html">Interactive 105-Comparison &amp; Benchmark Explorer →</a>
         </div>
       </div>
     </section>
@@ -390,7 +390,7 @@
 
   <footer>
     <div class="wrap foot-in">
-      <div><strong>World Models for Physical AI</strong> · Anonymous survey manuscript · Evidence freeze: 22 Nov 2026 · Benchmarks: 10 Nov 2026</div>
+      <div><strong>World Models for Physical AI</strong> · Survey manuscript · Evidence roster: 29 Nov 2026 (82 studies / 105 comparisons) · Benchmarks: 10 Nov 2026</div>
       <div class="mono" style="font-size:0.78rem;">Validated via <code>python3 docs/check_site.py</code></div>
     </div>
   </footer>

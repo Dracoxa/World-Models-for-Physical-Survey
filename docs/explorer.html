@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Evidence &amp; Benchmark Explorer — World Models for Physical AI</title>
-  <meta name="description" content="Interactive audit portal for all 93 within-study comparisons across 75 Physical AI studies and frozen RoboTwin 2.0 (33 configs) / RoboDojo (66 configs) benchmark snapshots.">
+  <meta name="description" content="Interactive audit portal for all 105 extracted comparisons across 82 Physical AI studies and frozen RoboTwin 2.0 (33 configs) / RoboDojo (66 configs) benchmark snapshots.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
     <div class="nav-in">
       <a class="nav-brand" href="index.html">← Survey Overview</a>
       <nav class="nav-links" aria-label="Explorer sections">
-        <a href="#evidence">93 Comparisons</a>
+        <a href="#evidence">105 Comparisons</a>
         <a href="#benchmarks">Benchmark Forensics</a>
       </nav>
       <div class="nav-actions">
@@ -33,15 +33,15 @@
       <div class="wrap">
         <p class="hero-kicker">
           <span class="dot" aria-hidden="true"></span>
-          <span>Reproducible Evidence Portal · Evidence Snapshot 22 Nov 2026 · Benchmarks 10 Nov 2026</span>
+          <span>Reproducible Evidence Portal · Evidence Roster 29 Nov 2026 · Benchmarks 10 Nov 2026</span>
         </p>
         <h1>Interactive Evidence &amp; <em>Benchmark Explorer</em></h1>
         <p class="hero-lead" style="margin-bottom:20px;">
-          Audit every within-study comparison, co-varying factor, coding decision, and task-level benchmark profile behind <em>World Models for Physical AI</em>.
+          Audit every extracted comparison, co-varying factor, shared experimental arm, coding decision, and task-level benchmark profile behind <em>World Models for Physical AI</em>.
         </p>
 
         <div class="portal-tabs" role="tablist" aria-label="Explorer workspace">
-          <button type="button" class="portal-tab active" data-portal-tab="evidence">93 Comparisons (75 Studies)</button>
+          <button type="button" class="portal-tab active" data-portal-tab="evidence">105 Comparisons (82 Studies)</button>
           <button type="button" class="portal-tab" data-portal-tab="benchmarks">RoboTwin &amp; RoboDojo Forensics (99 Configs)</button>
         </div>
       </div>
@@ -54,11 +54,11 @@
           <div class="coverage-top">
             <div>
               <h3>Table 9 — Evidence Coverage by Predictive Use</h3>
-              <span style="font-size:0.84rem; color:var(--ink-mute);">Click any row to filter the 93 comparisons below.</span>
+              <span style="font-size:0.84rem; color:var(--ink-mute);">Click any row to filter the 105 comparisons below.</span>
             </div>
             <div class="seg-toggle" role="group" aria-label="Sensitivity check toggle">
-              <button type="button" class="seg-btn active" data-cov-mode="full">Full component set (29 papers)</button>
-              <button type="button" class="seg-btn" data-cov-mode="strict">Sensitivity check (−4 bundled → 26)</button>
+              <button type="button" class="seg-btn active" data-cov-mode="full">Full component set (36 papers)</button>
+              <button type="button" class="seg-btn" data-cov-mode="strict">Sensitivity check (−5 bundled → 33)</button>
             </div>
           </div>
 
@@ -74,34 +74,35 @@
 
           <div class="cov-footnote">
             <span id="cov-total-note">Loading totals…</span>
-            <span class="mono">Source: analysis/summary.csv &amp; coding_decisions.csv</span>
+            <span class="mono">Source: analysis/summary.csv, coding_decisions.csv &amp; shared_arms.csv</span>
           </div>
         </div>
 
         <div class="explorer-box" id="explorer">
           <div class="explorer-controls">
             <div class="explorer-row-1">
-              <input type="search" id="exp-search" class="search-input" placeholder="Search by study, system alias (e.g. GeoBoN, Fast-WAM), intervention, or table…" aria-label="Search 93 comparisons">
+              <input type="search" id="exp-search" class="search-input" placeholder="Search by study, system alias (e.g. GeoBoN, Fast-WAM, Aegis-VLA, FoveaWAM), or R-id…" aria-label="Search 105 comparisons">
               <select id="exp-direction" class="select-control" aria-label="Filter by outcome direction">
-                <option value="all">All directions (93)</option>
+                <option value="all">All directions (105)</option>
                 <option value="improves">Improves</option>
                 <option value="mixed">Mixed</option>
+                <option value="no_change">No change</option>
                 <option value="worsens">Worsens</option>
                 <option value="unclear">Unclear</option>
               </select>
-              <label class="check-pill"><input type="checkbox" id="exp-exec-only"> Execution outcomes (56 papers)</label>
-              <label class="check-pill"><input type="checkbox" id="exp-comp-only"> Component tests only (29)</label>
-              <label class="check-pill"><input type="checkbox" id="exp-strict-only"> Strict 26-paper set</label>
+              <label class="check-pill"><input type="checkbox" id="exp-exec-only"> Execution outcomes (63 papers)</label>
+              <label class="check-pill"><input type="checkbox" id="exp-comp-only"> Component tests only (36)</label>
+              <label class="check-pill"><input type="checkbox" id="exp-strict-only"> Strict 33-paper set</label>
             </div>
 
             <div class="use-tabs" id="use-tabs" role="tablist" aria-label="Filter by predictive use">
-              <button type="button" class="use-tab active" data-use="all">All uses (93)</button>
-              <button type="button" class="use-tab" data-use="train">Policy training (27)</button>
+              <button type="button" class="use-tab active" data-use="all">All uses (105)</button>
+              <button type="button" class="use-tab" data-use="train">Policy training (30)</button>
               <button type="button" class="use-tab" data-use="generate">Action generation (25)</button>
-              <button type="button" class="use-tab" data-use="plan">Planning &amp; selection (17)</button>
-              <button type="button" class="use-tab" data-use="representation">Representation (10)</button>
-              <button type="button" class="use-tab" data-use="assess">Assessment (7)</button>
-              <button type="button" class="use-tab" data-use="execute">Execution &amp; intervention (7)</button>
+              <button type="button" class="use-tab" data-use="plan">Planning &amp; selection (20)</button>
+              <button type="button" class="use-tab" data-use="representation">Representation (11)</button>
+              <button type="button" class="use-tab" data-use="execute">Execution &amp; intervention (11)</button>
+              <button type="button" class="use-tab" data-use="assess">Assessment (8)</button>
             </div>
           </div>
 
@@ -111,7 +112,7 @@
           </div>
 
           <div class="comp-list" id="comp-list">
-            <div style="padding:28px; text-align:center; color:var(--ink-mute);">Loading 93 source-linked comparisons…</div>
+            <div style="padding:28px; text-align:center; color:var(--ink-mute);">Loading 105 source-linked comparisons…</div>
           </div>
 
           <div class="explorer-footer">
@@ -229,7 +230,7 @@
 
   <footer>
     <div class="wrap foot-in">
-      <div><a href="index.html">← Back to Survey Overview</a> · Evidence freeze: 22 Nov 2026 · Benchmarks: 10 Nov 2026</div>
+      <div><a href="index.html">← Back to Survey Overview</a> · Evidence roster: 29 Nov 2026 · Benchmarks: 10 Nov 2026</div>
       <div class="mono" style="font-size:0.78rem;">Data loaded from <code>assets/data/evidence.json</code> &amp; <code>benchmarks.json</code></div>
     </div>
   </footer>

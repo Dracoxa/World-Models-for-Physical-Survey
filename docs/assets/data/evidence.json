@@ -1,27 +1,31 @@
 {
   "meta": {
-    "core_papers": 75,
-    "comparisons": 93,
-    "execution_papers": 56,
-    "component_papers": 29,
-    "sensitivity_papers": 26,
-    "component_records": 30,
-    "bundled_records_omitted": 4,
+    "core_papers": 82,
+    "comparisons": 105,
+    "total_references": 143,
+    "execution_papers": 63,
+    "component_papers": 36,
+    "sensitivity_papers": 33,
+    "component_records": 39,
+    "bundled_records_omitted": 5,
+    "shared_arm_groups": 7,
+    "shared_arm_links": 14,
     "component_directions": {
-      "improves": 21,
-      "mixed": 8,
-      "worsens": 1
+      "improves": 28,
+      "mixed": 9,
+      "worsens": 1,
+      "no_change": 1
     },
-    "evidence_map_date": "2026-11-22"
+    "evidence_map_date": "2026-11-29"
   },
   "summary_by_use": [
     {
       "use_key": "train",
       "label": "Policy training",
-      "core_papers": 26,
-      "execution_papers": 24,
-      "component_papers": 14,
-      "sensitivity_papers": 14,
+      "core_papers": 29,
+      "execution_papers": 27,
+      "component_papers": 17,
+      "sensitivity_papers": 17,
       "illus_dim": "L5",
       "illus_study": "Fast-WAM",
       "illus_result": "RoboTwin mean success rises from 83.8 to 91.8% with video co-training.",
@@ -42,10 +46,10 @@
     {
       "use_key": "plan",
       "label": "Planning and selection",
-      "core_papers": 16,
-      "execution_papers": 13,
-      "component_papers": 9,
-      "sensitivity_papers": 9,
+      "core_papers": 19,
+      "execution_papers": 16,
+      "component_papers": 12,
+      "sensitivity_papers": 12,
       "illus_dim": "L5",
       "illus_study": "GeoBoN",
       "illus_result": "With eight candidates per decision, RoboCasa success is 77.4% with consensus scoring and 82.5% with geometric scoring. The single-candidate policy reaches 80.8% under a different search budget.",
@@ -54,7 +58,7 @@
     {
       "use_key": "representation",
       "label": "Predictive representation",
-      "core_papers": 10,
+      "core_papers": 11,
       "execution_papers": 0,
       "component_papers": 0,
       "sensitivity_papers": 0,
@@ -66,7 +70,7 @@
     {
       "use_key": "assess",
       "label": "Assessment",
-      "core_papers": 7,
+      "core_papers": 8,
       "execution_papers": 0,
       "component_papers": 0,
       "sensitivity_papers": 0,
@@ -78,19 +82,20 @@
     {
       "use_key": "execute",
       "label": "Execution and intervention",
-      "core_papers": 6,
-      "execution_papers": 6,
-      "component_papers": 2,
-      "sensitivity_papers": 1,
+      "core_papers": 9,
+      "execution_papers": 9,
+      "component_papers": 4,
+      "sensitivity_papers": 3,
       "illus_dim": "L5",
       "illus_study": "TacPAC",
-      "illus_result": "Physical success rises from 47 to 64% when the corrector can read cached tactile predictions.",
+      "illus_result": "Five-task mean physical success rises from 47 to 64% when the corrector can read cached tactile predictions.",
       "illus_key": "ma2026tacpac"
     }
   ],
   "comparisons": [
     {
       "id": 1,
+      "record_id": "R001",
       "key": "ahawam",
       "alias": "",
       "title": "AHA-WAM: Asynchronous Horizon-Adaptive World-Action Modeling with Observation-Guided Context Routing",
@@ -109,11 +114,14 @@
       "result": "Avg SR 88.60 naive; 91.01 KV; 91.47 OVCR; 92.80 full. Specific to context reuse components, not forecasting presence.",
       "locator": "arXiv v1 §4.3 Table 2; Appendix A/B training/evaluation",
       "url": "https://arxiv.org/abs/2606.09811v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded context routing",
+      "rationale": "The cache and routing ablation changes context availability, reuse, and temporal alignment. The retained comparison leaves the contribution of predicted future content unresolved.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 2,
+      "record_id": "R002",
       "key": "assran2025vjepa2",
       "alias": "V-JEPA 2",
       "title": "V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning",
@@ -132,11 +140,14 @@
       "result": "Ten tasks per skill; reach 100 vs 80; cup grasp 60 vs 0; box grasp 20 vs 20; cup/box place 80/50 vs 0/0. 16 s vs 4 min per action. Full model+budget comparison.",
       "locator": "arXiv v1 §4.2 Table 3; §4.3 limitations",
       "url": "https://arxiv.org/abs/2506.09985v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded system and search budget",
+      "rationale": "The compared controllers use different predictors, objectives, post-training, and CEM sample counts. Common hardware and refinement counts support a system comparison while forecast and search-budget effects remain coupled.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 3,
+      "record_id": "R003",
       "key": "azuma2026navwam",
       "alias": "",
       "title": "NavWAM: A Navigation World Action Model for Goal-Conditioned Visual Navigation",
@@ -155,11 +166,14 @@
       "result": "19/24 vs 14/24 vs 4/24 observed completions; wide Wilson intervals; whole systems.",
       "locator": "arXiv v1 §5.2 Table 4; Appendix C.3",
       "url": "https://arxiv.org/abs/2606.13494v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded complete navigation systems",
+      "rationale": "The three navigation systems differ in backbone, training curriculum, and search. Their completions on the same 24 episodes describe complete-system performance.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 4,
+      "record_id": "R004",
       "key": "azuma2026navwam",
       "alias": "",
       "title": "NavWAM: A Navigation World Action Model for Goal-Conditioned Visual Navigation",
@@ -178,11 +192,14 @@
       "result": "h 8 ATE .262 → .192; RPE .103 → .070; h 4 .090 → .076 and .045 → .037.30-episode offline subset; not closed-loop intervention.",
       "locator": "arXiv v1 Appendix C.2 TableS5; B.3 labels offline",
       "url": "https://arxiv.org/abs/2606.13494v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded offline trajectory endpoint",
+      "rationale": "The future-view loss ablation retains a matched training recipe, but measures offline ATE and RPE. The extracted endpoint provides no task-execution contrast for component eligibility.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 5,
+      "record_id": "R005",
       "key": "bai2026laravla",
       "alias": "LaRA-VLA",
       "title": "Latent Reasoning VLA: Latent Thinking and Prediction for Vision-Language-Action Models",
@@ -201,11 +218,14 @@
       "result": "Means 55.2 → 61.4 → 68.7%; PutSpoon 79.2 → 58.3 → 95.8; PutCarrot 37.5 → 87.5 → 62.5. Mean gains do not imply all tasks improve.",
       "locator": "ICML2026 formal Appendix Table 9; Table 5 supervision modalities",
       "url": "https://proceedings.mlr.press/v306/bai26h.html",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded reasoning and future bundle",
+      "rationale": "The CoT intervention combines text reasoning with future visual latents, and inference removal changes both. Task-level successes therefore identify the contribution of this combined reasoning and future-context configuration.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 6,
+      "record_id": "R006",
       "key": "bar2025nwm",
       "alias": "NWM",
       "title": "Navigation World Models",
@@ -224,11 +244,14 @@
       "result": "Formal Table 2 contains offline trajectory errors; Table 3 constraint endpoint positions/yaw. No execution gain inferred from these values.",
       "locator": "CVPR2025 §§3.3, 4.2, 4.3 Tables 2–3",
       "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Bar_Navigation_World_Models_CVPR_2025_paper.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded offline navigation endpoint",
+      "rationale": "The extracted experiments measure offline trajectory errors, terminal position or yaw constraints, and frame fidelity. Changes in proposals and query allocation are recorded without an executed navigation-benefit endpoint.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 7,
+      "record_id": "R007",
       "key": "bi2026motus",
       "alias": "",
       "title": "Motus: A Unified Latent Action World Model",
@@ -247,11 +270,14 @@
       "result": "Without VGM 25.50 vs full 77.00%; without VLM+understanding expert 64.94. Tests expert bundle, not isolated prediction quality.",
       "locator": "CVPR2026 §5.3 Table 4",
       "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Bi_Motus_A_Unified_Latent_Action_World_Model_CVPR_2026_paper.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded generative expert bundle",
+      "rationale": "Removing the video-generative expert changes model capacity and joint information flow. The task-success contrast evaluates the expert bundle under the reported from-scratch recipe.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 8,
+      "record_id": "R008",
       "key": "chua2018pets",
       "alias": "PETS",
       "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
@@ -271,10 +297,13 @@
       "locator": "NeurIPS2018 §§4–5 Figure 4; supplementary comparisons",
       "url": "https://proceedings.neurips.cc/paper/2018/file/3de568f8597b94bda53149c7d7f5958c-Paper.pdf",
       "granularity": "predictor and propagation",
-      "rationale": "Compare identified predictor and uncertainty propagation variants in the PETS MPC setup. Read each predictor and propagation contrast at its stated level."
+      "rationale": "Compare identified predictor and uncertainty propagation variants in the PETS MPC setup. Read each predictor and propagation contrast at its stated level.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 9,
+      "record_id": "R009",
       "key": "du2023unipi",
       "alias": "UniPi",
       "title": "Learning Universal Policies via Text-Guided Video Generation",
@@ -294,10 +323,13 @@
       "locator": "NeurIPS2023 §4.1 Table 2; §3.3 decoder",
       "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/1d5b9233ad716a43be5c0d3023cb82d0-Abstract-Conference.html",
       "granularity": "predictive generator",
-      "rationale": "The action decoder and simulated block-task protocol are retained. Frame consistency and the temporal hierarchy change the generator and its computation."
+      "rationale": "The action decoder and simulated block-task protocol are retained. Frame consistency and the temporal hierarchy change the generator and its computation.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 10,
+      "record_id": "R010",
       "key": "ebert2018visualforesight",
       "alias": "Visual Foresight",
       "title": "Visual Foresight: Model-Based Deep Reinforcement Learning for Vision-Based Robotic Control",
@@ -316,13 +348,16 @@
       "result": "Long 20/45/66%; short 83/83/83%; registration benefit depends on horizon.",
       "locator": "arXiv v1 §V-B and IX-B Table II",
       "url": "https://arxiv.org/abs/1812.00568v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded localization and readout",
+      "rationale": "The video-MPC comparison changes current-observation tracking and localization together with the trajectory readout. Its horizon-dependent pushing results leave the effect of the environmental forecast itself unresolved.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 11,
+      "record_id": "R011",
       "key": "fan2026dreamavoid",
-      "alias": "",
+      "alias": "DreamAvoid",
       "title": "DreamAvoid: Critical-Phase Test-Time Dreaming to Avoid Failures in VLA Policies",
       "authors": "Fan et al.",
       "year": "2026",
@@ -340,12 +375,22 @@
       "locator": "arXiv v2 §4 AblationStudy Table 2; Appendix C.2 and A4.3",
       "url": "https://arxiv.org/abs/2605.11750v2",
       "granularity": "bundle omitted in sensitivity check",
-      "rationale": "The stochastic proposer and candidate budget are retained. Switching from random selection adds video prediction and the evaluator together."
+      "rationale": "The stochastic proposer and candidate budget are retained. Switching from random selection adds video prediction and the evaluator together.",
+      "provenance": "original_r9",
+      "shared_arms": [
+        {
+          "shared_arm_id": "DreamAvoid-full-DA-ABL",
+          "reported_arm": "Full DA-ABL: 72.5% four-task mean success",
+          "relationship": "same reported configuration and result",
+          "note": "R011 compares this reported configuration with SDE proposals plus random selection; R012 compares it with repeated ODE proposals using the same evaluator. The source reports the same full-model result; individual trial reuse is not separately established."
+        }
+      ]
     },
     {
       "id": 12,
+      "record_id": "R012",
       "key": "fan2026dreamavoid",
-      "alias": "",
+      "alias": "DreamAvoid",
       "title": "DreamAvoid: Critical-Phase Test-Time Dreaming to Avoid Failures in VLA Policies",
       "authors": "Fan et al.",
       "year": "2026",
@@ -362,11 +407,21 @@
       "result": "57.5 → 72.5% mean; supports need for useful candidate pool; does not isolate predictive scoring.",
       "locator": "arXiv v2 §4 Table 2; Appendix C.2",
       "url": "https://arxiv.org/abs/2605.11750v2",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded proposer distribution",
+      "rationale": "The evaluator and candidate count are retained while ODE and SDE change the proposed action distribution. This contrast tests proposal diversity and the availability of useful candidates.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": [
+        {
+          "shared_arm_id": "DreamAvoid-full-DA-ABL",
+          "reported_arm": "Full DA-ABL: 72.5% four-task mean success",
+          "relationship": "same reported configuration and result",
+          "note": "R011 compares this reported configuration with SDE proposals plus random selection; R012 compares it with repeated ODE proposals using the same evaluator. The source reports the same full-model result; individual trial reuse is not separately established."
+        }
+      ]
     },
     {
       "id": 13,
+      "record_id": "R013",
       "key": "fourdwam",
       "alias": "",
       "title": "4D-WAM: Infusing Spatiotemporal Awareness into World Action Models through Trajectory Fields",
@@ -386,10 +441,13 @@
       "locator": "arXiv v2 §4.2 Table 3; §3 alignment; Table 5 objectives",
       "url": "https://arxiv.org/abs/2608.08023v2",
       "granularity": "training supervision",
-      "rationale": "Compare the LingBot-VA base and the trajectory-alignment training change in the same clean-training experiment. Credit the alignment objectives together."
+      "rationale": "Compare the LingBot-VA base and the trajectory-alignment training change in the same clean-training experiment. Credit the alignment objectives together.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 14,
+      "record_id": "R014",
       "key": "gao2026dreamdojo",
       "alias": "",
       "title": "DreamDojo: A Generalist Robot World Model from Large-Scale Human Videos",
@@ -408,11 +466,14 @@
       "result": "Table 10 full relative+chunked+temporal PSNR 17.630 vs 16.199 GR1; counterfactual 20.980 vs 19.448. Prediction metrics support adaptation only.",
       "locator": "ICML2026 original §§4.2–4.4 Tables 2, 10; policy agreement Fig 4",
       "url": "https://proceedings.mlr.press/v306/gao26q.html",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded prediction and agreement endpoints",
+      "rationale": "The pretraining and architecture comparisons report video fidelity, while the separate policy-success study measures evaluator agreement. The retained record contains no intervention endpoint showing an executed policy benefit.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 15,
+      "record_id": "R015",
       "key": "georgiev2025pwm",
       "alias": "",
       "title": "PWM: Policy Learning with Multi-Task World Models",
@@ -432,10 +493,13 @@
       "locator": "ICLR2025 §§3.1, 3.3, 4.3 Fig 8a; Fig 2c distinct illustration",
       "url": "https://openreview.net/pdf/0fe074c3e381416bf721162e1ab5d9616721c455.pdf",
       "granularity": "predictive model design",
-      "rationale": "Changes to activations and regularization test the predictive model under the same family of learned dynamics and policy optimization."
+      "rationale": "Changes to activations and regularization test the predictive model under the same family of learned dynamics and policy optimization.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 16,
+      "record_id": "R016",
       "key": "guan2026jopat",
       "alias": "JOPAT",
       "title": "Point Tracking Improves World Action Models",
@@ -446,19 +510,29 @@
       "use_label": "Action generation",
       "endpoint": "Simulated and physical task success",
       "comparison": "Latent-only/track-only/joint prediction modalities",
-      "other_changes": "Matched pretrain data/optimization/finetune; modalities and inference branches covary The training targets and inference branches vary together.",
+      "other_changes": "Matched pretrain data/optimization/finetune; modalities and inference branches covary The training targets and inference branches vary together. The joint real-robot arm (57.5%) is also reported in Table 5; see shared_arms.csv for the relationship to R098.",
       "downstream": true,
       "specific": false,
       "bundled_omitted": false,
       "direction": "improves",
       "result": "LIBERO-Long 77.4/26.2/96.4%; 4 real tasks 35.0/15.0/57.5%. Identifies joint-target bundle; cannot separate training vs runtime effect.",
-      "locator": "arXiv v1 §5.3 Tables 3–4; §5.4 Table 5 visibility",
+      "locator": "arXiv v1 §5.3 Tables 3–4 (Table 5 visibility is separately extracted in R098)",
       "url": "https://arxiv.org/abs/2605.23856v1",
       "granularity": "excluded coupled configuration",
-      "rationale": "Visual-only, track-only and joint variants change both the supervised outputs and the shared denoising input to the acting policy. Matched data and schedules support a comparison of configurations."
+      "rationale": "Visual-only, track-only and joint variants change both the supervised outputs and the shared denoising input to the acting policy. Matched data and schedules support a comparison of configurations.",
+      "provenance": "original_r9",
+      "shared_arms": [
+        {
+          "shared_arm_id": "JOPAT-joint-SO101",
+          "reported_arm": "Joint model: 57.5% = 23/40 SO-101 successes",
+          "relationship": "same reported configuration and result",
+          "note": "Tables 4 and 5 repeat the joint-model real-robot result. The paper does not separately identify whether the underlying evaluation run was reused; no independence is inferred. R016 also includes a distinct LIBERO modality experiment."
+        }
+      ]
     },
     {
       "id": 17,
+      "record_id": "R017",
       "key": "guo2026vlaw",
       "alias": "",
       "title": "VLAW: Iterative Co-Improvement of Vision-Language-Action Policy and World Model",
@@ -477,11 +551,14 @@
       "result": "On 50 replay interaction clips FP 11 → 1, FN 2 → 4; video diagnostics 256 clips. Distinct from Appendix C labeling audit.",
       "locator": "ICML2026 formal §5.2 Table 1; raw official PDF directly read",
       "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/guo26i/guo26i.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded replay prediction endpoint",
+      "rationale": "The interaction replay comparison measures predicted event labels on recorded clips. Online trajectories change both data quantity and failure coverage; lower false positives and higher false negatives describe the prediction tradeoff.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 18,
+      "record_id": "R018",
       "key": "guo2026vlaw",
       "alias": "",
       "title": "VLAW: Iterative Co-Improvement of Vision-Language-Action Policy and World Model",
@@ -500,11 +577,14 @@
       "result": "86.8 vs 75.2% (+11.6 pp); formal abstract reports 11.6 pp synthetic-data gain; plot values inherited from prior original visual check. 5 task categories 50 evaluations/task.",
       "locator": "ICML2026 formal §5.1 AppendixTable2; rawPDF now read; exact plot values inherited",
       "url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/guo26i/guo26i.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded training data and recipe",
+      "rationale": "Real rollout counts are matched, but generated and filtered examples and the policy-training recipe change together. The physical success difference evaluates the complete co-improvement procedure.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 19,
+      "record_id": "R019",
       "key": "hafner2019planet",
       "alias": "PlaNet",
       "title": "Learning Latent Dynamics for Planning from Pixels",
@@ -524,10 +604,13 @@
       "locator": "ICML2019 §5 latent dynamics comparison",
       "url": "https://proceedings.mlr.press/v97/hafner19a.html",
       "granularity": "predictor dynamics",
-      "rationale": "The compared deterministic and stochastic architectures change the learned transition inside the same planning algorithm."
+      "rationale": "The compared deterministic and stochastic architectures change the learned transition inside the same planning algorithm.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 20,
+      "record_id": "R020",
       "key": "hafner2020dreamer",
       "alias": "Dreamer",
       "title": "Dream to Control: Learning Behaviors by Latent Imagination",
@@ -544,13 +627,16 @@
       "bundled_omitted": false,
       "direction": "improves",
       "result": "Fig 8 reconstruction supports stronger control than reward-only; task-dependent graphical comparison; no shared effect estimate.",
-      "locator": "ICLR2020 §4 Fig 8 and §6; original PDF directly read",
-      "url": "https://arxiv.org/pdf/1912.01603",
+      "locator": "ICLR2020; arXiv v3 §§4, 6 Figure 8",
+      "url": "https://arxiv.org/pdf/1912.01603v3",
       "granularity": "training supervision",
-      "rationale": "The representation objective changes within the same Dreamer model-based learner. The reported visual-control experiments provide the execution endpoint."
+      "rationale": "The representation objective changes within the same Dreamer model-based learner. The reported visual-control experiments provide the execution endpoint.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 21,
+      "record_id": "R021",
       "key": "hafner2020dreamer",
       "alias": "Dreamer",
       "title": "Dream to Control: Learning Behaviors by Latent Imagination",
@@ -567,13 +653,16 @@
       "bundled_omitted": false,
       "direction": "mixed",
       "result": "Fig 7 no-value fails long-horizon acrobot/hopper but succeeds reactive walker; identifies consumer return construction, not world-model contribution.",
-      "locator": "ICLR2020 §3 Fig 7; original PDF",
-      "url": "https://arxiv.org/pdf/1912.01603",
-      "granularity": "",
-      "rationale": ""
+      "locator": "ICLR2020; arXiv v3 §§3, 6 Figure 7",
+      "url": "https://arxiv.org/pdf/1912.01603v3",
+      "granularity": "excluded consumer return construction",
+      "rationale": "The learned dynamics is retained while terminal-value bootstrapping changes long-horizon credit assignment. The extracted return comparison evaluates how the consumer optimizes imagined trajectories.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 22,
+      "record_id": "R022",
       "key": "hafner2025dreamerv3",
       "alias": "DreamerV3",
       "title": "Mastering diverse control tasks through world models",
@@ -593,10 +682,13 @@
       "locator": "Nature2025 Ablations Fig 6b; full formal HTML directly read",
       "url": "https://www.nature.com/articles/s41586-025-08744-2",
       "granularity": "training supervision",
-      "rationale": "The compared stop-gradient interventions alter which signals train the representation while retaining the Dreamer algorithm."
+      "rationale": "The compared stop-gradient interventions alter which signals train the representation while retaining the Dreamer algorithm.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 23,
+      "record_id": "R023",
       "key": "hansen2024tdmpc2",
       "alias": "",
       "title": "TD-MPC2: Scalable, Robust World Models for Continuous Control",
@@ -615,11 +707,14 @@
       "result": "Fig 9 across 3 difficult tasks and 80-task model; 3 seeds 95%CIs; reported normalization/stability benefit. No chart values digitized.",
       "locator": "ICLR2024 §4 Ablations Fig 9 Appendix D/F",
       "url": "https://arxiv.org/abs/2310.16828v2",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded coupled optimization components",
+      "rationale": "Normalization, actor learning, regression, and Q-ensemble choices act within coupled representation and value optimization. The retained ablations do not identify a separate environmental forecast intervention.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 24,
+      "record_id": "R024",
       "key": "heiden2020augmenting",
       "alias": "",
       "title": "Augmenting Differentiable Simulators with Neural Networks to Close the Sim2Real Gap",
@@ -638,11 +733,14 @@
       "result": "§V qualitative trajectory-fit reduction for cube sim-to-sim and real double pendulum; no executed policy benefit measured in these experiments.",
       "locator": "arXiv2020 original §§III–V Fig 1",
       "url": "https://arxiv.org/abs/2007.06045v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded system identification endpoint",
+      "rationale": "Analytical and residual parameters and the identification optimizer vary together. The inspected experiments measure state-trajectory fit without evaluating a controller that consumes the fitted predictions.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 25,
+      "record_id": "R025",
       "key": "hu2026navthinker",
       "alias": "",
       "title": "NavThinker: Action-Conditioned World Models for Coupled Prediction and Planning in Social Navigation",
@@ -662,10 +760,20 @@
       "locator": "arXiv v1 §V-C Tables III–IV; §V-E physical scope",
       "url": "https://arxiv.org/abs/2603.15359v1",
       "granularity": "bundle omitted in sensitivity check",
-      "rationale": "The DD-PPO baseline provides the receiving navigation learner. The added trained look-ahead and its feature fusion constitute the full intervention."
+      "rationale": "The DD-PPO baseline provides the receiving navigation learner. The added trained look-ahead and its feature fusion constitute the full intervention.",
+      "provenance": "original_r9",
+      "shared_arms": [
+        {
+          "shared_arm_id": "NavThinker-lookahead-no-trajectory-reward",
+          "reported_arm": "Lookahead enabled, trajectory reward disabled: 55.87% single-robot SR",
+          "relationship": "same reported configuration and result",
+          "note": "R025 uses this reported configuration as the alternative to the DD-PPO baseline; R026 uses it as the comparator before adding trajectory reward. Individual trial reuse is not separately established."
+        }
+      ]
     },
     {
       "id": 26,
+      "record_id": "R026",
       "key": "hu2026navthinker",
       "alias": "",
       "title": "NavThinker: Action-Conditioned World Models for Coupled Prediction and Planning in Social Navigation",
@@ -685,10 +793,20 @@
       "locator": "arXiv v1 §V-C Table III",
       "url": "https://arxiv.org/abs/2603.15359v1",
       "granularity": "excluded changed task reward",
-      "rationale": "Predictive features remain available. This arm adds a trajectory-derived reward term to the consumer objective. It does not compare two estimates of the same reward."
+      "rationale": "Predictive features remain available. This arm adds a trajectory-derived reward term to the consumer objective. It does not compare two estimates of the same reward.",
+      "provenance": "original_r9",
+      "shared_arms": [
+        {
+          "shared_arm_id": "NavThinker-lookahead-no-trajectory-reward",
+          "reported_arm": "Lookahead enabled, trajectory reward disabled: 55.87% single-robot SR",
+          "relationship": "same reported configuration and result",
+          "note": "R025 uses this reported configuration as the alternative to the DD-PPO baseline; R026 uses it as the comparator before adding trajectory reward. Individual trial reuse is not separately established."
+        }
+      ]
     },
     {
       "id": 27,
+      "record_id": "R027",
       "key": "huang2024safedreamer",
       "alias": "",
       "title": "SafeDreamer: Safe Reinforcement Learning with World Models",
@@ -707,11 +825,14 @@
       "result": "5 runs; 10 evaluation episodes 1000 steps; lower cost limit can lower both cost and reward (Figs 21–22). Main whole-algorithm rewards/cost improvements do not isolate predictor.",
       "locator": "ICLR2024 §6 Discussion Fig 4/5 and Appendix cost-limit Figs21–22",
       "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/ece182f93af26c64187ba3f7dfd4309a-Paper-Conference.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded complete safety algorithm",
+      "rationale": "The compared safety controllers change search horizon, actor learning, cost estimation, and constraint optimization. Reward and violation outcomes describe the overall safety procedure and its risk-return settings.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 28,
+      "record_id": "R028",
       "key": "huang2025particleformer",
       "alias": "",
       "title": "ParticleFormer: A 3D Point Cloud World Model for Multi-Object, Multi-Material Robotic Manipulation",
@@ -731,10 +852,13 @@
       "locator": "CoRL2025 formal PMLR305 §§3.3–3.4, 4.4 Fig 5; Appendix C Fig 10; fullPDF directly read",
       "url": "https://raw.githubusercontent.com/mlresearch/v305/main/assets/huang25c/huang25c.pdf",
       "granularity": "predictive model training",
-      "rationale": "The hybrid loss changes the learned model while retaining the architecture and MPPI setup. Final-state mismatch is measured after real execution."
+      "rationale": "The hybrid loss changes the learned model while retaining the architecture and MPPI setup. Final-state mismatch is measured after real execution.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 29,
+      "record_id": "R029",
       "key": "huang2025particleformer",
       "alias": "",
       "title": "ParticleFormer: A 3D Point Cloud World Model for Multi-Object, Multi-Material Robotic Manipulation",
@@ -753,11 +877,14 @@
       "result": "Table 2 rope MSE .00017 vs .00025 and CD+HD .149 vs .178 improve, CD .016 vs .013 worsens. Table 1 cloth CD .096 vs .082 also worse. Formal prose says all metrics but table shows exceptions.",
       "locator": "CoRL2025 formal Table 1 and Appendix B.1 Table 2 p15",
       "url": "https://raw.githubusercontent.com/mlresearch/v305/main/assets/huang25c/huang25c.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded dynamics fidelity endpoint",
+      "rationale": "Hybrid-loss variants are compared on dynamics error and geometric distances. Different metrics move in different directions, and the retained record contains no downstream policy-execution contrast.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 30,
+      "record_id": "R030",
       "key": "huang2026fomofd",
       "alias": "FoMo-FD",
       "title": "Failure Detection for Surgical Robot Imitation Policies via Flow-Matching World Modeling",
@@ -776,11 +903,14 @@
       "result": "Wrist-view FDR 87.2 → 96.6%; global 90.6; token 88.8. FDR not executed recovery or prevented failure.",
       "locator": "arXiv v1 §V-A Fig 5; §V-B horizon Fig 6",
       "url": "https://arxiv.org/abs/2607.27511v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded failure alarm endpoint",
+      "rationale": "Action-conditioning variants are evaluated by rollout failure-detection and false-alarm rates. The comparison measures alarm discrimination without testing corrective actions or prevented physical failures.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 31,
+      "record_id": "R031",
       "key": "huang2026scvc",
       "alias": "SCVC",
       "title": "Selective Cross-View Consistency for World Action Models: Held-Out Viewpoint Robustness Without Test-Time Camera Information",
@@ -800,10 +930,13 @@
       "locator": "arXiv v1 §VI Table II; §VIII second-seed caveats; Appendix scope in main text",
       "url": "https://arxiv.org/abs/2608.21402v1",
       "granularity": "excluded unchanged future target",
-      "rationale": "Consistency acts on action, proprioception and value. The future images are exempt, so the comparison changes policy regularization."
+      "rationale": "Consistency acts on action, proprioception and value. The future images are exempt, so the comparison changes policy regularization.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 32,
+      "record_id": "R032",
       "key": "jang2025dreamgen",
       "alias": "",
       "title": "DreamGen: Unlocking Generalization in Robot Learning through Video World Models",
@@ -822,11 +955,14 @@
       "result": "GR1 DP task average 22.0 → 27.0%, but hammering 35.0 → 15.0%; GR00T N1 average 37.0 → 46.0%. 9 physical tasks across platforms; no common run-level uncertainty extracted.",
       "locator": "CoRL2025 PMLR305 formal PDF §§2.4, 3.1 and Appendix I Table 5 (p20); screened main results and appendices G–J",
       "url": "https://raw.githubusercontent.com/mlresearch/v305/main/assets/jang25a/jang25a.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded added data and action labels",
+      "rationale": "Adding generated trajectories also adds inferred action labels and changes the policy-training mixture. The physical success contrast leaves generator quality coupled to the quantity and labeling of training experience.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 33,
+      "record_id": "R033",
       "key": "janner2019mbpo",
       "alias": "MBPO",
       "title": "When to Trust Your Model: Model-Based Policy Optimization",
@@ -846,12 +982,15 @@
       "locator": "NeurIPS2019 formal PDF §6.2 Figure 3 (design ablations); Figure 4 is model-exploitation diagnostic, not design ablation",
       "url": "https://proceedings.neurips.cc/paper_files/paper/2019/file/5faf461eff3099671ad63c6f3f094f7f-Paper.pdf",
       "granularity": "model-generated experience",
-      "rationale": "Branch length and the supply of model replay change in the SAC family. Model replay also changes sample composition and computation."
+      "rationale": "Branch length and the supply of model replay change in the SAC family. Model replay also changes sample composition and computation.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 34,
+      "record_id": "R034",
       "key": "jiang2026futurertc",
-      "alias": "",
+      "alias": "FutureRTC",
       "title": "FutureRTC: Real-Time Robot Execution with Anticipatory-Conditioned Action Chunking",
       "authors": "Jiang et al.",
       "year": "2026",
@@ -869,12 +1008,15 @@
       "locator": "v1 §7 Table 3; checked Table 2/8 trained-module ablations too",
       "url": "https://arxiv.org/abs/2607.24008v1",
       "granularity": "excluded timing",
-      "rationale": "The sequence index changes with the oracle execution-time observation held fixed. This diagnostic measures timing."
+      "rationale": "The sequence index changes with the oracle execution-time observation held fixed. This diagnostic measures timing.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 35,
+      "record_id": "R035",
       "key": "kim2026cosmospolicy",
-      "alias": "",
+      "alias": "Cosmos Policy",
       "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
       "authors": "Kim et al.",
       "year": "2026",
@@ -892,12 +1034,15 @@
       "locator": "ICLR2026 formal full PDF Appendix A.4.1 Table 5 p22; inspected caption, training regime and cumulative ablation definitions",
       "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/748becc400a57c0e31cfe6a2e7951467-Paper-Conference.pdf",
       "granularity": "training supervision",
-      "rationale": "In the two retained policy-only arms, auxiliary value supervision and world-model/value sample groups are absent in both. Only retention of the future-state target is counted here."
+      "rationale": "In the two retained policy-only arms, auxiliary value supervision and world-model/value sample groups are absent in both. Only retention of the future-state target is counted here.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 36,
+      "record_id": "R036",
       "key": "kim2026cosmospolicy",
-      "alias": "",
+      "alias": "Cosmos Policy",
       "title": "Cosmos Policy: Fine-Tuning Video Models for Visuomotor Control and Planning",
       "authors": "Kim et al.",
       "year": "2026",
@@ -914,11 +1059,14 @@
       "result": "Model-based planning average score +12.5 points over base on two challenging ALOHA tasks; 8 branches on 8H100, ~4.9s search; comparison does not isolate forecast from added search/value adaptation.",
       "locator": "ICLR2026 formal full PDF §5.3 Figure 7; Appendix A.4.2 timing pp21–22",
       "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/748becc400a57c0e31cfe6a2e7951467-Paper-Conference.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded model value and search adaptation",
+      "rationale": "Model-based planning adds adapted dynamics, a rollout-trained value function, and candidate-search computation. The physical progress gain does not separate forecast information from search and value adaptation.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 37,
+      "record_id": "R037",
       "key": "kipf2020cswm",
       "alias": "C-SWM",
       "title": "Contrastive Learning of Structured World Models",
@@ -937,11 +1085,14 @@
       "result": "SpaceInvaders original 10-step H@1=11.8%; 2maps 8.2%, 5maps 11.8%, 10maps 9.0%; capacity increase not monotonic.",
       "locator": "v2 §4 and Appendix Table 3; checked ranking tables and environment variants; no task-success inference",
       "url": "https://arxiv.org/abs/1911.12247v2",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded latent ranking endpoint",
+      "rationale": "The comparison varies feature-map capacity and reports successor ranking accuracy. The checked experiments do not execute a policy using these capacity variants.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 38,
+      "record_id": "R038",
       "key": "li2025worldeval",
       "alias": "",
       "title": "WorldEval: World Model as Real-World Robot Policies Evaluator",
@@ -960,11 +1111,14 @@
       "result": "Policy 2Vec Pearson.939/MMRV.192 vs VQVAE−.862/.292 and one-hot−.333/.416 across five tasks.",
       "locator": "v1 §4.3 Table 2; §4 setup and Appendix B inspected",
       "url": "https://arxiv.org/abs/2505.19017v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded evaluator agreement endpoint",
+      "rationale": "Action encodings are compared through correlation, ranking violations, and fidelity against physical reference results. The physical trials validate the evaluator rather than measure an intervention on a newly acting policy.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 39,
+      "record_id": "R039",
       "key": "li2026dream2fix",
       "alias": "Dream2Fix",
       "title": "Learning Actionable Manipulation Recovery via Counterfactual Failure Synthesis",
@@ -983,11 +1137,14 @@
       "result": "Recovery 46%vs 36% on real-world benchmark and 40%vs 30% on OpenVLA deployment.",
       "locator": "v1 §IV-D recovery-rate table; §§III-B/C synthetic-failure construction; checked reported correction results",
       "url": "https://arxiv.org/abs/2603.13528v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded recovery model and training recipe",
+      "rationale": "The recovery systems use different VLMs and failure-data training recipes. The physical recovery contrast does not isolate the contribution of generated failures or one predictive signal.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 40,
+      "record_id": "R040",
       "key": "li2026drivevlaw0",
       "alias": "",
       "title": "DriveVLA-W0: World Models Amplify Data Scaling Law in Autonomous Driving",
@@ -1006,13 +1163,16 @@
       "result": "6VA PDMS 85.6 vs 6V84.1; action expert ranking reverses between NAVSIM103k and in-house 70M frames; proxy endpoint retained.",
       "locator": "ICLR2026 formal full PDF §4.4 Tables 4–6 and Figure 4; checked full ablation discussion",
       "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0d70423f59c5fdd24f0dd3fa52e34623-Paper-Conference.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded NAVSIM proxy endpoint",
+      "rationale": "Vision-action and vision-only pretraining are compared under a shared finetuning setup. The reported PDMS endpoint is an offline planning proxy without an executed closed-loop driving contrast.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 41,
+      "record_id": "R041",
       "key": "li2026dypesvla",
-      "alias": "",
+      "alias": "DyPES-VLA",
       "title": "DyPES-VLA: Learning Shared Dynamics Priors and Embodiment-Specific Control for Cross-Embodiment Manipulation",
       "authors": "Li et al.",
       "year": "2026",
@@ -1030,10 +1190,13 @@
       "locator": "v1 §4.4 Table 5; §3 future-head deployment; main cross-system results excluded from narrow effect",
       "url": "https://arxiv.org/abs/2608.06374v1",
       "granularity": "training supervision",
-      "rationale": "The future loss changes with the action architecture and embodiment experts retained. The future head is skipped at deployment."
+      "rationale": "The future loss changes with the action architecture and embodiment experts retained. The future head is skipped at deployment.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 42,
+      "record_id": "R042",
       "key": "li2026farl",
       "alias": "",
       "title": "Failure-Aware RL: Reliable Offline-to-Online Reinforcement Learning with Self-Recovery for Real-World Manipulation",
@@ -1052,11 +1215,14 @@
       "result": "BoundedPush failure episodes 951 ± 52 vs RecRL1251 ± 293; physical finetuned FragilePushWall return 363.65 vs UniO4369.15, DisturbedPush 384.52 vs 308.29, BoundedSoccer 638.96 vs 615.97.",
       "locator": "v1 §VI Figure 6 and Tables II–III; checked four simulated failure environments and three physical return comparisons",
       "url": "https://arxiv.org/abs/2601.07821v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded coupled recovery procedure",
+      "rationale": "Offline recovery preparation, critic design, thresholds, and policy learning vary across FARL and its baselines. Failure counts and physical returns assess these complete recovery procedures.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 43,
+      "record_id": "R043",
       "key": "lingbot",
       "alias": "LingBot-VA",
       "title": "Causal World Modeling for Robot Control",
@@ -1076,10 +1242,13 @@
       "locator": "RSS2026 formal §IV-D Table III; §III two-stage video and inverse dynamics; no equivalence to TableS2 main variant assumed",
       "url": "https://roboticsproceedings.org/rss22/p016.pdf",
       "granularity": "excluded replacement of predictive path",
-      "rationale": "The action-only variant replaces the explicit video and inverse-dynamics pipeline. The original sequential prediction-to-action path is not a retained receiving procedure."
+      "rationale": "The action-only variant replaces the explicit video and inverse-dynamics pipeline. The original sequential prediction-to-action path is not a retained receiving procedure.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 44,
+      "record_id": "R044",
       "key": "liu2026navforesee",
       "alias": "",
       "title": "NavForesee: A Unified Vision-Language World Model for Hierarchical Planning and Dual-Horizon Navigation Prediction",
@@ -1099,10 +1268,13 @@
       "locator": "v2 §IV-B Table II exact cells (rows1, 4; 3, 5), Table III horizon and Appendix II-D; checked HTML table cell positions",
       "url": "https://arxiv.org/abs/2512.01550v2",
       "granularity": "bundle omitted in sensitivity check",
-      "rationale": "The planner and short predictor are retained. The full long-horizon prediction branch and its learned use change together."
+      "rationale": "The planner and short predictor are retained. The full long-horizon prediction branch and its learned use change together.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 45,
+      "record_id": "R045",
       "key": "liu2026navforesee",
       "alias": "",
       "title": "NavForesee: A Unified Vision-Language World Model for Hierarchical Planning and Dual-Horizon Navigation Prediction",
@@ -1122,10 +1294,13 @@
       "locator": "v2 §IV-B Table II exact cells (rows1, 4; 3, 5), Table III horizon and Appendix II-D; checked HTML table cell positions",
       "url": "https://arxiv.org/abs/2512.01550v2",
       "granularity": "bundle omitted in sensitivity check",
-      "rationale": "The planner and long predictor are absent in both arms. The short predictive branch and its learned use change together."
+      "rationale": "The planner and long predictor are absent in both arms. The short predictive branch and its learned use change together.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 46,
+      "record_id": "R046",
       "key": "liu2026physicallygroundedjepa",
       "alias": "Physically Grounded JEPA",
       "title": "Toward Physically Grounded JEPA World Models for Goal-Conditioned Robotic Planning",
@@ -1145,10 +1320,13 @@
       "locator": "v2 §III-A/B Table I; Table II latent straightening separately proxy",
       "url": "https://arxiv.org/abs/2609.03565v2",
       "granularity": "training supervision",
-      "rationale": "Measured state alignment is added to inverse-dynamics training. The latent-distance CEM planner and both tasks and start-goal sets are retained."
+      "rationale": "Measured state alignment is added to inverse-dynamics training. The latent-distance CEM planner and both tasks and start-goal sets are retained.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 47,
+      "record_id": "R047",
       "key": "liu2026worldvlaloop",
       "alias": "",
       "title": "World-VLA-Loop: Closed-Loop Learning of Video World Model and VLA Policy",
@@ -1168,10 +1346,13 @@
       "locator": "v2 Appendix B.2 Table 6; §3.3 and§4.3 inspected; Table 3 before/after posttraining is bundled comparison",
       "url": "https://arxiv.org/abs/2602.06508v2",
       "granularity": "forecast-derived outcome score",
-      "rationale": "The generation and policy update frameworks are shared. The native head reads predicted latents and the VLM reads rendered frames. This contrast changes the success estimator."
+      "rationale": "The generation and policy update frameworks are shared. The native head reads predicted latents and the VLM reads rendered frames. This contrast changes the success estimator.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 48,
+      "record_id": "R048",
       "key": "lu2026dawn",
       "alias": "DAWN",
       "title": "The DAWN of World-Action Interactive Models",
@@ -1190,13 +1371,16 @@
       "result": "Prediction 82.8 → 85.2, refinement → 87.9; rounds 4=87.9, 5=87.2, 6=86.9 nonmonotonic; no pooled SR claim.",
       "locator": "v1 §3.3 Tables 3, 5 and AppendixTables8–10; ablation256² differs main512×256",
       "url": "https://arxiv.org/abs/2605.11550v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded NAVSIM proxy and refinement budget",
+      "rationale": "Predictor and iterative-refinement variants are assessed by NAVSIM PDMS. Refinement rounds also change computation, and the retained record provides no closed-loop task-completion endpoint.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 49,
+      "record_id": "R049",
       "key": "ma2026tacpac",
-      "alias": "",
+      "alias": "TacPAC",
       "title": "TacPAC: Tactile Prediction and Real-Time Action Correction in World-Action Models for Contact-Rich Manipulation",
       "authors": "Ma et al.",
       "year": "2026",
@@ -1214,10 +1398,13 @@
       "locator": "v1 §4.3 Table 1 and cache-disabled pathway text; Table 2 timing separate",
       "url": "https://arxiv.org/abs/2609.05266v1",
       "granularity": "predictive readout",
-      "rationale": "Access to predicted tactile context changes under the same current touch, expert, plan and correction architecture."
+      "rationale": "Access to predicted tactile context changes under the same current touch, expert, plan and correction architecture.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 50,
+      "record_id": "R050",
       "key": "openwam",
       "alias": "",
       "title": "OpenWAM: An Open, Modular Exploration Towards Systematic World-Action Model Pretraining",
@@ -1236,11 +1423,14 @@
       "result": "Training-mask mean SR Isolated 87.41%, VideoSeesAction 87.63%, ActionSeesVideo 92.39%, Mutual 92.15%; reverse path addition slightly lowers point estimate 92.39 → 92.15; reported matched mask experiment.",
       "locator": "v1 §4.2.2 Table 2; §4.2.3 schedules; inspected training mask definitions and Table 1 architectures",
       "url": "https://arxiv.org/abs/2609.07398v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded observed and future context masks",
+      "rationale": "Training masks alter access to both observed and predicted video features within the same architecture. The success comparison identifies the visibility configuration while future-only information remains entangled with observed context.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 51,
+      "record_id": "R051",
       "key": "patel2026pgrd",
       "alias": "PGRD",
       "title": "Learning Physics-Guided Residual Dynamics for Deformable Object Simulation",
@@ -1260,10 +1450,13 @@
       "locator": "v1 §V-A and Figure 8; §III velocity residual, Appendix A/Table III andMPPI parameters checked",
       "url": "https://arxiv.org/abs/2607.13451v1",
       "granularity": "predictor dynamics",
-      "rationale": "A learned residual changes the tuned spring-mass prediction under the same MPPI and goal cost."
+      "rationale": "A learned residual changes the tuned spring-mass prediction under the same MPPI and goal cost.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 52,
+      "record_id": "R052",
       "key": "pfaff2021meshgraphnets",
       "alias": "MeshGraphNets",
       "title": "Learning Mesh-Based Simulation with Graph Networks",
@@ -1282,11 +1475,14 @@
       "result": "Fig 5 GNS diverges on cloth, mesh positions help but fail dynamic meshes; learned vs groundtruth remeshing similar accuracy with interpolation penalty.",
       "locator": "v1 §4 Figure 5 and Appendix training-noise details; inspected simulation/ablation evaluation scope",
       "url": "https://arxiv.org/abs/2010.03409v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded simulation fidelity endpoint",
+      "rationale": "Graph connectivity and mesh-resolution variants are evaluated on recursive simulation and remeshing error. The cited experiments do not evaluate a policy consuming those simulation variants.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 53,
+      "record_id": "R053",
       "key": "prismwam",
       "alias": "",
       "title": "PrismWAM: Decoupling State Representations in World Action Models",
@@ -1306,12 +1502,15 @@
       "locator": "v1 §4 component Table 3; future-RGB supervision row; inspected Table 7 task breakdown andTable12 distinct main configuration",
       "url": "https://arxiv.org/abs/2610.26564v1",
       "granularity": "training supervision",
-      "rationale": "The future RGB loss changes under the same model family and evaluation protocol."
+      "rationale": "The future RGB loss changes under the same model family and evaluation protocol.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 54,
+      "record_id": "R054",
       "key": "qin2026dextouch",
-      "alias": "",
+      "alias": "DexTouch-WM",
       "title": "DexTouch-WM: Learning Action-Conditioned Tactile World Models from Human Touch for Dexterous Robot Manipulation",
       "authors": "Qin et al.",
       "year": "2026",
@@ -1328,13 +1527,16 @@
       "result": "Mean Pearson.84425vs.64625; task PlacePhone.939vs.945, StackBowls.889vs.906 worsen while others improve; StandBottle same MMRV.067.",
       "locator": "v2 §IV-D Table III; sample protocol and mixture definitions inspected",
       "url": "https://arxiv.org/abs/2609.20649v2",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded evaluator agreement endpoint",
+      "rationale": "The two adaptation mixtures are tested as evaluators of the same existing policies. Pearson correlation and rank violations measure agreement with physical reference outcomes; policy-training utility is extracted separately.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 55,
+      "record_id": "R055",
       "key": "qin2026dextouch",
-      "alias": "",
+      "alias": "DexTouch-WM",
       "title": "DexTouch-WM: Learning Action-Conditioned Tactile World Models from Human Touch for Dexterous Robot Manipulation",
       "authors": "Qin et al.",
       "year": "2026",
@@ -1352,10 +1554,13 @@
       "locator": "v2 §IV-E Table IV; compared all12 learner-task rows; normalized rubric scores not SR",
       "url": "https://arxiv.org/abs/2609.20649v2",
       "granularity": "model-generated experience",
-      "rationale": "The two adapted generators furnish imagined data to the same learner with the same real and imagined counts. Adaptation mix and output distribution travel with this intervention."
+      "rationale": "The two adapted generators furnish imagined data to the same learner with the same real and imagined counts. Adaptation mix and output distribution travel with this intervention.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 56,
+      "record_id": "R056",
       "key": "quevedo2026worldgym",
       "alias": "",
       "title": "WorldGym: World Model as An Environment for Policy Evaluation",
@@ -1374,11 +1579,14 @@
       "result": "17 tasks, 3policies, 10starts; reported physical ranking preserved; Table 8 BridgeV1 → V2 MSE.015 → .010, LPIPS.131 → .073, SSIM.735 → .827 measures fidelity.",
       "locator": "ICLR2026 formal §§4.1–4.2 Figures4/6; Appendix F Table 8; checked evaluation algorithms and no new-policy intervention in inspected comparisons",
       "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/7f5e909ac0324db03506b380c695ffaf-Abstract-Conference.html",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded evaluator validation endpoint",
+      "rationale": "WorldGym checks generated-environment results against previously observed physical rankings. Policy-checkpoint and world-model-size changes supply evaluator and fidelity diagnostics without a matched intervention improving a receiving policy.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 57,
+      "record_id": "R057",
       "key": "rigter2024avid",
       "alias": "",
       "title": "AVID: Adapting Video Diffusion Models to World Models",
@@ -1397,11 +1605,14 @@
       "result": "RT1 full FVD 39.3/AER 1.609 vs NoConditioning 36.2/1.775, better FVD with worse action consistency; CoinrunNoMask beats full across several metrics.",
       "locator": "v1 §4.3 Table 3 and Appendix A.2 Table 6; Appendix B.3 AER regressor; no policy success inferred",
       "url": "https://arxiv.org/abs/2410.12822v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded action consistency and video proxies",
+      "rationale": "The matched adapter variants are compared using video fidelity and an action-error ratio obtained from an action regressor. These proxies do not report task execution by a policy using each variant.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 58,
+      "record_id": "R058",
       "key": "sanchez2020gns",
       "alias": "GNS",
       "title": "Learning to Simulate Complex Physics with Graph Networks",
@@ -1420,11 +1631,14 @@
       "result": "Optimal noise differs for one-step and recursive error on Goop; more message-passing improves both at increased computation; no curve digitization.",
       "locator": "ICML2020 formal §§4–5 Figure 4 training-noise/message-passing ablations; supplied-state tests",
       "url": "https://proceedings.mlr.press/v119/sanchez-gonzalez20a.html",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded particle prediction endpoint",
+      "rationale": "Input-noise and message-passing ablations measure one-step and recursive particle-state error, with computational costs changing for message count. No command-executing planner is evaluated in this record.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 59,
+      "record_id": "R059",
       "key": "shanks2025dreamernav",
       "alias": "",
       "title": "DreamerNav: Learning-Based Autonomous Navigation in Dynamic Indoor Environments Using World Models",
@@ -1443,11 +1657,14 @@
       "result": "Simulated success.72 vs .64/.56/.48; physical two scenarios preliminary qualitative; no universal sim-to-real success rate.",
       "locator": "Publisher2025 fulltext §§3–5 simulation-comparison table and physical scenarios; training hyperparams and curriculum checked",
       "url": "https://doi.org/10.3389/frobt.2025.1655171",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded complete navigation procedures",
+      "rationale": "DreamerNav and its navigation baselines differ in world model, observations, curriculum, planning, and learning algorithm. Simulated success and preliminary physical trajectories describe overall procedures.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 60,
+      "record_id": "R060",
       "key": "shi2026drivewam",
       "alias": "",
       "title": "DriveWAM: Video Generative Priors Enable Scalable World-Action Modeling for Autonomous Driving",
@@ -1466,11 +1683,14 @@
       "result": "Video supervision ADE/FDE at 4 s 1.23/3.79 to 0.83/2.47 m; no executed driving endpoint in this comparison.",
       "locator": "v1 §4.4 Table 4; main NAVSIM result and Appendix A-D also screened",
       "url": "https://arxiv.org/abs/2605.28544v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded open-loop driving endpoint",
+      "rationale": "Joint video supervision changes under matched clip counts and update steps, but its reported endpoint is open-loop ADE and FDE. The extracted contrast therefore supplies prediction and planning-proxy evidence.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 61,
+      "record_id": "R061",
       "key": "su2026worldscape2",
       "alias": "",
       "title": "WorldScape Policy 2.0: Empowering Steerable World Action Modeling with Reasoning-Augmented Memory",
@@ -1489,11 +1709,14 @@
       "result": "RoboTwin clean/randomized average 40.91 → 44.67 → 46.25 → 47.89%; supports added context/reasoning in WAM, not independent future-prediction gain.",
       "locator": "v1 §4.5 Table 5; clean-only ablations, unlike mixed-data main Table 2",
       "url": "https://arxiv.org/abs/2607.18840v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded memory and reasoning context",
+      "rationale": "The staged variants add short-term memory, long-term memory, and subgoal reasoning while prediction remains enabled. The task-success changes identify access to context and reasoning within the joint model.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 62,
+      "record_id": "R062",
       "key": "su2026worldscape2",
       "alias": "",
       "title": "WorldScape Policy 2.0: Empowering Steerable World Action Modeling with Reasoning-Augmented Memory",
@@ -1512,11 +1735,14 @@
       "result": "Average 47.30 → 47.89%; measures semantic-training contribution, not an isolated environment-future branch.",
       "locator": "v1 §4.5 Table 6; same Stage3 protocol, clean-only training",
       "url": "https://arxiv.org/abs/2607.18840v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded semantic training objective",
+      "rationale": "Semantic forcing changes event-level training under the shared Stage 3 protocol. The recorded contrast does not separate a predicted environmental-future target from semantic policy training.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 63,
+      "record_id": "R063",
       "key": "thomas2021imagining",
       "alias": "SMBPO",
       "title": "Safe Reinforcement Learning by Imagining the Near Future",
@@ -1535,11 +1761,14 @@
       "result": "Larger C reduces violations while slowing reward learning; no common scalar improvement or precise digitized curve estimate used.",
       "locator": "NeurIPS2021 §§4.1–4.3 Figs3–4; §3.2 Eq6 versus §4 Eq10",
       "url": "https://proceedings.neurips.cc/paper/2021/file/73b277c11266681122132d024f53a75b-Paper.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded safety objective and algorithm",
+      "rationale": "Changing the unsafe-state penalty changes the risk-return objective, and the complete-algorithm baselines also use different optimization procedures. The return-violation tradeoff does not isolate predictive information.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 64,
+      "record_id": "R064",
       "key": "vpp2",
       "alias": "VPP2",
       "title": "Video Prediction Policy 2: Predict Better, Act Better",
@@ -1558,11 +1787,14 @@
       "result": "Human 0.48 → 0.80 and robot 0.42 → 0.90; these are generated-video instruction-following rates.",
       "locator": "v4 §4.1 Table 1; §§4.2 and Appendix C screened separately",
       "url": "https://arxiv.org/abs/2610.10270v4",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded generated video endpoint",
+      "rationale": "Event-level and fixed-step schedules are evaluated through instruction following in generated videos. These human and robot video scores provide no corresponding task-execution contrast.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 65,
+      "record_id": "R065",
       "key": "vpp2",
       "alias": "VPP2",
       "title": "Video Prediction Policy 2: Predict Better, Act Better",
@@ -1581,11 +1813,14 @@
       "result": "ALOHA zero-shot average 58.5%, pi 0.5 40.0%, Fast-WAM 20.5%; complete-system comparison; RoboDojo average SR 32.26%.",
       "locator": "v4 §4.2 Fig 8 and RoboDojo protocol; Appendix C.4 Tables 7–8; no matched history/future removal found in inspected policy comparisons",
       "url": "https://arxiv.org/abs/2610.10270v4",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded complete policy configurations",
+      "rationale": "The compared policies differ in backbone, predictive objective, action pathway, and training. The RoboDojo configuration additionally includes historical observations and staged post-training, so its results remain system-level.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 66,
+      "record_id": "R066",
       "key": "wang2024drivewm",
       "alias": "Drive-WM",
       "title": "Driving into the Future: Multiview Visual Forecasting and Planning with World Model for Autonomous Driving",
@@ -1604,11 +1839,14 @@
       "result": "Average L2 1.02 → 0.80 m and collision proxy 0.93 → 0.26%; object-only → map*object keeps L2 .80 and collision .27 → .26%.",
       "locator": "CVPR2024 §3.3 Tables 3–4",
       "url": "https://openaccess.thecvf.com/content/CVPR2024/papers/Wang_Driving_into_the_Future_Multiview_Visual_Forecasting_and_Planning_with_CVPR_2024_paper.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded open-loop driving proxies",
+      "rationale": "The command pool is shared while generated-image rewards and selection change. The extracted endpoints are nuScenes trajectory error and collision proxies, with no closed-loop execution result in this comparison.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 67,
+      "record_id": "R067",
       "key": "wang2026interactive",
       "alias": "IWS",
       "title": "Interactive World Simulator for Robot Policy Training and Evaluation",
@@ -1628,10 +1866,13 @@
       "locator": "v1 §4.3 Fig 5 and Appendix rollout/data protocol; §4.4 evaluation-agreement experiment separately screened",
       "url": "https://arxiv.org/abs/2603.08546v1",
       "granularity": "model-generated experience",
-      "rationale": "Real versus simulator demonstration source changes while each receiving learner and its total demonstrations remain the same."
+      "rationale": "Real versus simulator demonstration source changes while each receiving learner and its total demonstrations remain the same.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 68,
+      "record_id": "R068",
       "key": "wang2026simtorealwam",
       "alias": "Sim-to-Real WAM",
       "title": "Efficient Sim-to-Real Transfer of World-Action Models from Synthetic Priors",
@@ -1650,11 +1891,14 @@
       "result": "4 tasks ×10 real trials; average 35% vs 5%/25% DP references; component attribution expressly left to future work.",
       "locator": "v1 §§2.1–2.4 Table 1; full short paper and conclusion screened",
       "url": "https://arxiv.org/abs/2606.31101v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded synthetic and real training systems",
+      "rationale": "The synthetic-only policy and real-demonstration baselines differ in video prior, data source and count, domain randomization, and architecture. The forty physical trials compare complete training systems.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 69,
+      "record_id": "R069",
       "key": "wu2023slotformer",
       "alias": "",
       "title": "SlotFormer: Unsupervised Visual Dynamics Simulation with Object-Centric Models",
@@ -1674,10 +1918,13 @@
       "locator": "v2 §4.4 Table 5; Appendix C readout, Appendix E.2 Table 13 ten-fold values",
       "url": "https://arxiv.org/abs/2210.05861v2",
       "granularity": "predictive readout",
-      "rationale": "The classifier gains predicted temporal slots relative to initial-frame slots while the pretrained representation and benchmark template are retained."
+      "rationale": "The classifier gains predicted temporal slots relative to initial-frame slots while the pretrained representation and benchmark template are retained.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 70,
+      "record_id": "R070",
       "key": "wu2026oscar",
       "alias": "",
       "title": "OSCAR: Omni-Embodiment Action-Conditioned World Model for Robotics",
@@ -1696,11 +1943,14 @@
       "result": "Skeleton/latent-action: MMRV.571/1.429 and Spearman .750/.643 improve; Pearson .852/.867 moves oppositely.",
       "locator": "v2 §§5.3–5.4 Tables 3–4; Appendix A.10 metrics, calibration filter and VLM labels",
       "url": "https://arxiv.org/abs/2606.04463v2",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded evaluator agreement endpoint",
+      "rationale": "Conditioning representations are compared through generated-policy-video scores and agreement metrics. Physical-session references validate policy evaluation; the extracted record does not test an intervention improving policy execution.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 71,
+      "record_id": "R071",
       "key": "xwam",
       "alias": "X-WAM",
       "title": "Unified 4D World Action Modeling from Video Priors with Asynchronous Denoising",
@@ -1720,10 +1970,13 @@
       "locator": "v2 §4.3 Table 4(a); §§3.3–3.4; table result distinct from mixed-data RoboTwin result",
       "url": "https://arxiv.org/abs/2604.26694v2",
       "granularity": "training supervision",
-      "rationale": "The depth target and training branch change under matched data and schedule. The depth branch runs only in training for the comparison recorded here."
+      "rationale": "The depth target and training branch change under matched data and schedule. The depth branch runs only in training for the comparison recorded here.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 72,
+      "record_id": "R072",
       "key": "yang2024unisim",
       "alias": "UniSim",
       "title": "Learning Interactive Real-World Simulators",
@@ -1742,11 +1995,14 @@
       "result": "Four recent frames better than one; distant exponential history hurts; more than four does not further improve reported Ego4D video metrics.",
       "locator": "ICLR2024 formal §3.2 Table 1; Appendix E data ablations screened",
       "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/c4d66eae503694424123b93ac0fbaf17-Paper-Conference.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded history conditioned video metrics",
+      "rationale": "The number and temporal spacing of history frames vary within the simulator, and the endpoints are Ego4D FVD and CLIP metrics. The history variants are not paired with policy-execution tests in this record.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 73,
+      "record_id": "R073",
       "key": "yang2024unisim",
       "alias": "UniSim",
       "title": "Learning Interactive Real-World Simulators",
@@ -1765,11 +2021,14 @@
       "result": "Table 3 reports improved task execution in generated simulator; Fig 8 and Appendix A.3 show zero-shot physical executions; no numeric real success fraction inferred.",
       "locator": "ICLR2024 formal §4.2 Table 3 Fig 8; Appendix D.2 and A.3; qualitative physical endpoint",
       "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/c4d66eae503694424123b93ac0fbaf17-Paper-Conference.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded simulator reward and optimization",
+      "rationale": "Simulator post-training adds imagined rollouts, a learned steps-to-completion reward, and optimizer updates. The generated-environment outcomes and qualitative physical executions assess the resulting post-training package.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 74,
+      "record_id": "R074",
       "key": "yang2025driveoccworld",
       "alias": "Drive-OccWorld",
       "title": "Driving in the Occupancy World: Vision-Centric 4D Occupancy Forecasting and Planning via World Models for Autonomous Driving",
@@ -1788,11 +2047,14 @@
       "result": "Removing agent/road/volume or refinement worsens collision proxy; no-refinement average L2 .37/collision.20% versus full .28/.09%.",
       "locator": "AAAI2025 formal §4.4 Table 8; Tables 5–7 and references screened; publisher landing access denied, author-hosted formal PDF opened",
       "url": "https://april.zju.edu.cn/wp-content/papercite-data/pdf/yang2025dow.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded open-loop occupancy planning",
+      "rationale": "Occupancy costs and BEV refinement are ablated through open-loop trajectory and collision metrics. The reported planning proxies do not establish an executed closed-loop benefit.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 75,
+      "record_id": "R075",
       "key": "ye2026dreamzero",
       "alias": "DreamZero",
       "title": "World Action Models are Zero-shot Policies",
@@ -1811,11 +2073,14 @@
       "result": "On 9 unseen tasks, task progress 38.3 → 55.4% robot-video transfer and 38.3 → 54.3% human-video transfer; 72 multiview trajectories/source; 10k steps on 1:1 pretraining mix. Separate new-body adaptation uses 55 trajectories.",
       "locator": "v1 §5.1 Q4 Table 2/Fig 11 and Q5/Fig 12; Appendix F/G evaluation protocols",
       "url": "https://arxiv.org/abs/2602.15922v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded extra cross embodiment data",
+      "rationale": "Video-only transfer adds cross-embodiment examples and fitting while measuring physical task progress. The retained comparison lacks a matched additional-data control that would separate predictive content from the new training exposure.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 76,
+      "record_id": "R076",
       "key": "ye2026dreamzero",
       "alias": "DreamZero",
       "title": "World Action Models are Zero-shot Policies",
@@ -1834,13 +2099,16 @@
       "result": "Four-step DreamZero: 83% ± 6.1% task progress (350 ms). One-step DreamZero: 52% ± 10.2% (150 ms). One-step Flash: 74% ± 10.1% (150 ms). Uncertainty is the reported standard error.",
       "locator": "arXiv v1 §5.1 Q6, Table 3; §3.2.5 and Appendix D.3 describe the training schedule.",
       "url": "https://arxiv.org/abs/2602.15922v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded denoising training and compute",
+      "rationale": "Four-step, one-step, and Flash policies differ in training or denoising schedule and inference computation. The physical progress and latency contrast assesses the resulting acceleration configurations.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 77,
+      "record_id": "R077",
       "key": "yuan2026fastwam",
-      "alias": "",
+      "alias": "Fast-WAM",
       "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
       "authors": "Yuan et al.",
       "year": "2026",
@@ -1858,12 +2126,22 @@
       "locator": "v2 §§3.3, 4.3.2 Tables 1–2; mixed-data RoboTwin protocol",
       "url": "https://arxiv.org/abs/2603.16666v2",
       "granularity": "training supervision",
-      "rationale": "The video objective changes and the action architecture and inference procedure stay intact."
+      "rationale": "The video objective changes and the action architecture and inference procedure stay intact.",
+      "provenance": "original_r9",
+      "shared_arms": [
+        {
+          "shared_arm_id": "Fast-WAM-Base",
+          "reported_arm": "Base: 91.8% RoboTwin and 97.6% LIBERO mean success",
+          "relationship": "same reported configuration and result",
+          "note": "R077 uses the reported Base result as the video-co-training alternative; R078 compares this same Base configuration with Joint and IDM. Individual trial reuse is not separately established."
+        }
+      ]
     },
     {
       "id": 78,
+      "record_id": "R078",
       "key": "yuan2026fastwam",
-      "alias": "",
+      "alias": "Fast-WAM",
       "title": "Fast-WAM: Do World Action Models Need Test-time Future Imagination?",
       "authors": "Yuan et al.",
       "year": "2026",
@@ -1880,11 +2158,21 @@
       "result": "RoboTwin 91.8/90.6/91.3%; LIBERO 97.6/98.5/98.0%; Base 190 ms versus IDM 810 ms; no isolated runtime-query intervention.",
       "locator": "v2 §§3.3, 4.3.2–4.3.3 Tables 1–2 Fig 4; physical same60h demonstrations/30ksteps",
       "url": "https://arxiv.org/abs/2603.16666v2",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded joint training and deployment paths",
+      "rationale": "Base, Joint, and IDM vary training noise, token attention, and deployment computation together. Their success and latency differences characterize world-action configurations without a single runtime future-access intervention.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": [
+        {
+          "shared_arm_id": "Fast-WAM-Base",
+          "reported_arm": "Base: 91.8% RoboTwin and 97.6% LIBERO mean success",
+          "relationship": "same reported configuration and result",
+          "note": "R077 uses the reported Base result as the video-co-training alternative; R078 compares this same Base configuration with Joint and IDM. Individual trial reuse is not separately established."
+        }
+      ]
     },
     {
       "id": 79,
+      "record_id": "R079",
       "key": "yuan2026visualqualitystudytesttime",
       "alias": "Beyond Visual Quality",
       "title": "Beyond Visual Quality: A Study of Test-Time Planning with World Action Models",
@@ -1904,10 +2192,13 @@
       "locator": "v1 §IV Table I, §IV-A controlled selection and Appendix A-D; learned-value row pools two panels",
       "url": "https://arxiv.org/abs/2609.24745v1",
       "granularity": "forecast scoring",
-      "rationale": "The score changes at the same model, sampler, horizon and four-candidate budget. The one-candidate reference is separate."
+      "rationale": "The score changes at the same model, sampler, horizon and four-candidate budget. The one-candidate reference is separate.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 80,
+      "record_id": "R080",
       "key": "yuan2026visualqualitystudytesttime",
       "alias": "Beyond Visual Quality",
       "title": "Beyond Visual Quality: A Study of Test-Time Planning with World Action Models",
@@ -1926,13 +2217,16 @@
       "result": "Uniform 68.9% versus oracle 79.2%; only 6/48 states mixed outcomes at K=16, concentrated in two tasks; quantifies headroom, not deployable predictive score.",
       "locator": "v1 §III-B Fig 1 and Appendix A-B saved48-state panel; reconstructed64-state/full-chunk panels separate",
       "url": "https://arxiv.org/abs/2609.24745v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded realized outcome oracle",
+      "rationale": "The oracle selects using realized candidate outcomes that a deployed scorer cannot access. Shared-state continuations quantify available selection headroom, with nested candidates supplying dependent observations.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 81,
+      "record_id": "R081",
       "key": "zhang2026contactworld",
-      "alias": "",
+      "alias": "ContactWorld",
       "title": "ContactWorld: What Representations Matter for Vision–Tactile Latent World Models in Contact-Rich Manipulation",
       "authors": "Zhang et al.",
       "year": "2026",
@@ -1950,10 +2244,13 @@
       "locator": "v3 §IV-E Table VIII; Table VI prediction error and Table III twelve-task results screened separately",
       "url": "https://arxiv.org/abs/2606.13877v3",
       "granularity": "forecast scoring",
-      "rationale": "The terminal objective changes from multimodal to visual-only while the PC+TacFF predictor and planner are retained. The width change is a separate diagnostic."
+      "rationale": "The terminal objective changes from multimodal to visual-only while the PC+TacFF predictor and planner are retained. The width change is a separate diagnostic.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 82,
+      "record_id": "R082",
       "key": "zhang2026foresight",
       "alias": "",
       "title": "Foresight: Failure Detection for Long-Horizon Robotic Manipulation with Action-Conditioned World Model Latents",
@@ -1972,13 +2269,16 @@
       "result": "404 physical evaluations=360 policy-task episodes+44 separate Franka episodes; alarm discrimination measures detection, no measured reduction in physical failures attributed.",
       "locator": "v1 §§4.1–4.4, 5.2–5.3; experimental/Franka appendix; heterogeneous total retained",
       "url": "https://arxiv.org/abs/2606.23085v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded alarm discrimination endpoint",
+      "rationale": "Representation and conformal-threshold variants are evaluated through failure-alarm AUC and balanced accuracy. The detector does not replace policy actions, and the heterogeneous physical total is retained as alarm evidence.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 83,
+      "record_id": "R083",
       "key": "zhang2026vjepapolicy",
-      "alias": "",
+      "alias": "V-JEPA Policy",
       "title": "V-JEPA Policy: Building Effective World–Action Models on Predictive Visual Latents",
       "authors": "Zhang et al.",
       "year": "2026",
@@ -1996,12 +2296,22 @@
       "locator": "v1 Appendix D Table 9; Appendix E downstream training budgets and predictor pretraining",
       "url": "https://arxiv.org/abs/2609.37250v1",
       "granularity": "training supervision",
-      "rationale": "The future-latent objective changes and the learned action queries and deployment path are retained."
+      "rationale": "The future-latent objective changes and the learned action queries and deployment path are retained.",
+      "provenance": "original_r9",
+      "shared_arms": [
+        {
+          "shared_arm_id": "V-JEPA-future-queries-no-future-loss",
+          "reported_arm": "Future queries without future loss: 91.65% LIBERO and 68.81% LIBERO-Plus",
+          "relationship": "same reported configuration and result",
+          "note": "R083 uses this reported configuration as the no-future-loss comparator; R084 uses it as the future-query alternative to context-only. Individual trial reuse is not separately established."
+        }
+      ]
     },
     {
       "id": 84,
+      "record_id": "R084",
       "key": "zhang2026vjepapolicy",
-      "alias": "",
+      "alias": "V-JEPA Policy",
       "title": "V-JEPA Policy: Building Effective World–Action Models on Predictive Visual Latents",
       "authors": "Zhang et al.",
       "year": "2026",
@@ -2018,11 +2328,21 @@
       "result": "LIBERO 92.55 → 91.65%, LIBERO-Plus 65.86 → 68.81%; future query architecture alone has benchmark-dependent outcome.",
       "locator": "v1 Appendix D Table 9; shared recipe; one seed; does not isolate learned forecast quality",
       "url": "https://arxiv.org/abs/2609.37250v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded query pathway without future target",
+      "rationale": "Both arms omit the explicit future-prediction loss, while one adds trainable future queries. The task-dependent success change tests query architecture without identifying learned environmental prediction.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": [
+        {
+          "shared_arm_id": "V-JEPA-future-queries-no-future-loss",
+          "reported_arm": "Future queries without future loss: 91.65% LIBERO and 68.81% LIBERO-Plus",
+          "relationship": "same reported configuration and result",
+          "note": "R083 uses this reported configuration as the no-future-loss comparator; R084 uses it as the future-query alternative to context-only. Individual trial reuse is not separately established."
+        }
+      ]
     },
     {
       "id": 85,
+      "record_id": "R085",
       "key": "zhao2026geometricverification",
       "alias": "GeoBoN",
       "title": "Test-Time Scaling for World Action Models via Zero-Shot Geometric Verification",
@@ -2042,10 +2362,13 @@
       "locator": "v1 §4.4 Table 3; Table 4 equal-budget gate diagnostic; four benchmark-WAM settings",
       "url": "https://arxiv.org/abs/2607.17454v1",
       "granularity": "forecast scoring",
-      "rationale": "The equal-budget comparison changes the score in X-WAM. Candidate dumps are shared offline, and online trajectories are evaluated under the same budget."
+      "rationale": "The equal-budget comparison changes the score in X-WAM. Candidate dumps are shared offline, and online trajectories are evaluated under the same budget.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 86,
+      "record_id": "R086",
       "key": "zhen2025tesseract",
       "alias": "TesserAct",
       "title": "Learning 4D Embodied World Models",
@@ -2064,11 +2387,14 @@
       "result": "Against CogVideoX-backed UniPi, TesserAct improves 7 of 9 RLBench tasks and lowers 2 (microwave 72 → 70%, weighing off 68 → 62%); 100 episodes per task. Decoder and world representation differ.",
       "locator": "ICCV2025 formal §§5.2–5.2.1 Table 3 (p5343); 500 IDM examples/task; inspected main full PDF through conclusion; supplement not inspected",
       "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Zhen_Learning_4D_Embodied_World_Models_ICCV_2025_paper.pdf",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded representation and decoder system",
+      "rationale": "The reimplemented UniPi reference shares the CogVideoX backbone, but future modalities, the 4D representation, and the inverse-dynamics decoder differ. Per-task RLBench success evaluates these coupled predictive-action systems.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 87,
+      "record_id": "R087",
       "key": "zheng2024occworld",
       "alias": "",
       "title": "OccWorld: Learning a 3D Occupancy World Model for Autonomous Driving",
@@ -2087,11 +2413,14 @@
       "result": "Temporal/spatial removal worsens forecast/planning metrics; learned ego motion can itself mislead occupancy; no closed-loop success value inferred.",
       "locator": "ECCV2024 source §4 Table 4; formal PDF available separately",
       "url": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/html/2024_ECCV_2024_paper.php",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded open-loop scene and ego proxies",
+      "rationale": "Attention and ego-trajectory components are varied within the joint scene decoder. Occupancy and open-loop planning errors are reported without a corresponding closed-loop task-execution endpoint.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 88,
+      "record_id": "R088",
       "key": "zheng2026memworld",
       "alias": "",
       "title": "Mem-World: Memory-Augmented Action-Conditioned World Models for Persistent Robot Manipulation",
@@ -2110,11 +2439,14 @@
       "result": "Pearson r .85 → .97 over five tasks; evaluator agreement, not policy-training effect.",
       "locator": "v1 §4.2 Fig 4 (text mistakenly says Fig 5); 50adaptation episodes/task; full §4.1–4.3 screened",
       "url": "https://arxiv.org/abs/2606.18960v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded evaluator correlation endpoint",
+      "rationale": "Mem-World and Ctrl-World are compared through agreement with physical success across five tasks after scene and gripper adaptation. The correlation endpoint evaluates the simulators rather than a policy-training intervention.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 89,
+      "record_id": "R089",
       "key": "zheng2026memworld",
       "alias": "",
       "title": "Mem-World: Memory-Augmented Action-Conditioned World Models for Persistent Robot Manipulation",
@@ -2133,13 +2465,16 @@
       "result": "Average success 58 → 72% on three long-horizon tasks; generate 200/task then retain 20–30 successes/task.",
       "locator": "v1 §4.3 Fig 5; §4.2 baseline adaptation; supplements mentioned but unavailable in inspected HTML",
       "url": "https://arxiv.org/abs/2606.18960v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded synthetic filtering and extra updates",
+      "rationale": "Successful generated trajectories, human filtering, and additional finetuning are added together. The inspected comparison lacks matched extra-update or real-data controls, leaving these contributions coupled.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 90,
+      "record_id": "R090",
       "key": "zheng2026omnivta",
-      "alias": "",
+      "alias": "OmniVTA",
       "title": "OmniVTA: Visuo-Tactile World Modeling for Contact-Rich Robotic Manipulation",
       "authors": "Zheng et al.",
       "year": "2026",
@@ -2157,12 +2492,15 @@
       "locator": "v3 §V-C3 Tables IX–X; exact final two rows checked, section says final policy uses current vision; §V-B defines the processed-length metric",
       "url": "https://arxiv.org/abs/2603.19201v3",
       "granularity": "predictive readout",
-      "rationale": "The final two rows both retain the horizon, LTD and gating while varying future visual features. The separate tactile ablation has a configuration ambiguity."
+      "rationale": "The final two rows both retain the horizon, LTD and gating while varying future visual features. The separate tactile ablation has a configuration ambiguity.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 91,
+      "record_id": "R091",
       "key": "zheng2026omnivta",
-      "alias": "",
+      "alias": "OmniVTA",
       "title": "OmniVTA: Visuo-Tactile World Modeling for Contact-Rich Robotic Manipulation",
       "authors": "Zheng et al.",
       "year": "2026",
@@ -2180,10 +2518,13 @@
       "locator": "v3 §V-C3 Effect of predicted tactile signals and Table IX; §IV-D–E architectures; conflict explicitly retained; §V-B defines the processed-length metric",
       "url": "https://arxiv.org/abs/2603.19201v3",
       "granularity": "excluded unresolved configuration",
-      "rationale": "Table IX and the adjacent prose disagree on the gating configuration for the tactile horizon comparison."
+      "rationale": "Table IX and the adjacent prose disagree on the gating configuration for the tactile horizon comparison.",
+      "provenance": "original_r9",
+      "shared_arms": []
     },
     {
       "id": 92,
+      "record_id": "R092",
       "key": "zhou2026drivedreamerpolicy",
       "alias": "",
       "title": "DriveDreamer-Policy: A Geometry-Grounded World–Action Model for Unified Generation and Planning",
@@ -2202,11 +2543,14 @@
       "result": "PDMS 88.0 → 88.5 depth, 88.9 video, 89.2 both; video quality separately improves with depth, neither proves closed-loop driving gain.",
       "locator": "v1 §4.3 Table 4 world-learning controls; Tables 5–6 and §4.4 qualitative cases",
       "url": "https://arxiv.org/abs/2604.01765v1",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded NAVSIM planning proxy",
+      "rationale": "Action-only and joint depth or video objectives use matched training budgets. Their PDMS differences measure a trajectory-scored planning proxy without an executed closed-loop driving endpoint.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
     },
     {
       "id": 93,
+      "record_id": "R093",
       "key": "zhu2026wmpo",
       "alias": "",
       "title": "WMPO: World Model-based Policy Optimization for Vision-Language-Action Models",
@@ -2225,14 +2569,362 @@
       "result": "Physical base/DP O/WMPO 53/60/70% over 30 trials/arm; DP O and WMPO share 128 real trajectories. MimicGen P128mean 37.3 → 47.1%, P1280 42.4 → 57.6%.",
       "locator": "ICLR2026 formal §§4.2, 4.6 Table 1; Appendix C physical outcomes; no prediction-only isolation asserted",
       "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/6605c7d1c1ae1521b328d036df5be1ae-Abstract-Conference.html",
-      "granularity": "",
-      "rationale": ""
+      "granularity": "excluded model data reward and optimization",
+      "rationale": "The methods share a real-trajectory budget, but model-generated data, reward alignment, and on-policy optimization change together. Simulated and physical success evaluates the complete post-training procedure.",
+      "provenance": "retrospective_from_r9_record",
+      "shared_arms": []
+    },
+    {
+      "id": 94,
+      "record_id": "R094",
+      "key": "yin2026foveawam",
+      "alias": "FoveaWAM",
+      "title": "FoveaWAM: Role-Aware 4D World-Action Modeling for Dynamic Manipulation",
+      "authors": "Yin et al.",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "train",
+      "use_label": "Policy training",
+      "endpoint": "Simulated OnTimeBench dynamic manipulation SR",
+      "comparison": "Future-target supervision vs current-target supervision (w/o future); deployed action path retained",
+      "other_changes": "Same model architecture, 15.1 ms p95 deployment latency, and 1,400 shared held-out scenes (14 tasks x 100 scenes); evaluated under both native latency and paused physics; real-robot evaluation uses a separate protocol. Sparse-flow removal is a separate ablation, not the change defining this future-target contrast.",
+      "downstream": true,
+      "specific": true,
+      "bundled_omitted": false,
+      "direction": "mixed",
+      "result": "Table 3 reports the full model at 82.1% native, 34.1% with +150 ms delay, and 90.3% paused; its w/o-future deltas are -4.3, -3.4, and +0.2 pp respectively. Thus retaining future supervision gives +4.3 pp native (77.8% -> 82.1%), +3.4 pp with added delay, and -0.2 pp paused (90.5% -> 90.3%); the alternative rates are calculated from the reported full values and deltas. Rotation-sensitive native gain: +12.6 pp.",
+      "locator": "arXiv v1 §3.4, §5.3 Table 3, Appendix B.2–B.3",
+      "url": "https://arxiv.org/html/2611.31705v1#S5.SS3",
+      "granularity": "training supervision",
+      "rationale": "The future-target and current-target alternatives retain the deployed action path and are tested in the same 1,400 scenes. Native and paused-physics results have different directions. The flow-removal arm is a separate diagnostic.",
+      "provenance": "original_r9",
+      "shared_arms": []
+    },
+    {
+      "id": 95,
+      "record_id": "R095",
+      "key": "won2026affect",
+      "alias": "AFFECT",
+      "title": "Learning What Actions Change: Action Effect Matching for Dynamics-Faithful World Models",
+      "authors": "Won et al.",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "plan",
+      "use_label": "Planning & selection",
+      "endpoint": "Simulated UR5e and physical ALOHA-2 task SR",
+      "comparison": "DreamDojo vs DreamDojo + AFFECT action-effect matching inside fixed proposal ensemble and success scorer",
+      "other_changes": "Same 5-checkpoint GCIQL proposal ensemble (from one training run, not 5 independent seeds) and frozen DINOv2-base success scorer; AFFECT training objective and perturbation-paired schedule vary together; rollout trial count per task not tabulated; Uniform 46.7% is a separate non-WM reference.",
+      "downstream": true,
+      "specific": true,
+      "bundled_omitted": false,
+      "direction": "improves",
+      "result": "Simulated UR5e (five OGBench pick-and-place tasks): 60.0% -> 68.3% (+8.3 pp; Uniform 46.7%). Physical ALOHA-2 (one long-horizon task comprising three subtasks): +8.4 pp over the baseline world model.",
+      "locator": "arXiv v1 §4.2 Fig. 3, Appendix A.10",
+      "url": "https://arxiv.org/html/2611.25980v1#S4.SS2",
+      "granularity": "predictive model training",
+      "rationale": "The proposal generator and success estimator remain fixed while the world model is retrained with action-effect matching. Attribution covers the AFFECT objective and its training procedure together.",
+      "provenance": "original_r9",
+      "shared_arms": []
+    },
+    {
+      "id": 96,
+      "record_id": "R096",
+      "key": "shan2026watcher",
+      "alias": "WAtcher",
+      "title": "WAtcher: Watching Ahead for Safe Robotic Manipulation with Efficient World-Action Models",
+      "authors": "Shan et al.",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "execute",
+      "use_label": "Execution & intervention",
+      "endpoint": "Physical UR7e staged hazard incidence and simulated RoboTwin closed-loop hazard/SR",
+      "comparison": "Safe-Guard without imagined future frames vs full Safe-Guard reading 2-step imagined visual futures under the same host WAM and bounded retreat",
+      "other_changes": "Same host WAM, retreat controller, and external Safe-Guard architecture; UR7e staged hazard test uses 3 scenarios x 20 paired layouts (60 runs, two video observers blind to the condition) adapted on 258 human-verified windows; RoboTwin Table 2 matches rejection rate across 4 tasks x 20 trials. Separate no-guard vs Safe-Guard UR7e nominal SR over 200 trials (4 seeds x 10 x 5 tasks) is 75.5% -> 74.0% with 3/60 false alarms in obstacle-free controls.",
+      "downstream": true,
+      "specific": true,
+      "bundled_omitted": false,
+      "direction": "improves",
+      "result": "Physical UR7e hazards drop 13/60 -> 6/60 (no guard 43/60; depth check 19/60; ContactGuard-style 11/60; 3/60 obstacle-free false alarms). RoboTwin Table 2 (matched rejection): clean hazards 12.5% -> 6.3% (SR 87.5% -> 88.8%), random hazards 16.3% -> 10.0% (SR 80.0% -> 82.5%).",
+      "locator": "arXiv v1 §5.3 Table 2, §5.6 Table 6, Appendix H",
+      "url": "https://arxiv.org/html/2611.34124v1",
+      "granularity": "predictive readout",
+      "rationale": "Toggles whether the external runtime safety monitor reads 2-step imagined future frames while retaining the same host WAM and retreat mechanism. Clean physical and simulated component control.",
+      "provenance": "original_r9",
+      "shared_arms": []
+    },
+    {
+      "id": 97,
+      "record_id": "R097",
+      "key": "wu2025forewarn",
+      "alias": "FOREWARN",
+      "title": "From Foresight to Forethought: VLM-In-the-Loop Policy Steering via Latent Alignment",
+      "authors": "Wu et al.",
+      "year": "2025",
+      "venue": "Proceedings of Robotics: Science and Systems",
+      "use": "plan",
+      "use_label": "Planning & selection",
+      "endpoint": "Physical Franka preference-aligned task SR",
+      "comparison": "Classifier-Dyn-Latent and VLM-DynLat-Category vs FOREWARN narration-aligned VLM verifier on identical latent world-model predictions",
+      "other_changes": "Same base diffusion policy (100 samples clustered into 6 DTW candidate modes) and same latent world model; 20 physical trials per task and method; FOREWARN vs Classifier-Dyn-Latent changes verifier architecture and language-alignment interface together, while FOREWARN vs VLM-DynLat-Category holds the VLM backbone fixed.",
+      "downstream": true,
+      "specific": true,
+      "bundled_omitted": false,
+      "direction": "improves",
+      "result": "Familiar task descriptions (Cup/Bag/Fork): FOREWARN 80/70/70% ties Classifier-Dyn-Latent 80/70/70% (VLM-DynLat-Category 80/40/50%). Novel task descriptions: FOREWARN 80/70/60% vs Classifier-Dyn-Latent 0/10/20% and VLM-DynLat-Category 30/40/30% (Base policy 50/40/30%; VLM-Act w/o WM 30/50/20%).",
+      "locator": "RSS 2025 p. 8 Table II (= arXiv v3 §V-B Table II, Appendix A.1/B.1)",
+      "url": "https://www.roboticsproceedings.org/rss21/p076.pdf#page=8",
+      "granularity": "forecast scoring",
+      "rationale": "Holds the candidate generator and latent world model fixed while varying how the verifier consumes predicted latents. Against Classifier-Dyn-Latent both verifier and language interface change as a unit; against VLM-DynLat-Category the VLM backbone is also held fixed.",
+      "provenance": "original_r9",
+      "shared_arms": []
+    },
+    {
+      "id": 98,
+      "record_id": "R098",
+      "key": "guan2026jopat",
+      "alias": "JOPAT",
+      "title": "Point Tracking Improves World Action Models",
+      "authors": "Guan et al.",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "train",
+      "use_label": "Policy training",
+      "endpoint": "Physical LeRobot SO-101 manipulation SR",
+      "comparison": "Remove vs retain auxiliary track-visibility output head (w/o visibility vs w/ visibility)",
+      "other_changes": "Per §4.2(4), visibility is predicted only as an output and not fed to the track encoder during denoising, so Table 5 isolates auxiliary training supervision under the same joint architecture; 4 real tasks x 10 trials/method (40/arm), no multi-seed variance, CoTracker3 pseudo-GT visibility.",
+      "downstream": true,
+      "specific": true,
+      "bundled_omitted": false,
+      "direction": "improves",
+      "result": "Real SO-101 4-task average rises 47.5% -> 57.5% (19/40 -> 23/40): Cook-Soup 40->60%, Insert-Peg 0->10%, Push-Tomato 90->100%, Pick-Grocery 60->60% (3 improve, 1 ties).",
+      "locator": "arXiv v1 §4.2(4), §5.4 Table 5, Appendix A.2",
+      "url": "https://arxiv.org/html/2605.23856v1#S5.SS4",
+      "granularity": "training supervision",
+      "rationale": "Unlike Tables 3–4 (coupled modality/inference ablation under generate), Table 5 varies only an output-only training supervision head and therefore maps to Policy training under README L9 without adding a new core paper to Any use.",
+      "provenance": "original_r9",
+      "shared_arms": [
+        {
+          "shared_arm_id": "JOPAT-joint-SO101",
+          "reported_arm": "Joint model: 57.5% = 23/40 SO-101 successes",
+          "relationship": "same reported configuration and result",
+          "note": "Tables 4 and 5 repeat the joint-model real-robot result. The paper does not separately identify whether the underlying evaluation run was reused; no independence is inferred. R016 also includes a distinct LIBERO modality experiment."
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "record_id": "R099",
+      "key": "apon2026actrosetta",
+      "alias": "ActRosetta",
+      "title": "Was the Model Given the Right Action? Auditing and Repairing Action Interfaces in Navigation World Models",
+      "authors": "Apon et al.",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "representation",
+      "use_label": "Predictive representation",
+      "endpoint": "Offline RECON visual rollout DreamSim error and model rankings",
+      "comparison": "Released NWM rollout action encoding vs ActRosetta full 3-bug repair and normalization-offset-only repair without retraining",
+      "other_changes": "Same frozen NWM checkpoint evaluated on 150 RECON clips (1–16 s); proxy visual error only (no closed-loop execution in this comparison); exploratory checkpoint-ranking and competitor-gap checks.",
+      "downstream": false,
+      "specific": false,
+      "bundled_omitted": false,
+      "direction": "mixed",
+      "result": "Full 3-bug action-interface repair cuts mean DreamSim error by 42% without retraining, changes checkpoint rankings, and shrinks or removes two competitors' advantages; fixing only normalization offset increases error (+0.048 at 1 fps, +0.110 at 4 fps).",
+      "locator": "arXiv v1 §3 Fig. 2c, Appendix P",
+      "url": "https://arxiv.org/html/2611.34739v1",
+      "granularity": "excluded proxy-only fidelity",
+      "rationale": "Measures offline perceptual error and ranking shifts without closed-loop execution. Remains in Predictive representation with downstream=no.",
+      "provenance": "original_r9",
+      "shared_arms": []
+    },
+    {
+      "id": 100,
+      "record_id": "R100",
+      "key": "apon2026actrosetta",
+      "alias": "ActRosetta",
+      "title": "Was the Model Given the Right Action? Auditing and Repairing Action Interfaces in Navigation World Models",
+      "authors": "Apon et al.",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "plan",
+      "use_label": "Planning & selection",
+      "endpoint": "Simulated World-in-World Active Recognition closed-loop SR",
+      "comparison": "World-in-World default NWM action conversion (missing normalization offset) vs repaired NWM action conversion",
+      "other_changes": "Same first 100 episodes in a seeded permutation of 551 Active Recognition episodes (26 scenes), frozen NWM (50 diffusion steps, seed 0), and Qwen2.5-VL-7B planner (temperature 0); repairs only the normalization offset in the World-in-World wrapper. This differs from the three repairs evaluated on RECON. One model/planner seed; episode agreement does not establish equivalence.",
+      "downstream": true,
+      "specific": true,
+      "bundled_omitted": false,
+      "direction": "no_change",
+      "result": "28/100 with World-in-World actions vs 28/100 with repaired actions; all 100 paired episode outcomes agree (exact McNemar p=1.0). The separate planner-only reference without NWM scores 31/100. No success-rate change was observed in this sample.",
+      "locator": "arXiv v1 §3, Appendix Q, Table S5",
+      "url": "https://arxiv.org/html/2611.34739v1",
+      "granularity": "action-interface repair (null result)",
+      "rationale": "Accepted action-interface component contrast: NWM weights, the receiving planner, and paired episodes are held fixed while the normalization-offset action encoding passed to NWM changes. All 100 observed episode outcomes agree; this is coded no_change without asserting equivalence.",
+      "provenance": "original_r9",
+      "shared_arms": []
+    },
+    {
+      "id": 101,
+      "record_id": "R101",
+      "key": "wei2026aegisvla",
+      "alias": "Aegis-VLA",
+      "title": "Aegis-VLA: Reliability-Gated Action Refinement via a Trajectory World Model for Dynamic Object Manipulation",
+      "authors": "Wei et al.",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "train",
+      "use_label": "Policy training",
+      "endpoint": "Simulated DOM dynamic object manipulation SR",
+      "comparison": "Independently trained ungated discrepancy-guided refiner vs refiner trained with current-state and future object-trajectory supervision",
+      "other_changes": "Same frozen DynamicVLA backbone (45.44%), 90 configurations x 20 trials = 1,800 trials/arm, and ungated fixed-scale (0.70) execution rule. Current object-state and future position/velocity supervision shape the shared motion context; explicit forecast positions and uncertainty are consumed by the gate in other configurations. The 50.56% arm is reused as the comparator in R102.",
+      "downstream": true,
+      "specific": true,
+      "bundled_omitted": false,
+      "direction": "improves",
+      "result": "DOM SR rises 48.11% -> 50.56% (+2.45 pp) when adding current-state and future object-trajectory supervision to the ungated discrepancy-guided refiner. This contrast identifies the combined supervision change.",
+      "locator": "arXiv v1 §IV-C Table II",
+      "url": "https://arxiv.org/html/2611.33993v1#S4.SS3",
+      "granularity": "training supervision",
+      "rationale": "Both arms deploy ungated residual refinement. Current object-state and future trajectory supervision change the shared motion context used by the refiner (Eq. 4; §IV-C). This operation is policy training. It does not isolate a future-only loss. The 50.56% arm also appears in R102.",
+      "provenance": "original_r9",
+      "shared_arms": [
+        {
+          "shared_arm_id": "Aegis-ungated-forecast",
+          "reported_arm": "Refiner + object forecasting: 50.56% DOM SR",
+          "relationship": "shared Table II arm",
+          "note": "R101 uses this arm as the trained alternative; R102 uses the same Table II arm as its comparator. Both use the reported 1,800-trial DOM protocol."
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "record_id": "R102",
+      "key": "wei2026aegisvla",
+      "alias": "Aegis-VLA",
+      "title": "Aegis-VLA: Reliability-Gated Action Refinement via a Trajectory World Model for Dynamic Object Manipulation",
+      "authors": "Wei et al.",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "execute",
+      "use_label": "Execution & intervention",
+      "endpoint": "Simulated DOM dynamic object manipulation SR",
+      "comparison": "Independently trained ungated refiner + object forecasting vs Full Aegis-VLA with Reliability Gate",
+      "other_changes": "Same frozen DynamicVLA backbone and 1,800 DOM trials/arm; bundles learned admission, uncertainty/proximity regulation, and forecast-filtered gating training supervision together; shares Full Aegis-VLA 56.72% reference with Table III. The 50.56% ungated arm is the same Table II arm used in R101; the 56.72% full-model run is reused in R103 (Table III).",
+      "downstream": true,
+      "specific": true,
+      "bundled_omitted": true,
+      "direction": "improves",
+      "result": "DOM 1,800-trial SR rises 50.56% -> 56.72% (+6.16 pp) when adding the full Reliability Gate and gating supervision (base DynamicVLA 45.44%).",
+      "locator": "arXiv v1 §IV-C Table II",
+      "url": "https://arxiv.org/html/2611.33993v1#S4.SS3",
+      "granularity": "bundle omitted in sensitivity check",
+      "rationale": "Adds learned admission, reliability regulation, and gating training targets together (+6.16 pp, 50.56% -> 56.72%). Coded as a combined intervention and omitted in the sensitivity check.",
+      "provenance": "original_r9",
+      "shared_arms": [
+        {
+          "shared_arm_id": "Aegis-ungated-forecast",
+          "reported_arm": "Refiner + object forecasting: 50.56% DOM SR",
+          "relationship": "shared Table II arm",
+          "note": "R101 uses this arm as the trained alternative; R102 uses the same Table II arm as its comparator. Both use the reported 1,800-trial DOM protocol."
+        },
+        {
+          "shared_arm_id": "Aegis-full-main-run",
+          "reported_arm": "Full Aegis-VLA: 56.72% DOM SR",
+          "relationship": "same evaluation run explicitly reused",
+          "note": "Table III explicitly reuses the main full-model evaluation run. R103 combines three inference ablations against that same full-model result."
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "record_id": "R103",
+      "key": "wei2026aegisvla",
+      "alias": "Aegis-VLA",
+      "title": "Aegis-VLA: Reliability-Gated Action Refinement via a Trajectory World Model for Dynamic Object Manipulation",
+      "authors": "Wei et al.",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "execute",
+      "use_label": "Execution & intervention",
+      "endpoint": "Simulated DOM dynamic object manipulation SR",
+      "comparison": "Same full Aegis-VLA checkpoint without retraining: full gate vs uncertainty modulation removed, learned admission bypassed, or fixed scale 0.70",
+      "other_changes": "Same trained checkpoint and 1,800 DOM trials/arm with history-validity checks retained; reuses Table II's 56.72% main evaluation run (not an independent replication); fixed-scale 0.70 row applies gate-trained residuals without gating (train–deploy rule mismatch). All three inference ablations share the 56.72% full-model reference; R102 uses that same reference.",
+      "downstream": true,
+      "specific": true,
+      "bundled_omitted": false,
+      "direction": "improves",
+      "result": "Full 56.72% drops to 55.22% (-1.50 pp) without uncertainty modulation, 51.33% (-5.39 pp) with learned admission bypassed, and 17.78% (-38.94 pp) when forcing fixed-scale 0.70 (train–deploy mismatch counterexample).",
+      "locator": "arXiv v1 §IV-C Table III",
+      "url": "https://arxiv.org/html/2611.33993v1#S4.SS3",
+      "granularity": "reliability gating readout (shared reference)",
+      "rationale": "Isolates inference-time admission (-5.39 pp to 51.33%) and uncertainty modulation (-1.50 pp to 55.22%) on one checkpoint, while 17.78% illustrates train–deploy rule mismatch. Counted once per paper in Table 9 and flagged as sharing Table II's 56.72% run. R101 and R102 also share the 50.56% arm. The three records remain eligible descriptions of different contrasts, with explicit arm dependence and no independent-vote interpretation.",
+      "provenance": "original_r9",
+      "shared_arms": [
+        {
+          "shared_arm_id": "Aegis-full-main-run",
+          "reported_arm": "Full Aegis-VLA: 56.72% DOM SR",
+          "relationship": "same evaluation run explicitly reused",
+          "note": "Table III explicitly reuses the main full-model evaluation run. R103 combines three inference ablations against that same full-model result."
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "record_id": "R104",
+      "key": "bolla2026detecting",
+      "alias": "Detecting Is Not Choosing",
+      "title": "Detecting Is Not Choosing: What a World Model Needs to Keep a VLA Policy Safe",
+      "authors": "Bolla",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "assess",
+      "use_label": "Assessment",
+      "endpoint": "Offline hazard detection AUROC vs within-state 16-candidate ranking AUROC",
+      "comparison": "State-only critic, five candidate-conditioned critics, MLP dynamics, DINOv2 latent WM, and Cosmos Policy frames on contested VLA safety decisions",
+      "other_changes": "Offline evaluation over 289 held-out contested decisions (200 episodes; 53 decisions for MLP displacement; 26 decisions for Cosmos Policy); measures detection and within-state ranking rather than closed-loop execution. Pooled and within-decision AUROC answer different questions. The Cosmos value-head selector has a separately stated -1.0 pp [-4.5, 2.0] safety change, whose denominator and endpoint protocol are unspecified in the inspected paragraph; it is not separately coded as a task-execution component contrast.",
+      "downstream": false,
+      "specific": false,
+      "bundled_omitted": false,
+      "direction": "mixed",
+      "result": "Pooled detection AUROC reaches 0.778–0.864 (matched by state-only critic at 0.864), yet within-state 16-candidate ranking is near chance: critics 0.551–0.560 (ranking loss delta -0.007), MLP dynamics 0.571, DINOv2 WM 0.45–0.46, Cosmos frames pick safe 0.42 vs 0.34 chance (6.5 mm vs 5.8 mm static error).",
+      "locator": "arXiv v1 §3.1 Fig. 1b, Appendix A",
+      "url": "https://arxiv.org/html/2611.29553v1",
+      "granularity": "excluded offline detection/ranking",
+      "rationale": "Matches r8 coding of Foresight and FoMo-FD under Assessment (downstream=no). Demonstrates state-only critic matches pooled detection (0.864) while within-state candidate ranking sits near chance (0.551–0.560).",
+      "provenance": "original_r9",
+      "shared_arms": []
+    },
+    {
+      "id": 105,
+      "record_id": "R105",
+      "key": "bolla2026detecting",
+      "alias": "Detecting Is Not Choosing",
+      "title": "Detecting Is Not Choosing: What a World Model Needs to Keep a VLA Policy Safe",
+      "authors": "Bolla",
+      "year": "2026",
+      "venue": "arXiv",
+      "use": "execute",
+      "use_label": "Execution & intervention",
+      "endpoint": "Simulated LIBERO / LIBERO-Plus / RoboCasa closed-loop safety rate and task SR",
+      "comparison": "Exact MuJoCo simulator lookahead filter + fallback vs base VLA, Gaussian state perturbation, and learned pixel-reader state estimation",
+      "other_changes": "Exact MuJoCo simulator lookahead; oracle dynamics excluded from component tests. Table 1 reports 400/200 paired episodes for pi0.5 on LIBERO-Spatial/10, 500/500 for pi0-FAST, 500 for SmolVLA Spatial, and 210/210 for pi0.5 on LIBERO-Plus Spatial/10. RoboCasa uses 107 of 150 pairs selected for matching first decisions; its reference runs lookahead without acting. Cosmos value-head selector (-1.0 pp [-4.5, 2.0]) has no specified denominator/endpoint protocol in the inspected paragraph.",
+      "downstream": true,
+      "specific": false,
+      "bundled_omitted": false,
+      "direction": "mixed",
+      "result": "Exact-simulator filtering raises safety by 11.5–25.7 pp across seven LIBERO/LIBERO-Plus policy–benchmark pairs and by 30.8 pp on the three-task RoboCasa set (107 matched pairs retained from 150; source delta from unrounded rates). pi0.5 LIBERO-10 task SR falls 88.0% -> 83.0%. In separate 200-pair LIBERO-Spatial diagnostics, 3.18 mm median state error erases 70% of the gain; the learned pixel reader keeps 6.5 pp less gain than comparable-median Gaussian state error.",
+      "locator": "arXiv v1 §3 Table 1, §3.1–§3.2 Fig. 1a, Appendix A–B",
+      "url": "https://arxiv.org/html/2611.29553v1",
+      "granularity": "excluded oracle simulator",
+      "rationale": "Per README L12, closed-loop diagnostics that rely on an oracle simulator stay outside the component-test column (analogous to FutureRTC). Retained as downstream=yes execution evidence without entering Comp.",
+      "provenance": "original_r9",
+      "shared_arms": []
     }
   ],
   "figure_dims": {
     "figure-01": {
-      "width": 2882,
-      "height": 1748
+      "width": 2934,
+      "height": 1724
     },
     "figure-02": {
       "width": 2934,
@@ -2247,16 +2939,16 @@
       "height": 1650
     },
     "figure-05": {
-      "width": 2891,
-      "height": 1339
+      "width": 1892,
+      "height": 726
     },
     "figure-06": {
       "width": 2934,
       "height": 1391
     },
     "figure-07": {
-      "width": 8800,
-      "height": 4218
+      "width": 2857,
+      "height": 1128
     }
   }
 }

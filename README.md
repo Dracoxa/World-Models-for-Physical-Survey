@@ -32,11 +32,11 @@
 
 <table>
   <tr>
-    <td align="center" width="160"><strong>75</strong><br><sub>Core Studies</sub></td>
-    <td align="center" width="160"><strong>93</strong><br><sub>Within-Study Controls</sub></td>
+    <td align="center" width="160"><strong>82</strong><br><sub>Core Studies</sub></td>
+    <td align="center" width="160"><strong>105</strong><br><sub>Extracted Comparisons</sub></td>
     <td align="center" width="160"><strong>1,650</strong><br><sub>RoboTwin 2.0 Pairs</sub></td>
     <td align="center" width="160"><strong>3,536</strong><br><sub>RoboDojo Eval Cells</sub></td>
-    <td align="center" width="160"><strong>110</strong><br><sub>Verified References</sub></td>
+    <td align="center" width="160"><strong>143</strong><br><sub>Verified References</sub></td>
   </tr>
 </table>
 
@@ -56,9 +56,9 @@
 <br>
 
 > [!IMPORTANT]
-> **Core Question:** Learned world models predict how physical environments evolve, yet **higher forecast fidelity does not automatically improve physical behavior**. Forecasts enter Physical AI through five distinct interfaces—**training supervision**, **candidate-plan scoring**, **action-generation context**, **offline policy evaluation**, and **runtime correction**—and each role demands its own experimental control.
+> **Core Question:** Learned world models predict how physical environments evolve, yet **higher forecast fidelity does not automatically improve physical behavior**. Forecasts enter Physical AI through five distinct interfaces—**training supervision**, **candidate-plan scoring**, **action-generation context**, **world-model-based policy evaluation**, and **runtime correction**—and each role demands its own experimental control.
 >
-> Quantitatively anchored in **robotic manipulation** with **autonomous driving** and **navigation** as cross-domain interface contrasts, this survey pairs an experiment-level attribution audit (**75 studies / 93 comparisons**) with task-level forensics of frozen **RoboTwin 2.0** and **RoboDojo** leaderboards.
+> Quantitatively anchored in **robotic manipulation** with **autonomous driving** and **navigation** as cross-domain interface contrasts, this survey pairs an experiment-level attribution audit (**82 studies / 105 comparisons**) with task-level forensics of frozen **RoboTwin 2.0** and **RoboDojo** leaderboards.
 
 ---
 
@@ -66,10 +66,10 @@
 
 | Interface | Empirical Contrast | Source Anchor |
 | :--- | :--- | :--- |
-| **Training Supervision** *(§3.1)* | **Training-time future supervision aids policy learning even when deployment omits future generation.** Removing video co-training from *Fast-WAM Base* lowers mean RoboTwin success from **91.8% to 83.8%** (`−8.0 pp`) while holding deployment inference fixed (`190 ms` vs. `810 ms` for explicit IDM generation). Consistent gains appear in *DyPES-VLA* and *Cosmos Policy*. | [Fast-WAM v2 §4](https://arxiv.org/html/2603.16666v2#S4) · [DyPES-VLA](https://arxiv.org/abs/2608.06374) |
-| **Candidate-Plan Scoring** *(§3.2)* | **Offline ranking and closed-loop execution can reverse—and candidate pools bound selection headroom.** On RoboCasa (*X-WAM*, $K=8$), consensus scoring leads offline trajectory-error recovery (**8.6% vs. 6.9%**) yet reverses in closed loop (**77.4% vs. 82.5%** for *GeoBoN* geometric scoring). In *Yuan et al.*, only **6 of 48** restored states have mixed outcomes; in *ContactWorld*, lowest 6-step recursive error (*TacRGB*) differs from highest closed-loop planning mean (*TacFF*). | [GeoBoN Table 3](https://arxiv.org/html/2607.17454v1#S4.SS4) · [Yuan et al.](https://arxiv.org/abs/2609.24745) · [ContactWorld](https://arxiv.org/abs/2606.13877) |
-| **Offline Policy Evaluation** *(§3.4)* | **Higher agreement with existing policies does not guarantee better training outcomes for new learners.** In *DexTouch-WM*, `WM-Mix` raises mean evaluator correlation from **0.646 to 0.844** (Table III), yet yields lower recomputed physical training means than `WM-Robot` for two of three learners (**0.494 vs. 0.563** on $\pi_{0.5}$; **0.400 vs. 0.506** on X-VLA, Table IV). | [DexTouch-WM Tables III–IV](https://arxiv.org/html/2609.20649v2#S4) · [IWS](https://arxiv.org/abs/2603.08546) |
-| **Runtime Correction** *(§3.5)* | **Timing windows and net completion across all attempts govern runtime utility.** *FutureRTC* shows action-index alignment shifting LIBERO success from **96.6% to 0.9%** under fixed oracle context; *TacPAC* lifts physical success from **47% to 64%** via cached tactile suffix revision (with `1.6%` step overlap); *VLA-FixBench* shows automatic intervention can drop net completion to **0–25%** vs. **30%** unassisted. | [FutureRTC](https://arxiv.org/abs/2607.24008) · [TacPAC](https://arxiv.org/abs/2609.05266) · [VLA-FixBench](https://proceedings.mlr.press/v306/yan26r.html) |
+| **Training Supervision** *(§3.1)* | **Training-time future supervision aids policy learning even when deployment omits future generation—subject to temporal dynamics.** Removing video co-training from *Fast-WAM Base* lowers mean RoboTwin success from **91.8% to 83.8%** (`−8.0 pp`) while holding deployment inference fixed (`190 ms` vs. `810 ms` for IDM). *FoveaWAM* shows a **+4.3 pp** gain at native latency that becomes **−0.2 pp** under paused physics; consistent gains appear in *DyPES-VLA*, *Cosmos Policy*, *JOPAT*, and *Aegis-VLA* (`48.11% → 50.56%`). | [Fast-WAM v2 §4](https://arxiv.org/html/2603.16666v2#S4) · [FoveaWAM](https://arxiv.org/abs/2609.04885) · [Aegis-VLA](https://arxiv.org/abs/2611.33993) |
+| **Candidate-Plan Scoring** *(§3.2)* | **Offline ranking and closed-loop execution can reverse—and candidate pools bound selection headroom.** On RoboCasa (*X-WAM*, $K=8$), consensus scoring leads offline trajectory-error recovery (**8.6% vs. 6.9%**) yet reverses in closed loop (**77.4% vs. 82.5%** for *GeoBoN* geometric scoring). In *Yuan et al.*, only **3 of 48** replanning states at $K=4$ and **6 of 48** at $K=16$ have mixed outcomes; in *ContactWorld*, lowest 6-step error (*TacRGB*) differs from highest 12-task planning mean (*TacFF*), and on Valve dimension matching (**65.3%**) exceeds full TacFF (**60.8%**). | [GeoBoN Table 3](https://arxiv.org/html/2607.17454v1#S4.SS4) · [Yuan et al.](https://arxiv.org/abs/2609.24745) · [ContactWorld](https://arxiv.org/abs/2606.13877) |
+| **Policy Evaluation** *(§3.4)* | **Higher agreement with existing policies does not guarantee better training outcomes for new learners.** In *DexTouch-WM*, `WM-Mix` raises mean evaluator correlation from **0.646 to 0.844** (Table III), yet yields lower recomputed physical training means than `WM-Robot` for two of three learners (**0.494 vs. 0.563** on $\pi_{0.5}$; **0.400 vs. 0.506** on X-VLA, Table IV). | [DexTouch-WM Tables III–IV](https://arxiv.org/html/2609.20649v2#S4) · [IWS](https://arxiv.org/abs/2603.08546) |
+| **Runtime Correction** *(§3.5)* | **Timing windows and net completion across all attempts govern runtime utility.** *FutureRTC* shows action-index alignment shifting LIBERO success from **96.6% to 0.9%**; *TacPAC* lifts 5-task physical mean from **47% to 64%** via cached tactile suffix revision; *WAtcher* cuts hazardous trials **13/60 → 6/60**; *Aegis-VLA* gating lifts DOM success **50.56% → 56.72%**; *VLA-FixBench* shows automated VLM judges drop net completion to **0–25%** vs. **30%** unassisted. | [TacPAC](https://arxiv.org/abs/2609.05266) · [WAtcher](https://arxiv.org/abs/2611.33728) · [VLA-FixBench](https://proceedings.mlr.press/v306/yan26r.html) |
 
 ---
 
@@ -103,7 +103,7 @@ Rather than grouping papers solely by generative backbone, the survey locates ev
     </tr>
     <tr>
       <td><strong>§4 · Utility, Forensics &amp; Open Tests</strong></td>
-      <td>Frozen RoboTwin 2.0 &amp; RoboDojo task-level forensics, 75-study / 93-comparison attribution funnel, synthesis, and four controlled follow-up protocols.</td>
+      <td>Frozen RoboTwin 2.0 &amp; RoboDojo task-level forensics, 82-study / 105-comparison attribution funnel, synthesis, and four controlled follow-up protocols.</td>
       <td>Tables 7–10 · Fig. 7</td>
     </tr>
   </tbody>
@@ -124,24 +124,24 @@ Rather than grouping papers solely by generative backbone, the survey locates ev
 
 ## Quantitative Evidence Audit
 
-Every extracted comparison in our **75-study / 93-comparison** ledger is anchored to a pinned paper version, exact table/section locator, experimental arms, outcomes, and co-varying factors.
+Every extracted comparison in our **82-study / 105-comparison** ledger is anchored to a pinned paper version, exact table/section locator, experimental arms, outcomes, co-varying factors, and explicit shared-arm dependencies.
 
 ### Table 9 — Evidence Coverage Across Predictive Uses
 
 | Use Examined | Core Papers | Execution Outcome | Component Test *(Strict)* | Illustrative Endpoint &amp; Finding |
 | :--- | :---: | :---: | :---: | :--- |
-| **Predictive representation** | 10 | 0 | 0 | *GNS* (L2): intermediate noise yields best recursive rollout while worsening clean 1-step fit |
-| **Policy training** | **26** | **24** | **14** | *Fast-WAM Base* (L5): RoboTwin mean rises `83.8% → 91.8%` with training-only video supervision |
-| **Planning and selection** | 16 | 13 | 9 | *GeoBoN* (L5): RoboCasa ($K=8$) closed-loop `82.5%` geometric vs. `77.4%` consensus (`80.8%` at $K=1$) |
-| **Action generation** | 21 | 18 | **4 (2)** | *OmniVTA* (L5): future vision shifts wiping `66% → 70%`, peeling `40% → 38%`, latency `230 → 480 ms` |
-| **Assessment** | 7 | 0 | 0 | *DexTouch-WM* (Eval. L5): mean Pearson $r = 0.844$ (`WM-Mix`) vs. `0.646` (`WM-Robot`) |
-| **Execution &amp; intervention** | 6 | 6 | **2 (1)** | *TacPAC* (L5): cached tactile predictions lift 5-task physical mean `47% → 64%` (`1.6%` step overlap) |
-| **Any use (deduplicated)** | **75** | **56** | **29 (26)** | **30 qualifying component records: 21 improve · 8 mixed · 1 worsens** |
+| **Predictive representation** | 11 | 0 | 0 | *GNS* (L2): intermediate noise yields best recursive Goop rollout while worsening clean 1-step fit |
+| **Policy training** | **29** | **27** | **17** | *Fast-WAM Base* (L5): RoboTwin mean rises `83.8% → 91.8%` with training-only video supervision |
+| **Planning and selection** | 19 | 16 | 12 | *GeoBoN* (L5): RoboCasa ($K=8$) closed-loop `82.5%` geometric vs. `77.4%` consensus (`80.8%` at $K=1$) |
+| **Action generation** | 21 | 18 | **4 (2)** | *OmniVTA* (L5): future vision shifts processed-length fraction wiping `0.66 → 0.70`, peeling `0.40 → 0.38`, latency `230 → 480 ms` |
+| **Assessment** | 8 | 0 | 0 | *DexTouch-WM* (Eval. L5): mean Pearson $r = 0.844$ (`WM-Mix`) vs. `0.646` (`WM-Robot`) |
+| **Execution &amp; intervention** | 9 | 9 | **4 (3)** | *TacPAC* (L5): cached tactile predictions lift 5-task physical mean `47% → 64%` (`1.6%` step overlap) |
+| **Any use (deduplicated)** | **82** | **63** | **36 (33)** | **39 qualifying component records: 28 improve · 9 mixed · 1 unchanged · 1 worsens** |
 
 > [!NOTE]
-> **Coding & Scope Boundaries (§1.3, §4.4):** Counts reflect the **22 November 2026** purposively selected corpus rather than field-wide prevalence. Parenthetical counts exclude **four bundled records across three studies** (*NavForesee*, *NavThinker*, *DreamAvoid*), shrinking Action generation (`4 → 2`) and Execution &amp; intervention (`2 → 1`). In this corpus, **closed-loop autonomous driving component tests = 0**.
+> **Coding & Scope Boundaries (§1.3, §4.4):** Counts reflect the **29 November 2026** purposively selected corpus (updated from the 22 November 75-study roster) rather than field-wide prevalence. Parenthetical counts exclude **five bundled records across four studies** (*NavForesee*, *NavThinker*, *DreamAvoid*, *Aegis-VLA* trained gating), shrinking Action generation (`4 → 2`) and Execution &amp; intervention (`4 → 3`). Seven shared-arm groups (14 links) are explicitly tracked in `Evidence-companion.zip`. In this corpus, **closed-loop autonomous driving component tests = 0**.
 >
-> 👉 **[Filter all 93 comparisons interactively in the Evidence Explorer →](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html#evidence)**
+> 👉 **[Filter all 105 comparisons interactively in the Evidence Explorer →](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html#evidence)**
 
 ---
 
@@ -162,10 +162,10 @@ Translating the open execution-loop attribution splits from §3–§4 into four 
 
 | Proposed Protocol | Matched Arms &amp; Key Controls | Metrics &amp; Decisive Criterion |
 | :--- | :--- | :--- |
-| **1. Candidate availability vs. scoring rule** *(L5)* | Fix reproducible resets, randomized branch order, candidate pool, continuation policy, and budget $K$; compare **(A)** uniform, **(B)** offline proxy, and **(C)** candidate scorer (plus $K=1$ reference &amp; rejected outcomes). | All-starts completion diff, mixed-outcome fraction, latency, and predicted-vs.-realized cross-check separating forecast from valuation error. Failing to beat uniform at acceptable latency counts against the scorer. |
-| **2. Predictive dynamics vs. goal geometry** *(L2, L4, L5)* | Fix sensors, a **frozen shared encoder &amp; goal metric**, search budget, and replanning; independently swap visual vs. vision–tactile dynamics and contact cost terms (**retrain** missing-modality heads—no OOD zero-masking). | Multi-step rollout error (L2), object response (L4), closed-loop completion (L5), and latency. Lower rollout error without higher closed-loop completion establishes only an L2 fidelity gain, not L5 planning utility. |
-| **3. Training supervision vs. deployment readout** *(L5)* | Under one dual-mode architecture &amp; fixed data, compare **(A)** no future supervision, **(B)** training-only future supervision (deployment readout off), and **(C)** training + deployment readout of pure future latents (decoupled from text CoT) at matched compute. | Closed-loop completion, wall-clock latency, and throughput. B &gt; A isolates training supervision; only a net gain of C over B under matched compute and deployment latency establishes independent value for test-time future readout. |
-| **4. Deadline-bound runtime correction** *(L5, L6)* | Fix observations, base chunk, committed prefix, compute budget, editable window, and hard deadline (**no pausing simulation physics or hardware motion**); compare **(A)** unassisted, **(B)** reactive no-cache, and **(C)** cached predictive suffix correction. | Net completion across **all** attempts (including nominal runs &amp; late updates), p50/p95 end-to-end latency, and missed-deadline rate. Net gains below threshold—from weak revisions, false alarms, or missed deadlines—count against runtime access. |
+| **1. Candidate availability vs. scoring rule** *(L5)* | At matched physical resets, hold candidate pool, continuation policy, and budget $K$ fixed; compare **(A)** uniform selection, **(B)** a visual-consistency score, and **(C)** predicted task completion on identical forecasts and context (randomize order, log rejected outcomes, retain $K=1$ reference). | All-starts completion diff, mixed-outcome fraction, scoring latency, and predicted-vs.-realized cross-check separating forecast from valuation error. Failing to beat uniform at acceptable latency counts against the scorer. |
+| **2. Predictive dynamics vs. goal geometry** *(L2, L4, L5)* | Train **(A)** visual dynamics and **(B)** vision–tactile dynamics with matched data and training budgets under one **frozen visual encoder**, visual goal cost, search budget, and replanning rule; in **(C)**, reuse B's predictor and add a prespecified cost on predicted contact. | Multi-step rollout error (L2), observed object/contact response (L4), closed-loop completion (L5), and latency. Compare B vs. A for predictive inputs at fixed cost, and C vs. B for the contact term at fixed predictor, by task. |
+| **3. Training supervision vs. deployment readout** *(L5)* | Train two models with matched architecture, data, action loss, update count, and three-mode readout schedule (adding future supervision only to the second; record extra compute). Disable readout for **(A)** and **(B)**; on B's checkpoint compare **(C)** pure-future readout and **(D)** matched-compute fixed-token readout seen during training. | Completion, decision latency, and throughput. B − A estimates the training effect at fixed updates; C must exceed **both B and D** by the prespecified margin at acceptable latency to attribute value to future features; intervals straddling the threshold remain inconclusive. |
+| **4. Deadline-bound runtime correction** *(L5, L6)* | Match observation history, base chunk, action index, and committed prefix up to intervention; hold compute budget, editable window, and hard deadline fixed in continuous closed loop; compare **(A)** unassisted execution, **(B)** reactive no-cache correction, and **(C)** cached predictive suffix correction. | Net completion across **all** attempts (including nominal runs &amp; late updates), p50/p95 end-to-end latency, and missed-deadline rate. Precisely estimated net gains below threshold—from weak revisions, false alarms, or missed deadlines—count against runtime access. |
 
 ---
 
@@ -211,9 +211,9 @@ Translating the open execution-loop attribution splits from §3–§4 into four 
 
 ```text
 World-Models-for-Physical-Survey/
-├── docs/                           # Companion website & interactive 93-comparison explorer (GitHub Pages)
+├── docs/                           # Companion website & interactive 105-comparison explorer (GitHub Pages)
 │   ├── index.html                  # Editorial overview, interactive Table 9 toggle & 7-figure viewer
-│   ├── explorer.html               # Searchable 93-comparison table + RoboTwin (33) & RoboDojo (66) forensics
+│   ├── explorer.html               # Searchable 105-comparison table + RoboTwin (33) & RoboDojo (66) forensics
 │   ├── check_site.py               # Automated integrity check for HTML anchors, 7 figures, and JSON counts
 │   └── assets/                     # Survey PDFs, WebP/PNG/PDF figures, Evidence-companion.zip & JSON data
 ├── literature/
@@ -225,9 +225,9 @@ World-Models-for-Physical-Survey/
 
 ### Direct Downloads
 
-- **Manuscript (Typeset Preview, 33 pp):** [docs/assets/survey.pdf](docs/assets/survey.pdf)
-- **Manuscript (Line-Numbered Review Copy, 31 pp):** [docs/assets/survey-review.pdf](docs/assets/survey-review.pdf)
-- **Evidence Companion Archive:** [docs/assets/Evidence-companion.zip](docs/assets/Evidence-companion.zip) — source-linked 93-comparison ledger, quantitative workbook, and frozen benchmark snapshots
+- **Manuscript (Typeset Preview, 34 pp):** [docs/assets/survey.pdf](docs/assets/survey.pdf)
+- **Manuscript (Line-Numbered Review Copy, 32 pp):** [docs/assets/survey-review.pdf](docs/assets/survey-review.pdf)
+- **Evidence Companion Archive:** [docs/assets/Evidence-companion.zip](docs/assets/Evidence-companion.zip) — source-linked 105-comparison ledger, 105 coding decisions, 7 shared-arm groups, quantitative workbook, and frozen benchmark snapshots
 - **Literature Discovery Catalogue:** [literature/current/README.md](literature/current/README.md) · [catalog.csv](literature/current/catalog.csv)
 
 ---
@@ -237,12 +237,12 @@ World-Models-for-Physical-Survey/
 If you find this survey, its evidence ledger, or the benchmark forensics useful in your research, please cite:
 
 ```bibtex
-@misc{anonymous2026worldmodelsphysical,
+@misc{worldmodelsphysical2026,
   title  = {World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility},
-  author = {{Anonymous Author(s)}},
+  author = {{Author details pending}},
   year   = {2026},
   url    = {https://dracoxa.github.io/World-Models-for-Physical-Survey/},
-  note   = {Anonymous survey manuscript}
+  note   = {Survey manuscript}
 }
 ```
 

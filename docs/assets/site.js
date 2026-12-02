@@ -239,7 +239,7 @@
 
     function renderCoverage() {
       if (!covRowsEl) return;
-      const maxPapers = Math.max(...evidence.summary_by_use.map((u) => u.core_papers), 26);
+      const maxPapers = Math.max(...evidence.summary_by_use.map((u) => u.core_papers), 29);
       covRowsEl.innerHTML = evidence.summary_by_use
         .map((row) => {
           const compCount = strictMode ? row.sensitivity_papers : row.component_papers;
@@ -271,9 +271,11 @@
         .join('');
 
       if (covTotalEl) {
+        const m = evidence.meta;
+        const d = m.component_directions || {};
         covTotalEl.innerHTML = strictMode
-          ? `Sensitivity check: <b>26</b> papers with component tests (removed 4 bundled records: NavForesee ×2, NavThinker ×1, DreamAvoid ×1). Action generation 4 → 2; Execution 2 → 1.`
-          : `Full set: <b>75</b> core papers · <b>56</b> execution outcomes · <b>29</b> component tests (30 records: 21 improve, 8 mixed, 1 worsens).`;
+          ? `Sensitivity check: <b>${m.sensitivity_papers}</b> papers with component tests (removed ${m.bundled_records_omitted} bundled records across 4 studies: NavForesee ×2, NavThinker ×1, DreamAvoid ×1, Aegis-VLA ×1). Action generation 4 → 2; Execution &amp; intervention 4 → 3.`
+          : `Full set: <b>${m.core_papers}</b> core papers · <b>${m.execution_papers}</b> execution outcomes · <b>${m.component_papers}</b> component tests (${m.component_records} records: ${d.improves || 0} improve, ${d.mixed || 0} mixed, ${d.no_change || 0} unchanged, ${d.worsens || 0} worsens; ${m.shared_arm_groups || 7} shared-arm groups linked in companion).`;
       }
 
       covRowsEl.querySelectorAll('[data-jump-use]').forEach((el) => {
@@ -329,7 +331,7 @@
 
       const uniquePapers = new Set(filtered.map((c) => c.key)).size;
       if (countEl) {
-        countEl.innerHTML = `Showing <strong>${filtered.length}</strong> comparison${filtered.length === 1 ? '' : 's'} across <strong>${uniquePapers}</strong> unique paper${uniquePapers === 1 ? '' : 's'} (corpus: 93 / 75)`;
+        countEl.innerHTML = `Showing <strong>${filtered.length}</strong> comparison${filtered.length === 1 ? '' : 's'} across <strong>${uniquePapers}</strong> unique paper${uniquePapers === 1 ? '' : 's'} (corpus: ${evidence.meta.comparisons} / ${evidence.meta.core_papers})`;
       }
 
       const PAGE_DEFAULT = 12;
@@ -343,19 +345,26 @@
           .map((c) => {
             const isOpen = state.expandedId === c.id;
             const dirClass = `badge-${c.direction}`;
+            const dirLabel = c.direction === 'no_change' ? 'no change' : c.direction;
             const compBadge = c.bundled_omitted
-              ? `<span class="badge badge-bundled">Bundled (omitted in 26)</span>`
+              ? `<span class="badge badge-bundled">Bundled (omitted in ${evidence.meta.sensitivity_papers})</span>`
               : c.specific
                 ? `<span class="badge badge-comp">Component test</span>`
                 : c.downstream
                   ? `<span class="badge badge-use">Execution (coupled)</span>`
                   : `<span class="badge badge-use">Non-execution</span>`;
+            const sharedNote =
+              c.shared_arms && c.shared_arms.length
+                ? `<div class="detail-field" style="grid-column:1/-1;"><b>Shared Experimental Arm${c.shared_arms.length > 1 ? 's' : ''}</b><p>${c.shared_arms
+                    .map((s) => `${esc(s.reported_arm)} (${esc(s.relationship)}) — ${esc(s.note)}`)
+                    .join(' · ')}</p></div>`
+                : '';
             return `
               <div class="comp-item">
                 <button type="button" class="comp-summary" data-comp-id="${c.id}" aria-expanded="${isOpen}">
                   <div class="comp-paper-col">
                     <strong>${esc(c.authors || c.key)} (${esc(c.year || '—')})</strong>
-                    <span>${c.alias ? `${esc(c.alias)} · ` : ''}${esc(c.key)} · #${c.id}</span>
+                    <span>${c.alias ? `${esc(c.alias)} · ` : ''}${esc(c.key)} · ${esc(c.record_id || `#${c.id}`)}</span>
                   </div>
                   <div><span class="badge badge-use">${esc(c.use_label)}</span></div>
                   <div class="comp-contrast-col">
@@ -363,7 +372,7 @@
                     <span class="sub-title">${esc(c.title)}</span>
                   </div>
                   <div class="comp-flags-col">
-                    <span class="badge ${dirClass}">${esc(c.direction)}</span>
+                    <span class="badge ${dirClass}">${esc(dirLabel)}</span>
                     ${compBadge}
                   </div>
                   <div class="comp-chevron">${isOpen ? '−' : '+'}</div>
@@ -374,6 +383,7 @@
                     <div class="detail-field"><b>Endpoint &amp; Status</b><p>${esc(c.endpoint)} (${c.downstream ? 'Execution outcome' : 'Non-execution / proxy'})</p></div>
                     <div class="detail-field"><b>Co-varying Factors</b><p>${esc(c.other_changes)}</p></div>
                     <div class="detail-field"><b>Coding Note</b><p>${esc(c.granularity || (c.specific ? 'Qualifying component test' : 'Coupled / proxy'))}${c.rationale ? ` — ${esc(c.rationale)}` : ''}</p></div>
+                    ${sharedNote}
                   </div>
                   <div class="detail-footer">
                     <span class="mono" style="color:var(--ink-mute);">Source locator: ${esc(c.locator)}</span>

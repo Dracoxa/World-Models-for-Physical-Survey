@@ -68,10 +68,13 @@ def main() -> None:
     evidence = json.loads((root / "assets" / "data" / "evidence.json").read_text(encoding="utf-8"))
     benchmarks = json.loads((root / "assets" / "data" / "benchmarks.json").read_text(encoding="utf-8"))
 
-    assert evidence["meta"]["core_papers"] == 75
-    assert evidence["meta"]["comparisons"] == 93
-    assert len(evidence["comparisons"]) == 93
-    assert len({c["key"] for c in evidence["comparisons"]}) == 75
+    assert evidence["meta"]["core_papers"] == 82
+    assert evidence["meta"]["comparisons"] == 105
+    assert evidence["meta"]["execution_papers"] == 63
+    assert evidence["meta"]["component_papers"] == 36
+    assert evidence["meta"]["sensitivity_papers"] == 33
+    assert len(evidence["comparisons"]) == 105
+    assert len({c["key"] for c in evidence["comparisons"]}) == 82
     assert benchmarks["robotwin"]["total_configs"] == 33
     assert len(benchmarks["robotwin"]["profiles"]) == 33
     assert benchmarks["robodojo"]["total_configs"] == 66
@@ -81,7 +84,7 @@ def main() -> None:
 
     print(
         "Passed: index.html + explorer.html anchors/links, 7 figures (PDF/PNG/WebP), "
-        "75/93 evidence JSON, and 33/66 benchmark JSON verified."
+        "82/105 evidence JSON (63 exec, 36/33 comp), and 33/66 benchmark JSON verified."
     )
 
 
