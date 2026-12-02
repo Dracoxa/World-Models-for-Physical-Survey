@@ -1,6 +1,6 @@
 <p align="right"><strong>English</strong> · <a href="https://github.com/Dracoxa/World-Models-for-Physical-Survey/blob/refs/heads/main/README.zh-CN.md" lang="zh-CN">简体中文</a></p>
 
-<h1><img src=".github/assets/emblem.svg" width="44" height="44" align="absmiddle" alt=""> World Models for Physical AI</h1>
+<h1><img src=".github/assets/emblem.svg" width="60" height="42" align="absmiddle" alt=""> World Models for Physical AI</h1>
 
 **Interfaces, Experimental Evidence, and Downstream Utility**
 

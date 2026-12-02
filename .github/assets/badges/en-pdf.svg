@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="112" height="32" viewBox="0 0 112 32" role="img" aria-label="Paper PDF">
   <rect x=".5" y=".5" width="111" height="31" rx="6" fill="#162f39" stroke="#162f39"/>
-  <g transform="translate(11 7)" fill="none" stroke="#bbd6cb" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10.8 2.2H4.6a1.2 1.2 0 0 0-1.2 1.2v11.2a1.2 1.2 0 0 0 1.2 1.2h8.8a1.2 1.2 0 0 0 1.2-1.2V6z"/><path d="M10.8 2.2V6h3.8M6.2 9h5.6M6.2 12h4.3"/>
+  <!-- Primer Octicons v19.33.0: book-16. See OCTICONS-LICENSE.txt. -->
+  <g transform="translate(12 8)" fill="#bbd6cb">
+    <path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/>
   </g>
   <text x="39" y="20.3" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">Paper PDF</text>
 </svg>
