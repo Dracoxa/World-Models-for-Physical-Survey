@@ -25,10 +25,10 @@ Across the review, we distinguish prediction quality, policy benefit, and execut
 The review includes **82 purposively selected studies** and **105 within-study comparison records**. Of these studies, **63** report simulated or physical task execution and **36** include a qualifying component control. Excluding five bundled comparison records leaves **33** studies with component controls.
 
 <p align="center">
-  <a href=".github/assets/evidence-coverage.pdf"><img src=".github/assets/evidence-coverage.svg" width="840" alt="Table 9 evidence coverage across six prediction uses. Numerical values are available in the expandable table below."></a>
+  <a href="https://raw.githubusercontent.com/Dracoxa/World-Models-for-Physical-Survey/main/.github/assets/evidence-coverage.pdf"><img src=".github/assets/evidence-coverage.svg" width="840" alt="Table 9 evidence coverage across six prediction uses. Numerical values are available in the expandable table below."></a>
 </p>
 
-[Download figure (PDF)](.github/assets/evidence-coverage.pdf) · [SVG](.github/assets/evidence-coverage.svg) · [Inspect the evidence](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html)
+[Download figure (PDF)](https://raw.githubusercontent.com/Dracoxa/World-Models-for-Physical-Survey/main/.github/assets/evidence-coverage.pdf) · [SVG](.github/assets/evidence-coverage.svg) · [Inspect the evidence](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html)
 
 <details>
 <summary>Numerical table and counting notes</summary>

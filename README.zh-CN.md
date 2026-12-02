@@ -25,10 +25,10 @@
 综述有目的地选取 **82 篇研究**，提取 **105 条研究内部比较记录**。其中 **63 篇**报告了仿真或真机任务执行结果，**36 篇**包含符合口径的组件对照。剔除五条捆绑比较记录后，仍有 **33 篇**包含组件对照。
 
 <p align="center">
-  <a href=".github/assets/evidence-coverage.pdf"><img src=".github/assets/evidence-coverage.svg" width="840" alt="表 9 的六类预测用途证据分布图。具体数值见下方可展开表格。"></a>
+  <a href="https://raw.githubusercontent.com/Dracoxa/World-Models-for-Physical-Survey/main/.github/assets/evidence-coverage.pdf"><img src=".github/assets/evidence-coverage.svg" width="840" alt="表 9 的六类预测用途证据分布图。具体数值见下方可展开表格。"></a>
 </p>
 
-[下载图表（PDF）](.github/assets/evidence-coverage.pdf) · [SVG](.github/assets/evidence-coverage.svg) · [查看证据记录（英文）](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html)
+[下载图表（PDF）](https://raw.githubusercontent.com/Dracoxa/World-Models-for-Physical-Survey/main/.github/assets/evidence-coverage.pdf) · [SVG](.github/assets/evidence-coverage.svg) · [查看证据记录（英文）](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html)
 
 <details>
 <summary>展开数值表与计数说明</summary>
