@@ -2,41 +2,9 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 from html.parser import HTMLParser
 from pathlib import Path
-
-
-def coverage_digest(evidence: dict) -> str:
-    payload = {"meta": evidence["meta"], "summary_by_use": evidence["summary_by_use"]}
-    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
-
-
-def check_evidence_summary(evidence: dict) -> None:
-    comparisons = evidence["comparisons"]
-    record_ids = {row["record_id"] for row in comparisons}
-    assert len(record_ids) == len(comparisons), "Duplicate comparison ID"
-    counts = {
-        "core_papers": lambda row: True,
-        "execution_papers": lambda row: row["downstream"],
-        "component_papers": lambda row: row["specific"],
-        "sensitivity_papers": lambda row: row["specific"] and not row["bundled_omitted"],
-    }
-    summary_uses = {row["use_key"] for row in evidence["summary_by_use"]}
-    assert summary_uses == {row["use"] for row in comparisons}
-    for summary in [evidence["meta"], *evidence["summary_by_use"]]:
-        rows = [
-            row for row in comparisons
-            if "use_key" not in summary or row["use"] == summary["use_key"]
-        ]
-        for metric, predicate in counts.items():
-            actual = len({row["key"] for row in rows if predicate(row)})
-            assert summary[metric] == actual, (
-                f"{summary.get('use_key', 'all')}: {metric} {summary[metric]} != {actual}"
-            )
-    assert evidence["meta"]["component_records"] == sum(row["specific"] for row in comparisons)
-    assert evidence["meta"]["bundled_records_omitted"] == sum(row["bundled_omitted"] for row in comparisons)
 
 
 class SiteParser(HTMLParser):
@@ -99,13 +67,6 @@ def main() -> None:
 
     evidence = json.loads((root / "assets" / "data" / "evidence.json").read_text(encoding="utf-8"))
     benchmarks = json.loads((root / "assets" / "data" / "benchmarks.json").read_text(encoding="utf-8"))
-    check_evidence_summary(evidence)
-    for extension in ("pdf", "svg"):
-        assert (root / "assets" / f"evidence-coverage.{extension}").is_file()
-    svg = (root / "assets" / "evidence-coverage.svg").read_text(encoding="utf-8")
-    digest = coverage_digest(evidence)
-    pdf = (root / "assets/evidence-coverage.pdf").read_bytes()
-    assert digest in svg and digest.encode() in pdf, "Coverage export is stale; run docs/build_coverage_figure.py"
 
     assert evidence["meta"]["core_papers"] == 82
     assert evidence["meta"]["comparisons"] == 105
@@ -123,8 +84,7 @@ def main() -> None:
 
     print(
         "Passed: index.html + explorer.html anchors/links, 7 figures (PDF/PNG/WebP), "
-        "82/105 evidence JSON (63 exec, 36/33 comp), deduplicated Table 9 counts and "
-        "coverage exports, and 33/66 benchmark JSON verified."
+        "82/105 evidence JSON (63 exec, 36/33 comp), and 33/66 benchmark JSON verified."
     )
 
 

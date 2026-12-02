@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Evidence &amp; Benchmark Explorer — World Models for Physical AI</title>
   <meta name="description" content="Interactive audit portal for all 105 extracted comparisons across 82 Physical AI studies and frozen RoboTwin 2.0 (33 configs) / RoboDojo (66 configs) benchmark snapshots.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -37,7 +40,7 @@
           Audit every extracted comparison, co-varying factor, shared experimental arm, coding decision, and task-level benchmark profile behind <em>World Models for Physical AI</em>.
         </p>
 
-        <div class="portal-tabs" role="group" aria-label="Explorer workspace">
+        <div class="portal-tabs" role="tablist" aria-label="Explorer workspace">
           <button type="button" class="portal-tab active" data-portal-tab="evidence">105 Comparisons (82 Studies)</button>
           <button type="button" class="portal-tab" data-portal-tab="benchmarks">RoboTwin &amp; RoboDojo Forensics (99 Configs)</button>
         </div>
@@ -51,28 +54,27 @@
           <div class="coverage-top">
             <div>
               <h3>Table 9 — Evidence Coverage by Predictive Use</h3>
-              <span style="font-size:0.84rem; color:var(--ink-mute);">Counts are papers in overlapping uses. Execution includes simulation and hardware; select a use for all its records, or exclude bundles to inspect its remaining component controls.</span>
+              <span style="font-size:0.84rem; color:var(--ink-mute);">Click any row to filter the 105 comparisons below.</span>
             </div>
             <div class="seg-toggle" role="group" aria-label="Sensitivity check toggle">
               <button type="button" class="seg-btn active" data-cov-mode="full">Full component set (36 papers)</button>
-              <button type="button" class="seg-btn" data-cov-mode="strict">Exclude 5 bundled comparisons (33 papers)</button>
+              <button type="button" class="seg-btn" data-cov-mode="strict">Sensitivity check (−5 bundled → 33)</button>
             </div>
           </div>
 
           <div class="cov-legend">
-            <span><span class="cov-dot core"></span>Included papers</span>
-            <span><span class="cov-dot exec"></span>Execution outcomes</span>
-            <span><span class="cov-dot comp"></span>Component tests</span>
+            <span><span class="cov-dot" style="background:rgba(20,24,31,0.12);"></span>Core screened papers</span>
+            <span><span class="cov-dot" style="background:rgba(29,78,216,0.28);"></span>Execution outcome reported</span>
+            <span><span class="cov-dot" style="background:var(--cobalt);"></span>Qualifying component test</span>
           </div>
 
-          <div class="cov-key" aria-hidden="true"><span>Prediction use</span><span class="cov-nums"><span>All</span><span>Run</span><span>Test</span></span></div>
           <div class="cov-rows" id="cov-rows">
             <div style="padding:18px; color:var(--ink-mute);">Loading Table 9 summary…</div>
           </div>
 
           <div class="cov-footnote">
             <span id="cov-total-note">Loading totals…</span>
-            <span>Purposive sample. Zero execution counts indicate no qualifying task-execution endpoint in the extracted comparisons. Source: Table 9 and the evidence companion.</span>
+            <span class="mono">Source: analysis/summary.csv, coding_decisions.csv &amp; shared_arms.csv</span>
           </div>
         </div>
 
@@ -89,12 +91,11 @@
                 <option value="unclear">Unclear</option>
               </select>
               <label class="check-pill"><input type="checkbox" id="exp-exec-only"> Execution outcomes (63 papers)</label>
-              <label class="check-pill"><input type="checkbox" id="exp-comp-only"> Component tests (36 papers)</label>
-              <label class="check-pill"><input type="checkbox" id="exp-strict-only"> Exclude bundled comparisons (33 papers)</label>
+              <label class="check-pill"><input type="checkbox" id="exp-comp-only"> Component tests only (36)</label>
+              <label class="check-pill"><input type="checkbox" id="exp-strict-only"> Strict 33-paper set</label>
             </div>
 
-            <p class="filter-unit-note">Filters below count comparison records. A paper can contribute more than one record.</p>
-            <div class="use-tabs" id="use-tabs" role="group" aria-label="Filter by predictive use">
+            <div class="use-tabs" id="use-tabs" role="tablist" aria-label="Filter by predictive use">
               <button type="button" class="use-tab active" data-use="all">All uses (105)</button>
               <button type="button" class="use-tab" data-use="train">Policy training (30)</button>
               <button type="button" class="use-tab" data-use="generate">Action generation (25)</button>
@@ -106,7 +107,7 @@
           </div>
 
           <div class="explorer-meta">
-            <span id="exp-count" aria-live="polite">Loading comparisons…</span>
+            <span id="exp-count">Loading comparisons…</span>
             <button type="button" id="exp-reset" style="border:none;background:none;color:var(--cobalt);cursor:pointer;font-size:0.82rem;font-weight:550;">Reset filters</button>
           </div>
 
@@ -124,13 +125,13 @@
     <!-- ==================== PORTAL TAB 2: BENCHMARKS ==================== -->
     <section class="band" id="benchmarks" data-portal-panel="benchmarks" hidden>
       <div class="wrap">
-        <div class="bench-tabs" role="group" aria-label="Benchmark snapshot selector">
+        <div class="bench-tabs" role="tablist" aria-label="Benchmark snapshot selector">
           <button type="button" class="bench-tab active" data-bench-tab="robotwin">RoboTwin 2.0 (33 configs · 1,650 pairs)</button>
           <button type="button" class="bench-tab" data-bench-tab="robodojo">RoboDojo (66 configs · 3,536 cells)</button>
         </div>
 
         <!-- RoboTwin Panel -->
-        <div class="bench-panel" id="robotwin" data-bench-panel="robotwin">
+        <div class="bench-panel" data-bench-panel="robotwin">
           <div class="bench-kpis">
             <div class="kpi-card">
               <div class="kpi-num">32 / 33</div>
@@ -184,7 +185,7 @@
         </div>
 
         <!-- RoboDojo Panel -->
-        <div class="bench-panel" id="robodojo" data-bench-panel="robodojo" hidden>
+        <div class="bench-panel" data-bench-panel="robodojo" hidden>
           <div class="bench-kpis">
             <div class="kpi-card">
               <div class="kpi-num">858 / 3,536</div>
@@ -230,7 +231,7 @@
   <footer>
     <div class="wrap foot-in">
       <div><a href="index.html">← Back to Survey Overview</a> · Evidence roster: 29 Nov 2026 · Benchmarks: 10 Nov 2026</div>
-      <a href="assets/Evidence-companion.zip">Download the evidence companion</a>
+      <div class="mono" style="font-size:0.78rem;">Data loaded from <code>assets/data/evidence.json</code> &amp; <code>benchmarks.json</code></div>
     </div>
   </footer>
 

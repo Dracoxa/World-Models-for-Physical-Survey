@@ -1,5 +1,3 @@
-<p align="center"><a href="README.md" lang="en">English</a> · <strong>简体中文</strong> · <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html">Evidence Explorer（英文）</a></p>
-
 <div align="center">
 
 <picture>
@@ -11,14 +9,14 @@
 <p>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/zh-pdf.svg" alt="论文 · 34 页" height="30"></a>&nbsp;
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/"><img src=".github/assets/badges/zh-website.svg" alt="项目官网" height="30"></a>&nbsp;
-  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html"><img src=".github/assets/badges/zh-explorer.svg" alt="Evidence Explorer（英文）" height="30"></a>&nbsp;
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html"><img src=".github/assets/badges/zh-explorer.svg" alt="证据浏览器" height="30"></a>&nbsp;
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf"><img src=".github/assets/badges/zh-review.svg" alt="审稿版 · 32 页" height="30"></a>&nbsp;
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip"><img src=".github/assets/badges/zh-data.svg" alt="证据附录包" height="30"></a>
 </p>
 
 <br>
 
-<a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-07.pdf">
+<a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/#findings">
   <img src="docs/assets/figure-07.webp" alt="图 7：从世界模型设计三轴到主张匹配证据" width="840">
 </a>
 
@@ -36,8 +34,7 @@
 
 - **论文全文**：[排版预览版（34 页）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf) · [带行号审稿版（32 页）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf)
 - **证据附录包**：[Evidence-companion.zip](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip)（含 `comparisons.csv`、`coding_decisions.csv`、`shared_arms.csv`、`Quantitative_Analysis.xlsx`、`summarize.py` 与冻结榜单快照）
-- **在线浏览**：[项目官网](https://dracoxa.github.io/World-Models-for-Physical-Survey/) · [Evidence Explorer（英文）](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html)
-- **证据分布图**：[表 9 交互视图](https://dracoxa.github.io/World-Models-for-Physical-Survey/#evidence) · [下载图表（PDF）](docs/assets/evidence-coverage.pdf)
+- **在线浏览**：[项目官网](https://dracoxa.github.io/World-Models-for-Physical-Survey/) · [105 条比较与榜单交互浏览器](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html)
 
 <details>
 <summary>论文插图（图 1–7）</summary>
@@ -65,6 +62,7 @@
 ```bibtex
 @misc{worldmodelsphysical2026,
   title  = {World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility},
+  author = {{Author details pending}},
   year   = {2026},
   url    = {https://dracoxa.github.io/World-Models-for-Physical-Survey/},
   note   = {Survey manuscript}

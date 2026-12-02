@@ -1,5 +1,3 @@
-<p align="center"><strong>English</strong> · <a href="README.zh-CN.md" lang="zh-CN">简体中文</a> · <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html">Evidence Explorer</a></p>
-
 <div align="center">
 
 <picture>
@@ -18,7 +16,7 @@
 
 <br>
 
-<a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-07.pdf">
+<a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/#findings">
   <img src="docs/assets/figure-07.webp" alt="Figure 7: From world-model design to claim-matched evidence" width="840">
 </a>
 
@@ -32,12 +30,22 @@ This repository accompanies our survey on learned world models for Physical AI. 
 
 Of the 82 studies, 63 report physical or simulated task execution and 36 include a component-level control (33 after omitting five bundled interventions). We also re-analyze the 10 November 2026 snapshots of **RoboTwin 2.0** (33 configurations, 1,650 clean/randomized task pairs) and **RoboDojo** (66 simulation configurations, 3,536 visible cells), and specify four controlled follow-up protocols in Table 10.
 
+<details>
+<summary>简体中文</summary>
+
+<br>
+
+本仓库为综述 *World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility* 的配套主页与数据存档。
+
+全文共梳理 **82 篇核心研究**（提取 **105 条比较记录**，**143 条参考文献**），按“预测目标—动作接口—下游使用方式”三条轴线组织，区分预测质量、策略效用与运行可靠性。其中 63 篇报告仿真或真机执行结果，36 篇包含组件级对照（剔除 5 条捆绑记录后为 33 篇）。仓库同时提供 2026 年 11 月 10 日 **RoboTwin 2.0**（33 个配置、1,650 组任务对）与 **RoboDojo**（66 个仿真配置、3,536 个可见评测格）快照的逐任务复算数据及脚本。
+
+</details>
+
 ## Resources
 
 - **Manuscript**: [Typeset preview (34 pp)](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf) · [Line-numbered review copy (32 pp)](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf)
 - **Evidence Companion**: [Evidence-companion.zip](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip) (`comparisons.csv`, `coding_decisions.csv`, `shared_arms.csv`, `Quantitative_Analysis.xlsx`, `summarize.py`, and frozen benchmark snapshots)
 - **Interactive Portal**: [Project Website](https://dracoxa.github.io/World-Models-for-Physical-Survey/) · [105-Comparison & Benchmark Explorer](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html)
-- **Evidence map**: [Interactive Table 9](https://dracoxa.github.io/World-Models-for-Physical-Survey/#evidence) · [Download figure (PDF)](docs/assets/evidence-coverage.pdf)
 
 <details>
 <summary>Manuscript Figures (1–7)</summary>
@@ -65,6 +73,7 @@ Of the 82 studies, 63 report physical or simulated task execution and 36 include
 ```bibtex
 @misc{worldmodelsphysical2026,
   title  = {World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility},
+  author = {{Author details pending}},
   year   = {2026},
   url    = {https://dracoxa.github.io/World-Models-for-Physical-Survey/},
   note   = {Survey manuscript}
