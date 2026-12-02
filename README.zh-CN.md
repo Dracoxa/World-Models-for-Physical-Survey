@@ -1,12 +1,10 @@
 <p align="right"><a href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#user-content-english" lang="en">English</a> · <strong>简体中文</strong></p>
 
-<p align="center"><img src=".github/assets/survey-globe.svg" width="40" height="40" align="absmiddle" alt=""> &nbsp; <strong>研究综述</strong></p>
+<p align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="64" height="64" alt=""></p>
 
-<h1 align="center">面向物理智能的世界模型</h1>
+<h1 align="center">面向物理智能的世界模型综述</h1>
 
-<p align="center"><em>接口、实验证据与下游效用</em></p>
-
-<p align="center"><strong>预测一个动作的后果，什么时候能帮机器人做出更好的决策？</strong><br>
+<p align="center"><strong>预测动作后果，什么时候能帮机器人做出更好的决策？</strong><br>
 我们梳理了 82 篇论文中的 105 项实验比较，考察机器人在学习策略、选择方案或修正正在执行的动作时，哪些环节能从预测中获益。</p>
 
 <p align="center">

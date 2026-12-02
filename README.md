@@ -1,13 +1,11 @@
 <p align="right"><a name="english"></a><strong>English</strong> · <a href="#user-content-chinese" lang="zh-CN">简体中文</a></p>
 
-<p align="center"><img src=".github/assets/survey-globe.svg" width="40" height="40" align="absmiddle" alt=""> &nbsp; <strong>Research survey</strong></p>
+<p align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="64" height="64" alt=""></p>
 
-<h1 align="center">World Models for Physical AI</h1>
-
-<p align="center"><em>Interfaces, Experimental Evidence, and Downstream Utility</em></p>
+<h1 align="center">World Models for Physical AI: A Survey</h1>
 
 <p align="center"><strong>When does predicting the consequences of an action help a robot make a better decision?</strong><br>
-Drawing on 105 comparisons from 82 studies, we ask where predictions help robots learn a policy, choose between plans, or correct a movement in progress.</p>
+We examine 105 comparisons from 82 studies to trace what changes when robots use predictions to learn a policy, compare plans, or correct a movement in progress.</p>
 
 <p align="center">
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/en-pdf.svg" alt="Paper · 34 pp" height="30"></a>
@@ -47,13 +45,11 @@ Drawing on 105 comparisons from 82 studies, we ask where predictions help robots
 
 <p align="right"><a name="chinese"></a><a href="#user-content-english" lang="en">English</a> · <strong>简体中文</strong></p>
 
-<p align="center"><img src=".github/assets/survey-globe.svg" width="40" height="40" align="absmiddle" alt=""> &nbsp; <strong>研究综述</strong></p>
+<p align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="64" height="64" alt=""></p>
 
-<h1 align="center">面向物理智能的世界模型</h1>
+<h1 align="center">面向物理智能的世界模型综述</h1>
 
-<p align="center"><em>接口、实验证据与下游效用</em></p>
-
-<p align="center"><strong>预测一个动作的后果，什么时候能帮机器人做出更好的决策？</strong><br>
+<p align="center"><strong>预测动作后果，什么时候能帮机器人做出更好的决策？</strong><br>
 我们梳理了 82 篇论文中的 105 项实验比较，考察机器人在学习策略、选择方案或修正正在执行的动作时，哪些环节能从预测中获益。</p>
 
 <p align="center">
