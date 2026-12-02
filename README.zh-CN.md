@@ -204,6 +204,20 @@ World-Models-for-Physical-Survey/
 }
 ```
 
+---
+
+## Star 历史趋势
+
+<p align="center">
+  <a href="https://www.star-history.com/#Dracoxa/World-Models-for-Physical-Survey&Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Dracoxa/World-Models-for-Physical-Survey&type=Date&theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Dracoxa/World-Models-for-Physical-Survey&type=Date" />
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Dracoxa/World-Models-for-Physical-Survey&type=Date" width="820" />
+    </picture>
+  </a>
+</p>
+
 <div align="center">
 
 [在官网复制 BibTeX](https://dracoxa.github.io/World-Models-for-Physical-Survey/#cite) · [打开交互证据浏览器](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html) · [提交纠错或补充建议](https://github.com/Dracoxa/World-Models-for-Physical-Survey/issues/new)
