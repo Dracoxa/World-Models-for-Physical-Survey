@@ -56,21 +56,17 @@
 
 ## Key Findings
 
-- **Training Supervision (§3.1) — Predictive supervision helps learning even without test-time generation, subject to scene dynamics.**
-  Removing video co-training from *Fast-WAM Base* lowers RoboTwin success from **91.8% to 83.8%** (`−8.0 pp`) while holding deployment inference fixed (`190 ms` vs. `810 ms` for IDM). *FoveaWAM* shows a **+4.3 pp** gain at native latency that vanishes (**−0.2 pp**) under paused physics; consistent training gains also appear in *DyPES-VLA*, *Cosmos Policy*, *JOPAT*, and *Aegis-VLA* (`48.11% → 50.56%`).
-  → [Fast-WAM](https://arxiv.org/html/2603.16666v2#S4) · [FoveaWAM](https://arxiv.org/abs/2609.04885) · [Aegis-VLA](https://arxiv.org/abs/2611.33993)
+- **Training Supervision (§3.1) — Predictive supervision helps learning even without test-time generation, subject to scene dynamics.**<br>
+  Removing video co-training from *Fast-WAM Base* lowers RoboTwin success from **91.8% to 83.8%** (`−8.0 pp`) while holding deployment inference fixed (`190 ms` vs. `810 ms` for IDM). *FoveaWAM* shows a **+4.3 pp** gain at native latency that vanishes (**−0.2 pp**) under paused physics; consistent training gains also appear in *DyPES-VLA*, *Cosmos Policy*, *JOPAT*, and *Aegis-VLA* (`48.11% → 50.56%`). ([Fast-WAM](https://arxiv.org/html/2603.16666v2#S4) · [FoveaWAM](https://arxiv.org/abs/2609.04885) · [Aegis-VLA](https://arxiv.org/abs/2611.33993))
 
-- **Candidate-Plan Scoring (§3.2) — Offline ranking can reverse in closed loop, and candidate pools bound headroom.**
-  On RoboCasa (*X-WAM*, $K=8$), consensus scoring leads offline trajectory-error recovery (**8.6% vs. 6.9%**) yet reverses in closed loop (**77.4% vs. 82.5%** for *GeoBoN* geometric scoring). In *Yuan et al.*, only **3 of 48** replanning states at $K=4$ and **6 of 48** at $K=16$ have mixed outcomes. In *ContactWorld*, lowest 6-step error (*TacRGB*) differs from highest 12-task planning mean (*TacFF*), and on Valve dimension matching (**65.3%**) surpasses full TacFF (**60.8%**).
-  → [GeoBoN](https://arxiv.org/html/2607.17454v1#S4.SS4) · [Yuan et al.](https://arxiv.org/abs/2609.24745) · [ContactWorld](https://arxiv.org/abs/2606.13877)
+- **Candidate-Plan Scoring (§3.2) — Offline ranking can reverse in closed loop, and candidate pools bound headroom.**<br>
+  On RoboCasa (*X-WAM*, $K=8$), consensus scoring leads offline trajectory-error recovery (**8.6% vs. 6.9%**) yet reverses in closed loop (**77.4% vs. 82.5%** for *GeoBoN* geometric scoring). In *Yuan et al.*, only **3 of 48** replanning states at $K=4$ and **6 of 48** at $K=16$ have mixed outcomes. In *ContactWorld*, lowest 6-step error (*TacRGB*) differs from highest 12-task planning mean (*TacFF*), and on Valve dimension matching (**65.3%**) surpasses full TacFF (**60.8%**). ([GeoBoN](https://arxiv.org/html/2607.17454v1#S4.SS4) · [Yuan et al.](https://arxiv.org/abs/2609.24745) · [ContactWorld](https://arxiv.org/abs/2606.13877))
 
-- **Policy Evaluation (§3.4) — Higher evaluator agreement does not guarantee better training outcomes for new learners.**
-  In *DexTouch-WM*, `WM-Mix` lifts mean evaluator correlation from **0.646 to 0.844** (Table III), yet yields lower recomputed physical training means than `WM-Robot` for two of three learners (**0.494 vs. 0.563** on $\pi_{0.5}$; **0.400 vs. 0.506** on X-VLA, Table IV).
-  → [DexTouch-WM](https://arxiv.org/html/2609.20649v2#S4) · [IWS](https://arxiv.org/abs/2603.08546)
+- **Policy Evaluation (§3.4) — Higher evaluator agreement does not guarantee better training outcomes for new learners.**<br>
+  In *DexTouch-WM*, `WM-Mix` lifts mean evaluator correlation from **0.646 to 0.844** (Table III), yet yields lower recomputed physical training means than `WM-Robot` for two of three learners (**0.494 vs. 0.563** on $\pi_{0.5}$; **0.400 vs. 0.506** on X-VLA, Table IV). ([DexTouch-WM](https://arxiv.org/html/2609.20649v2#S4) · [IWS](https://arxiv.org/abs/2603.08546))
 
-- **Runtime Correction (§3.5) — Timing windows and net completion across all attempts govern runtime utility.**
-  *FutureRTC* shows action-index alignment shifting LIBERO success from **96.6% to 0.9%**; *TacPAC* lifts 5-task physical mean **47% → 64%** via cached tactile suffix revision; *WAtcher* cuts hazardous trials **13/60 → 6/60**; *Aegis-VLA* gating lifts DOM success **50.56% → 56.72%**; *VLA-FixBench* shows automated VLM judges can drop net completion to **0–25%** vs. **30%** unassisted.
-  → [TacPAC](https://arxiv.org/abs/2609.05266) · [WAtcher](https://arxiv.org/abs/2611.33728) · [VLA-FixBench](https://proceedings.mlr.press/v306/yan26r.html)
+- **Runtime Correction (§3.5) — Timing windows and net completion across all attempts govern runtime utility.**<br>
+  *FutureRTC* shows action-index alignment shifting LIBERO success from **96.6% to 0.9%**; *TacPAC* lifts 5-task physical mean **47% → 64%** via cached tactile suffix revision; *WAtcher* cuts hazardous trials **13/60 → 6/60**; *Aegis-VLA* gating lifts DOM success **50.56% → 56.72%**; *VLA-FixBench* shows automated VLM judges can drop net completion to **0–25%** vs. **30%** unassisted. ([TacPAC](https://arxiv.org/abs/2609.05266) · [WAtcher](https://arxiv.org/abs/2611.33728) · [VLA-FixBench](https://proceedings.mlr.press/v306/yan26r.html))
 
 ---
 
@@ -126,10 +122,10 @@ Every extracted record in our **82-study / 105-comparison** ledger is anchored t
 
 Independent task-level re-analyses of the frozen **10 November 2026** public snapshots—kept separate from component-level ablations so complete-system differences are never mistaken for predictor effects:
 
-- **RoboTwin 2.0 (§4.2, Table 7) — 33 configs × 50 bimanual tasks = 1,650 matched clean/randomized pairs**
+- **RoboTwin 2.0 (§4.2, Table 7) — 33 configs × 50 bimanual tasks = 1,650 matched clean/randomized pairs**<br>
   Mean success drops under scene randomization in **32 / 33** configurations (**27 / 28** co-trained), and **12** configurations (**11** co-trained) decline on **all 50 tasks**. *Fast-WAM* drops `75.84 pp` mean (`84.50 pp` median); even sole mean-gainer *GigaBrain-0.7* (`+1.12 pp`) still falls on **18 tasks**. → [Inspect all 33 configs ↗](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html#benchmarks)
 
-- **RoboDojo (§4.3, Table 8) — 66 simulation configs (3,536 visible cells, 28 missing) + 14 physical submissions**
+- **RoboDojo (§4.3, Table 8) — 66 simulation configs (3,536 visible cells, 28 missing) + 14 physical submissions**<br>
   **Every configuration (66 / 66)** exhibits positive-Score, zero-SR cells (median **13**, range `3–26`), totaling **858 / 3,536 cells (24.3%)** crediting partial progress at `0%` completion. On `organize_table`, *VPP2* pairs **63.17** Score with **7.33%** SR, while *WALL-OSS-1.0-lite* matches *VPP2* on Memory (`56.00% vs. 55.56%`) with higher overall SR (`34.97% vs. 32.26%`). → [Inspect all 66 configs ↗](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html#benchmarks)
 
 ---

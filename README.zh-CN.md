@@ -56,21 +56,17 @@
 
 ## 核心发现
 
-- **训练期监督（§3.1）——即便部署跳过未来生成，训练期预测监督仍能提升策略学习，但动态场景中受时序条件制约。**
-  *Fast-WAM Base* 移除视频联合训练后，RoboTwin 均分从 **91.8% 降至 83.8%**（`−8.0 pp`，部署延迟固定 `190 ms` vs. IDM `810 ms`）；*FoveaWAM* 在原生延迟下提升 **+4.3 pp**、物理暂停时变为 **−0.2 pp**；*DyPES-VLA*、*Cosmos Policy*、*JOPAT* 与 *Aegis-VLA*（`48.11% → 50.56%`）亦呈一致趋势。
-  → [Fast-WAM](https://arxiv.org/html/2603.16666v2#S4) · [FoveaWAM](https://arxiv.org/abs/2609.04885) · [Aegis-VLA](https://arxiv.org/abs/2611.33993)
+- **训练期监督（§3.1）——即便部署跳过未来生成，训练期预测监督仍能提升策略学习，但动态场景中受时序条件制约。**<br>
+  *Fast-WAM Base* 移除视频联合训练后，RoboTwin 均分从 **91.8% 降至 83.8%**（`−8.0 pp`，部署延迟固定 `190 ms` vs. IDM `810 ms`）；*FoveaWAM* 在原生延迟下提升 **+4.3 pp**、物理暂停时变为 **−0.2 pp**；*DyPES-VLA*、*Cosmos Policy*、*JOPAT* 与 *Aegis-VLA*（`48.11% → 50.56%`）亦呈一致趋势。（[Fast-WAM](https://arxiv.org/html/2603.16666v2#S4) · [FoveaWAM](https://arxiv.org/abs/2609.04885) · [Aegis-VLA](https://arxiv.org/abs/2611.33993)）
 
-- **候选规划打分（§3.2）——离线拟合与闭环排序可能反转，且候选池本身限制了重排上限。**
-  在 RoboCasa（*X-WAM*，<i>K</i> = 8）上，共识打分在离线轨迹误差恢复占优（**8.6% vs. 6.9%**），闭环后反转为 *GeoBoN* 几何打分领先（**82.5% vs. 77.4%**）。*Yuan et al.* 的 48 个重规划状态在 <i>K</i> = 4 时仅 **3 个**、<i>K</i> = 16 时仅 **6 个**存在混合结果。*ContactWorld* 中 6 步误差最低表征（*TacRGB*）与 12 任务规划均值最高表征（*TacFF*）不一致，且 Valve 上维度匹配组（**65.3%**）反超完整 TacFF（**60.8%**）。
-  → [GeoBoN](https://arxiv.org/html/2607.17454v1#S4.SS4) · [Yuan et al.](https://arxiv.org/abs/2609.24745) · [ContactWorld](https://arxiv.org/abs/2606.13877)
+- **候选规划打分（§3.2）——离线拟合与闭环排序可能反转，且候选池本身限制了重排上限。**<br>
+  在 RoboCasa（*X-WAM*，<i>K</i> = 8）上，共识打分在离线轨迹误差恢复占优（**8.6% vs. 6.9%**），闭环后反转为 *GeoBoN* 几何打分领先（**82.5% vs. 77.4%**）。*Yuan et al.* 的 48 个重规划状态在 <i>K</i> = 4 时仅 **3 个**、<i>K</i> = 16 时仅 **6 个**存在混合结果。*ContactWorld* 中 6 步误差最低表征（*TacRGB*）与 12 任务规划均值最高表征（*TacFF*）不一致，且 Valve 上维度匹配组（**65.3%**）反超完整 TacFF（**60.8%**）。（[GeoBoN](https://arxiv.org/html/2607.17454v1#S4.SS4) · [Yuan et al.](https://arxiv.org/abs/2609.24745) · [ContactWorld](https://arxiv.org/abs/2606.13877)）
 
-- **策略评估（§3.4）——对已有策略评估更一致的模拟器，拿来训练新学习器时可能反而更差。**
-  在 *DexTouch-WM* 中，`WM-Mix` 将评估平均相关性从 **0.646 提至 0.844**（表 III），但在重训实验中，其在三类学习器中的两类上重算真机均分低于 `WM-Robot`（π<sub>0.5</sub>：**0.494 vs. 0.563**；X-VLA：**0.400 vs. 0.506**，表 IV）。
-  → [DexTouch-WM](https://arxiv.org/html/2609.20649v2#S4) · [IWS](https://arxiv.org/abs/2603.08546)
+- **策略评估（§3.4）——对已有策略评估更一致的模拟器，拿来训练新学习器时可能反而更差。**<br>
+  在 *DexTouch-WM* 中，`WM-Mix` 将评估平均相关性从 **0.646 提至 0.844**（表 III），但在重训实验中，其在三类学习器中的两类上重算真机均分低于 `WM-Robot`（π<sub>0.5</sub>：**0.494 vs. 0.563**；X-VLA：**0.400 vs. 0.506**，表 IV）。（[DexTouch-WM](https://arxiv.org/html/2609.20649v2#S4) · [IWS](https://arxiv.org/abs/2603.08546)）
 
-- **运行时纠偏（§3.5）——运行时价值取决于更新能否赶在动作锁死前到达，以及全样本净完成率是否提高。**
-  *FutureRTC* 表明动作索引对齐可令 LIBERO 成功率从 **96.6% 跌至 0.9%**；*TacPAC* 借缓存预测触觉将 5 项真机均分从 **47% 提至 64%**；*WAtcher* 将危险试次由 **13/60 降至 6/60**；*Aegis-VLA* 门控将 DOM 成功率由 **50.56% 提至 56.72%**；*VLA-FixBench* 显示自动 VLM 判定器可将净完成率拉低至 **0–25%**（低于无干预的 **30%**）。
-  → [TacPAC](https://arxiv.org/abs/2609.05266) · [WAtcher](https://arxiv.org/abs/2611.33728) · [VLA-FixBench](https://proceedings.mlr.press/v306/yan26r.html)
+- **运行时纠偏（§3.5）——运行时价值取决于更新能否赶在动作锁死前到达，以及全样本净完成率是否提高。**<br>
+  *FutureRTC* 表明动作索引对齐可令 LIBERO 成功率从 **96.6% 跌至 0.9%**；*TacPAC* 借缓存预测触觉将 5 项真机均分从 **47% 提至 64%**；*WAtcher* 将危险试次由 **13/60 降至 6/60**；*Aegis-VLA* 门控将 DOM 成功率由 **50.56% 提至 56.72%**；*VLA-FixBench* 显示自动 VLM 判定器可将净完成率拉低至 **0–25%**（低于无干预的 **30%**）。（[TacPAC](https://arxiv.org/abs/2609.05266) · [WAtcher](https://arxiv.org/abs/2611.33728) · [VLA-FixBench](https://proceedings.mlr.press/v306/yan26r.html)）
 
 ---
 
@@ -126,10 +122,10 @@
 
 对冻结于 **2026 年 11 月 10 日**的原始公开榜单快照做独立逐任务复算（与组件消融严格分离，避免把完整系统差异误归因给预测模块）：
 
-- **RoboTwin 2.0（§4.2，表 7）——33 个配置 × 50 双臂任务 = 1,650 组干净/随机化配对**
+- **RoboTwin 2.0（§4.2，表 7）——33 个配置 × 50 双臂任务 = 1,650 组干净/随机化配对**<br>
   场景随机化后 **32 / 33** 个配置均分下降（共训 **27 / 28**），**12** 个配置（`11` 共训）在**全部 50 个任务上均下降**。*Fast-WAM* 均值降 `75.84 pp`（中位数降 `84.50 pp`）；唯一均分微涨的 *GigaBrain-0.7*（`+1.12 pp`）仍有 **18 个任务下降**。 → [查看全部 33 个配置 ↗](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html#benchmarks)
 
-- **RoboDojo（§4.3，表 8）——66 个仿真配置（3,536 个可见格，28 缺失）+ 14 个真机提交**
+- **RoboDojo（§4.3，表 8）——66 个仿真配置（3,536 个可见格，28 缺失）+ 14 个真机提交**<br>
   **全部 66 / 66 个配置**均存在“正进度分、零完成率”单元（中位数 **13**，范围 `3–26`），共计 **858 / 3,536 格（24.3%）** 在 `0%` 完成率下获进度分。*VPP2* 在 `organize_table` 上进度分 **63.17**、完成率仅 **7.33%**；*WALL-OSS-1.0-lite* 在 Memory 持平 *VPP2*（`56.00% vs. 55.56%`）且总成功率更高（`34.97% vs. 32.26%`）。 → [查看全部 66 个配置 ↗](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html#benchmarks)
 
 ---
