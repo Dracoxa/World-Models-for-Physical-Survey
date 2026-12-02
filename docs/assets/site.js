@@ -55,12 +55,22 @@
   const lbNext = document.querySelector('#lb-next');
 
   let activeFigIndex = 0;
+  let lightboxTrigger = null;
+  let previousOverflow = '';
+  const backgroundElements = lightbox
+    ? [...document.body.children].filter((el) => el !== lightbox && el.tagName !== 'SCRIPT')
+    : [];
+  let previousInert = [];
+  figTabs[0]?.closest('[role="tablist"]')?.setAttribute('role', 'group');
 
   function setActiveFigure(index) {
     if (!figTabs.length || !activeImg) return;
     activeFigIndex = (index + figTabs.length) % figTabs.length;
     const tab = figTabs[activeFigIndex];
-    figTabs.forEach((t) => t.classList.toggle('active', t === tab));
+    figTabs.forEach((t) => {
+      t.classList.toggle('active', t === tab);
+      t.setAttribute('aria-pressed', String(t === tab));
+    });
 
     const { figNum, figSrc, figWebp, figPdf, figCap, figW, figH } = tab.dataset;
     activeImg.src = figSrc;
@@ -93,14 +103,23 @@
     lbTitle.textContent = `Figure ${tab.dataset.figNum} of ${figTabs.length}`;
     lbCap.textContent = tab.dataset.figCap;
     lbPdf.href = tab.dataset.figPdf;
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
+    if (lightbox.hidden) {
+      lightboxTrigger = document.activeElement;
+      previousOverflow = document.body.style.overflow;
+      previousInert = backgroundElements.map((el) => el.inert);
+      backgroundElements.forEach((el) => { el.inert = true; });
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      lbClose.focus();
+    }
   }
 
   function closeLightbox() {
     if (!lightbox || lightbox.hidden) return;
     lightbox.hidden = true;
-    document.body.style.overflow = '';
+    document.body.style.overflow = previousOverflow;
+    backgroundElements.forEach((el, i) => { el.inert = previousInert[i]; });
+    lightboxTrigger?.focus();
   }
 
   figTabs.forEach((tab, idx) => {
@@ -119,7 +138,22 @@
   });
   document.addEventListener('keydown', (e) => {
     if (!lightbox || lightbox.hidden) return;
-    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeLightbox();
+    }
+    if (e.key === 'Tab') {
+      const controls = [...lightbox.querySelectorAll('button, a[href]')].filter((el) => !el.disabled && !el.hidden);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last?.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first?.focus();
+      }
+    }
     if (e.key === 'ArrowLeft') openLightbox(activeFigIndex - 1);
     if (e.key === 'ArrowRight') openLightbox(activeFigIndex + 1);
   });
@@ -146,56 +180,87 @@
     });
   }
 
-  // 4. Portal tabs on explorer.html (#evidence vs #benchmarks)
+  // 4. Keep workspace panels in step with deep links and browser history.
   const portalTabs = [...document.querySelectorAll('[data-portal-tab]')];
   const portalPanels = [...document.querySelectorAll('[data-portal-panel]')];
+  const benchTabs = [...document.querySelectorAll('[data-bench-tab]')];
+  const benchPanels = [...document.querySelectorAll('[data-bench-panel]')];
+
+  function setBenchmarkTab(name) {
+    benchTabs.forEach((tab) => {
+      const selected = tab.dataset.benchTab === name;
+      tab.classList.toggle('active', selected);
+      tab.setAttribute('aria-pressed', String(selected));
+    });
+    benchPanels.forEach((panel) => { panel.hidden = panel.dataset.benchPanel !== name; });
+  }
+
   function setPortalTab(name) {
     if (!portalTabs.length) return;
-    portalTabs.forEach((t) => t.classList.toggle('active', t.dataset.portalTab === name));
-    portalPanels.forEach((p) => {
-      p.hidden = p.dataset.portalPanel !== name;
+    portalTabs.forEach((tab) => {
+      const selected = tab.dataset.portalTab === name;
+      tab.classList.toggle('active', selected);
+      tab.setAttribute('aria-pressed', String(selected));
     });
-    navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${name}`));
-  }
-  portalTabs.forEach((t) => {
-    t.addEventListener('click', () => {
-      const target = t.dataset.portalTab;
-      setPortalTab(target);
-      history.replaceState(null, '', `#${target}`);
-    });
-  });
-  navLinks.forEach((a) => {
-    if (portalTabs.length && (a.getAttribute('href') === '#evidence' || a.getAttribute('href') === '#benchmarks')) {
-      a.addEventListener('click', () => setPortalTab(a.getAttribute('href').slice(1)));
-    }
-  });
-  if (portalTabs.length && window.location.hash === '#benchmarks') {
-    setPortalTab('benchmarks');
+    portalPanels.forEach((panel) => { panel.hidden = panel.dataset.portalPanel !== name; });
+    navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === `#${name}`));
   }
 
-  // 5. Load JSON datasets
+  function syncWorkspace() {
+    const hash = window.location.hash.slice(1);
+    const isBenchmark = ['benchmarks', 'robotwin', 'robodojo'].includes(hash);
+    setPortalTab(isBenchmark ? 'benchmarks' : 'evidence');
+    if (hash === 'robotwin' || hash === 'robodojo') setBenchmarkTab(hash);
+  }
+
+  portalTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      setPortalTab(tab.dataset.portalTab);
+      window.location.hash = tab.dataset.portalTab;
+    });
+  });
+  benchTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      setBenchmarkTab(tab.dataset.benchTab);
+      window.location.hash = tab.dataset.benchTab;
+    });
+  });
+  navLinks.forEach((link) => {
+    if (portalTabs.length) {
+      link.addEventListener('click', () => setPortalTab(link.getAttribute('href').slice(1)));
+    }
+  });
+  window.addEventListener('hashchange', syncWorkspace);
+  window.addEventListener('popstate', syncWorkspace);
+  setBenchmarkTab('robotwin');
+  syncWorkspace();
+
+  // 5. A failed dataset should leave the other workspace usable.
+  async function loadJson(path) {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
+
+  function showDataError(selectors, name, error) {
+    document.querySelectorAll(selectors).forEach((el) => {
+      el.innerHTML = `<p role="alert">${esc(name)} could not be loaded (${esc(error.message)}). <a href="${esc(window.location.pathname + window.location.search)}">Reload this page</a> or <a href="assets/Evidence-companion.zip">download the evidence archive</a>.</p>`;
+    });
+  }
+
   async function initData() {
-    const hasCoverage = Boolean(document.querySelector('#cov-rows'));
-    const hasExplorer = Boolean(document.querySelector('#comp-list'));
-    const hasBenchmarks = Boolean(document.querySelector('#rt-list'));
-    if (!hasCoverage && !hasExplorer && !hasBenchmarks) return;
-
-    try {
-      const requests = [];
-      if (hasCoverage || hasExplorer) requests.push(fetch('assets/data/evidence.json').then((r) => r.json()));
-      else requests.push(Promise.resolve(null));
-      if (hasBenchmarks) requests.push(fetch('assets/data/benchmarks.json').then((r) => r.json()));
-      else requests.push(Promise.resolve(null));
-
-      const [evidence, benchmarks] = await Promise.all(requests);
-      if (evidence) initCoverageAndExplorer(evidence);
-      if (benchmarks) initBenchmarks(benchmarks);
-    } catch (err) {
-      const el = document.querySelector('#comp-list') || document.querySelector('#cov-rows');
-      if (el) {
-        el.innerHTML = `<div style="padding:20px;color:var(--crimson);">Failed to load data (${esc(err.message)}).</div>`;
-      }
+    const jobs = [];
+    if (document.querySelector('#cov-rows, #comp-list')) {
+      jobs.push(loadJson('assets/data/evidence.json')
+        .then(initCoverageAndExplorer)
+        .catch((error) => showDataError('#cov-rows, #comp-list, #cov-total-note, #exp-count', 'Evidence data', error)));
     }
+    if (document.querySelector('#rt-list')) {
+      jobs.push(loadJson('assets/data/benchmarks.json')
+        .then(initBenchmarks)
+        .catch((error) => showDataError('#rt-list, #rd-capability-bars, #rd-policy-grid', 'Benchmark data', error)));
+    }
+    await Promise.all(jobs);
   }
 
   function initCoverageAndExplorer(evidence) {
@@ -203,7 +268,7 @@
     const covTotalEl = document.querySelector('#cov-total-note');
     const isHomeMode = Boolean(document.querySelector('[data-cov-mode-root="home"]'));
     const modeBtns = [...document.querySelectorAll('[data-cov-mode]')];
-    let strictMode = false;
+    let strictMode = new URLSearchParams(window.location.search).get('strict') === '1';
 
     const searchEl = document.querySelector('#exp-search');
     const dirEl = document.querySelector('#exp-direction');
@@ -223,23 +288,64 @@
 
     const state = {
       use: initialUse,
-      query: '',
-      direction: 'all',
-      execOnly: false,
-      compOnly: initialStrict,
+      query: params.get('q') || '',
+      direction: ['improves', 'mixed', 'no_change', 'worsens', 'unclear'].includes(params.get('direction')) ? params.get('direction') : 'all',
+      execOnly: params.get('exec') === '1',
+      compOnly: initialStrict || params.get('component') === '1',
       strictOnly: initialStrict,
       showAll: false,
       expandedId: null,
     };
 
-    if (initialStrict) {
-      if (compOnlyEl) compOnlyEl.checked = true;
-      if (strictOnlyEl) strictOnlyEl.checked = true;
+    function syncFilterControls() {
+      if (searchEl) searchEl.value = state.query;
+      if (dirEl) dirEl.value = state.direction;
+      if (execOnlyEl) execOnlyEl.checked = state.execOnly;
+      if (compOnlyEl) compOnlyEl.checked = state.compOnly;
+      if (strictOnlyEl) strictOnlyEl.checked = state.strictOnly;
+      syncUseTabs();
+    }
+
+    function syncFilterUrl() {
+      const url = new URL(window.location.href);
+      for (const key of ['use', 'q', 'direction', 'exec', 'component', 'strict']) url.searchParams.delete(key);
+      if (state.use !== 'all') url.searchParams.set('use', state.use);
+      if (state.query) url.searchParams.set('q', state.query);
+      if (state.direction !== 'all') url.searchParams.set('direction', state.direction);
+      if (state.execOnly) url.searchParams.set('exec', '1');
+      if (state.compOnly) url.searchParams.set('component', '1');
+      if (state.strictOnly) url.searchParams.set('strict', '1');
+      history.replaceState(null, '', url);
+    }
+
+    window.addEventListener('popstate', () => {
+      const query = new URLSearchParams(window.location.search);
+      state.use = validUses.has(query.get('use')) ? query.get('use') : 'all';
+      state.query = query.get('q') || '';
+      state.direction = ['improves', 'mixed', 'no_change', 'worsens', 'unclear'].includes(query.get('direction')) ? query.get('direction') : 'all';
+      state.execOnly = query.get('exec') === '1';
+      state.strictOnly = query.get('strict') === '1';
+      state.compOnly = state.strictOnly || query.get('component') === '1';
+      setCoverageMode(state.strictOnly);
+      state.showAll = false;
+      state.expandedId = null;
+      syncFilterControls();
+      renderExplorer();
+    });
+
+    function setCoverageMode(excludeBundled) {
+      strictMode = excludeBundled;
+      modeBtns.forEach((btn) => {
+        const selected = (btn.dataset.covMode === 'strict') === strictMode;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+      renderCoverage();
     }
 
     function renderCoverage() {
       if (!covRowsEl) return;
-      const maxPapers = Math.max(...evidence.summary_by_use.map((u) => u.core_papers), 29);
+      const maxPapers = Math.max(...evidence.summary_by_use.map((u) => u.core_papers));
       covRowsEl.innerHTML = evidence.summary_by_use
         .map((row) => {
           const compCount = strictMode ? row.sensitivity_papers : row.component_papers;
@@ -247,25 +353,26 @@
           const compPct = ((compCount / maxPapers) * 100).toFixed(1);
           const corePct = ((row.core_papers / maxPapers) * 100).toFixed(1);
           const bundledDiff = row.component_papers - row.sensitivity_papers;
-          const diffBadge =
-            strictMode && bundledDiff > 0
-              ? ` <span style="color:var(--terra)">(−${bundledDiff})</span>`
-              : '';
+          const query = new URLSearchParams({ use: row.use_key });
+          if (strictMode) query.set('strict', '1');
+          const tag = isHomeMode ? 'a' : 'button';
+          const target = isHomeMode ? `href="explorer.html?${query.toString()}#explorer"` : 'type="button"';
+          const label = `${row.label}: ${row.core_papers} included papers, ${row.execution_papers} with execution outcomes, ${compCount} with component tests${strictMode && bundledDiff ? `, excluding bundled comparisons` : ''}`;
           return `
-            <div class="cov-row" data-jump-use="${esc(row.use_key)}" title="Click to inspect ${esc(row.label)} studies">
+            <${tag} class="cov-row" ${target} data-jump-use="${esc(row.use_key)}" aria-label="${esc(label)}">
               <div>
                 <div class="cov-name">${esc(row.label)}</div>
-                <div class="cov-dim">${esc(row.illus_dim)} · e.g., ${esc(row.illus_study)}</div>
+                <div class="cov-dim">${esc(row.illus_dim)}</div>
               </div>
-              <div class="cov-bar-track">
-                <div style="position:absolute;left:0;top:0;bottom:0;width:${corePct}%;background:rgba(20,24,31,0.08);"></div>
+              <div class="cov-bar-track" aria-hidden="true">
+                <div class="cov-bar-core" style="width:${corePct}%"></div>
                 <div class="cov-bar-exec" style="width:${execPct}%"></div>
                 <div class="cov-bar-comp" style="width:${compPct}%"></div>
               </div>
               <div class="cov-nums">
-                <b>${row.core_papers}</b> core · <b>${row.execution_papers}</b> exec · <b>${compCount}</b> comp${diffBadge}
+                <span title="Included papers">${row.core_papers}</span><span title="Execution outcomes">${row.execution_papers}</span><span title="Component tests">${compCount}</span>
               </div>
-            </div>
+            </${tag}>
           `;
         })
         .join('');
@@ -273,28 +380,25 @@
       if (covTotalEl) {
         const m = evidence.meta;
         const d = m.component_directions || {};
-        covTotalEl.innerHTML = strictMode
+        covTotalEl.innerHTML = isHomeMode
+          ? `${strictMode ? m.sensitivity_papers : m.component_papers} of ${m.core_papers} studies include component tests${strictMode ? ' after excluding 5 bundled comparisons' : ''}. Purposive sample; uses overlap. Execution includes simulation and hardware.`
+          : strictMode
           ? `Sensitivity check: <b>${m.sensitivity_papers}</b> papers with component tests (removed ${m.bundled_records_omitted} bundled records across 4 studies: NavForesee ×2, NavThinker ×1, DreamAvoid ×1, Aegis-VLA ×1). Action generation 4 → 2; Execution &amp; intervention 4 → 3.`
           : `Full set: <b>${m.core_papers}</b> core papers · <b>${m.execution_papers}</b> execution outcomes · <b>${m.component_papers}</b> component tests (${m.component_records} records: ${d.improves || 0} improve, ${d.mixed || 0} mixed, ${d.no_change || 0} unchanged, ${d.worsens || 0} worsens; ${m.shared_arm_groups || 7} shared-arm groups linked in companion).`;
       }
 
       covRowsEl.querySelectorAll('[data-jump-use]').forEach((el) => {
+        if (isHomeMode) return;
         el.addEventListener('click', () => {
-          const u = el.dataset.jumpUse;
-          if (isHomeMode) {
-            const q = new URLSearchParams({ use: u });
-            if (strictMode) q.set('strict', '1');
-            window.location.href = `explorer.html?${q.toString()}`;
-            return;
-          }
-          state.use = u;
-          if (strictMode) {
-            state.compOnly = true;
-            state.strictOnly = true;
-            if (compOnlyEl) compOnlyEl.checked = true;
-            if (strictOnlyEl) strictOnlyEl.checked = true;
-          }
-          syncUseTabs();
+          state.use = el.dataset.jumpUse;
+          state.query = '';
+          state.direction = 'all';
+          state.execOnly = false;
+          state.compOnly = strictMode;
+          state.strictOnly = strictMode;
+          state.showAll = false;
+          state.expandedId = null;
+          syncFilterControls();
           renderExplorer();
           document.querySelector('#explorer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
@@ -302,20 +406,21 @@
     }
 
     modeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        strictMode = btn.dataset.covMode === 'strict';
-        modeBtns.forEach((b) => b.classList.toggle('active', b === btn));
-        renderCoverage();
-      });
+      btn.addEventListener('click', () => setCoverageMode(btn.dataset.covMode === 'strict'));
     });
 
     function syncUseTabs() {
-      useTabs.forEach((t) => t.classList.toggle('active', t.dataset.use === state.use));
+      useTabs.forEach((tab) => {
+        const selected = tab.dataset.use === state.use;
+        tab.classList.toggle('active', selected);
+        tab.setAttribute('aria-pressed', String(selected));
+      });
     }
 
     function renderExplorer() {
       if (!listEl) return;
-      const q = state.query.trim().toLowerCase();
+      syncFilterUrl();
+      const q = state.query.trim().toLowerCase().replace(/\br-(\d+)/g, 'r$1');
       const filtered = evidence.comparisons.filter((c) => {
         if (state.use !== 'all' && c.use !== state.use) return false;
         if (state.direction !== 'all' && c.direction !== state.direction) return false;
@@ -323,7 +428,7 @@
         if (state.compOnly && !c.specific) return false;
         if (state.strictOnly && (!c.specific || c.bundled_omitted)) return false;
         if (q) {
-          const hay = `${c.key} ${c.alias || ''} ${c.title} ${c.authors} ${c.use_label} ${c.comparison} ${c.result} ${c.endpoint} ${c.other_changes} ${c.locator} ${c.rationale || ''}`.toLowerCase();
+          const hay = `${c.record_id} ${c.key} ${c.alias || ''} ${c.title} ${c.authors} ${c.use_label} ${c.comparison} ${c.result} ${c.endpoint} ${c.other_changes} ${c.locator} ${c.rationale || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -400,6 +505,7 @@
             const id = Number(btn.dataset.compId);
             state.expandedId = state.expandedId === id ? null : id;
             renderExplorer();
+            listEl.querySelector(`[data-comp-id="${id}"]`)?.focus({ preventScroll: true });
           });
         });
       }
@@ -466,33 +572,17 @@
       state.strictOnly = false;
       state.showAll = false;
       state.expandedId = null;
-      if (searchEl) searchEl.value = '';
-      if (dirEl) dirEl.value = 'all';
-      if (execOnlyEl) execOnlyEl.checked = false;
-      if (compOnlyEl) compOnlyEl.checked = false;
-      if (strictOnlyEl) strictOnlyEl.checked = false;
-      syncUseTabs();
+      setCoverageMode(false);
+      syncFilterControls();
       renderExplorer();
     });
 
-    renderCoverage();
-    syncUseTabs();
+    setCoverageMode(initialStrict);
+    syncFilterControls();
     renderExplorer();
   }
 
   function initBenchmarks(bm) {
-    const tabBtns = [...document.querySelectorAll('[data-bench-tab]')];
-    const panels = [...document.querySelectorAll('[data-bench-panel]')];
-    tabBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.benchTab;
-        tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
-        panels.forEach((p) => {
-          p.hidden = p.dataset.benchPanel !== target;
-        });
-      });
-    });
-
     // RoboTwin controls & list (12 default + Show all 33)
     const rtFilterEl = document.querySelector('#rt-filter');
     const rtSortEl = document.querySelector('#rt-sort');
@@ -635,5 +725,6 @@
     renderRdGrid();
   }
 
+  if (figTabs.length) setActiveFigure(0);
   initData();
 })();
