@@ -1,6 +1,3 @@
-<details name="readme-language" open>
-<summary>English</summary>
-
 <p align="right"><a name="english"></a><strong>English</strong> · <a href="#user-content-chinese" lang="zh-CN">简体中文</a></p>
 
 <p align="center">
@@ -47,10 +44,7 @@
 
 </details>
 
-</details>
-
-<details name="readme-language">
-<summary>简体中文</summary>
+---
 
 <p align="right"><a name="chinese"></a><a href="#user-content-english" lang="en">English</a> · <strong>简体中文</strong></p>
 
@@ -95,7 +89,5 @@
   note  = {Survey manuscript}
 }
 ```
-
-</details>
 
 </details>

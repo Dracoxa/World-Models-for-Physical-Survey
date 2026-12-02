@@ -1,4 +1,4 @@
-<p align="right"><a href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#readme" lang="en">English</a> · <strong>简体中文</strong></p>
+<p align="right"><a href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#user-content-english" lang="en">English</a> · <strong>简体中文</strong></p>
 
 <p align="center">
   <img src=".github/assets/readme-cover-zh.svg" width="520" alt="世界模型">
