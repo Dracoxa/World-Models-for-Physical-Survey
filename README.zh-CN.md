@@ -10,16 +10,20 @@
 
 **预测动作后果，什么时候能帮机器人做出更好的决策？** 我们梳理了 **82 篇论文中的 105 项可追溯实验比较**，考察预测如何进入策略学习与控制，并对 RoboTwin 2.0 和 RoboDojo 做了任务级分析。
 
+## 研究版图
+
+<a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-02.pdf"><img src="docs/assets/figure-02.webp" width="960" alt="图 2。预测式策略、联合与共享主干、动作策略、潜空间世界建模、基于模型的强化学习，以及评估方法与基准。"></a>
+
+[查看图 2 原图](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-02.pdf) · [训练与部署路径（图 4）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-04.pdf) · [设计与证据框架（图 7）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-07.pdf)
+
 ## 代表方法
 
-按预测用途查阅代表论文与对应证据。[研究版图（图 2）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-02.pdf) · [训练与部署路径（图 4）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-04.pdf) · [设计与证据框架（图 7）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-07.pdf)
-
-- **预测表示** · [GNS](https://proceedings.mlr.press/v119/sanchez-gonzalez20a.html)、[DreamDojo](https://proceedings.mlr.press/v306/gao26q.html) · [查看证据](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=representation#explorer)
-- **策略训练** · [DreamerV3](https://www.nature.com/articles/s41586-025-08744-2)、[Fast-WAM](https://arxiv.org/abs/2603.16666v2) · [查看证据](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=train#explorer)
-- **规划与选择** · [TD-MPC2](https://arxiv.org/abs/2310.16828v2)、[GeoBoN](https://arxiv.org/abs/2607.17454v1)、[Navigation World Models](https://openaccess.thecvf.com/content/CVPR2025/papers/Bar_Navigation_World_Models_CVPR_2025_paper.pdf) · [查看证据](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=plan#explorer)
-- **动作生成** · [V-JEPA Policy](https://arxiv.org/abs/2609.37250v1)、[OmniVTA](https://arxiv.org/abs/2603.19201v3) · [查看证据](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=generate#explorer)
-- **策略评估** · [WorldEval](https://arxiv.org/abs/2505.19017v1)、[DexTouch-WM](https://arxiv.org/abs/2609.20649v2) · [查看证据](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=assess#explorer)
-- **运行时干预** · [FutureRTC](https://arxiv.org/abs/2607.24008v1)、[TacPAC](https://arxiv.org/abs/2609.05266v1) · [查看证据](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=execute#explorer)
+- **预测式策略** · [UniPi](https://proceedings.neurips.cc/paper_files/paper/2023/hash/1d5b9233ad716a43be5c0d3023cb82d0-Abstract-Conference.html) · [RoboDreamer](https://proceedings.mlr.press/v235/zhou24f.html)
+- **联合／共享主干** · [Octo](https://roboticsproceedings.org/rss20/p090.html) · [VideoVLA](https://papers.neurips.cc/paper_files/paper/2025/hash/89a3b655a8b68ae1c76b768152c9c19d-Abstract-Conference.html)
+- **动作策略** · [RT-2](https://proceedings.mlr.press/v229/zitkovich23a.html) · [OpenVLA](https://proceedings.mlr.press/v270/kim25c.html)
+- **潜空间世界建模** · [DreamerV3](https://www.nature.com/articles/s41586-025-08744-2) · [V-JEPA 2](https://arxiv.org/abs/2506.09985v1)
+- **基于模型的强化学习（规划与学习）** · [PETS](https://proceedings.neurips.cc/paper/2018/hash/3de568f8597b94bda53149c7d7f5958c-Abstract.html) · [DayDreamer](https://proceedings.mlr.press/v205/wu23c.html)
+- **评估方法与基准** · [WorldEval](https://arxiv.org/abs/2505.19017v1) · [LIBERO](https://proceedings.neurips.cc/paper_files/paper/2023/hash/8c3c666820ea055a77726d66fc7d447f-Abstract-Datasets_and_Benchmarks.html)（基准）
 
 ## 基准分析
 

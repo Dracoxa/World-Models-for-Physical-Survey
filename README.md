@@ -10,22 +10,22 @@
 
 **When does predicting the consequences of an action help a robot make a better decision?** This survey follows where predictions enter learning and control, drawing on **105 source-linked comparisons from 82 studies** and task-level analyses of RoboTwin 2.0 and RoboDojo.
 
-[Representative methods](#representative-methods) · [Benchmark analyses](#benchmark-analyses) · [Evidence framework](#from-prediction-to-decision) · [Citation](#citation)
+[Research landscape](#research-landscape) · [Representative methods](#representative-methods) · [Benchmark analyses](#benchmark-analyses) · [Evidence framework](#from-prediction-to-decision) · [Citation](#citation)
 
-## Representative methods
-
-Browse by how the prediction is used. Each group links to example papers and the corresponding records in the Evidence Explorer.
-
-- **Predictive representation** · Graph-based dynamics in [GNS](https://proceedings.mlr.press/v119/sanchez-gonzalez20a.html) and action-conditioned video in [DreamDojo](https://proceedings.mlr.press/v306/gao26q.html). [Evidence](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=representation#explorer)
-- **Policy training** · Learning from imagined trajectories in [DreamerV3](https://www.nature.com/articles/s41586-025-08744-2) and future-video supervision in [Fast-WAM](https://arxiv.org/abs/2603.16666v2). [Evidence](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=train#explorer)
-- **Planning and selection** · Latent model predictive control in [TD-MPC2](https://arxiv.org/abs/2310.16828v2), geometry-based candidate scoring in [GeoBoN](https://arxiv.org/abs/2607.17454v1), and visual navigation planning in [Navigation World Models](https://openaccess.thecvf.com/content/CVPR2025/papers/Bar_Navigation_World_Models_CVPR_2025_paper.pdf). [Evidence](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=plan#explorer)
-- **Action generation** · Actions conditioned on predictor-context features in [V-JEPA Policy](https://arxiv.org/abs/2609.37250v1) and visual–tactile prediction in [OmniVTA](https://arxiv.org/abs/2603.19201v3). [Evidence](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=generate#explorer)
-- **Policy evaluation** · Evaluating robot policies with [WorldEval](https://arxiv.org/abs/2505.19017v1) and vision–tactile rollouts with [DexTouch-WM](https://arxiv.org/abs/2609.20649v2). [Evidence](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=assess#explorer)
-- **Runtime intervention** · Anticipating the context for the next action chunk in [FutureRTC](https://arxiv.org/abs/2607.24008v1) and revising unexecuted actions with tactile feedback in [TacPAC](https://arxiv.org/abs/2609.05266v1). [Evidence](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html?use=execute#explorer)
+## Research landscape
 
 <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-02.pdf"><img src="docs/assets/figure-02.webp" width="960" alt="Figure 2. Research landscape of predictive policies, latent world models, model-based reinforcement learning, and evaluation, alongside direct action policies and data resources."></a>
 
-**Figure 2. Research landscape.** The survey maps predictive methods alongside direct action policies, datasets, and benchmarks. [Open PDF](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-02.pdf)
+**Figure 2.** [Open PDF](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/figure-02.pdf)
+
+## Representative methods
+
+- **Predictive Policies** · [UniPi](https://proceedings.neurips.cc/paper_files/paper/2023/hash/1d5b9233ad716a43be5c0d3023cb82d0-Abstract-Conference.html) · [RoboDreamer](https://proceedings.mlr.press/v235/zhou24f.html)
+- **Joint / Shared Backbone** · [Octo](https://roboticsproceedings.org/rss20/p090.html) · [VideoVLA](https://papers.neurips.cc/paper_files/paper/2025/hash/89a3b655a8b68ae1c76b768152c9c19d-Abstract-Conference.html)
+- **Action Policies** · [RT-2](https://proceedings.mlr.press/v229/zitkovich23a.html) · [OpenVLA](https://proceedings.mlr.press/v270/kim25c.html)
+- **Latent World Modeling** · [DreamerV3](https://www.nature.com/articles/s41586-025-08744-2) · [V-JEPA 2](https://arxiv.org/abs/2506.09985v1)
+- **Model-Based RL: Planning & Learning** · [PETS](https://proceedings.neurips.cc/paper/2018/hash/3de568f8597b94bda53149c7d7f5958c-Abstract.html) · [DayDreamer](https://proceedings.mlr.press/v205/wu23c.html)
+- **Evaluation Methods & Benchmarks** · [WorldEval](https://arxiv.org/abs/2505.19017v1) · [LIBERO](https://proceedings.neurips.cc/paper_files/paper/2023/hash/8c3c666820ea055a77726d66fc7d447f-Abstract-Datasets_and_Benchmarks.html) (benchmark)
 
 ## Benchmark analyses
 
