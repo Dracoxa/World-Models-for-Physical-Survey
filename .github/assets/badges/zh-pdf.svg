@@ -1,8 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="109" height="32" viewBox="0 0 109 32" role="img" aria-label="论文 PDF">
-  <rect x=".5" y=".5" width="108" height="31" rx="6" fill="#162f39" stroke="#162f39"/>
-  <!-- Primer Octicons v19.33.0: book-16. See OCTICONS-LICENSE.txt. -->
-  <g transform="translate(12 8)" fill="#bbd6cb">
-    <path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="30" viewBox="0 0 122 30" role="img" aria-label="论文 · 34 页">
+  <rect width="122" height="30" rx="7" fill="#0f172a"/>
+  <g transform="translate(11, 7.5) scale(0.625)" fill="none" stroke="#f8fafc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/>
   </g>
-  <text x="39" y="20.3" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Helvetica, Arial, sans-serif" font-size="12" font-weight="600">论文 PDF</text>
+  <text x="71" y="19.5" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" text-anchor="middle">论文 · 34 页</text>
 </svg>

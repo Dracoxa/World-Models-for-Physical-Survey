@@ -1,13 +1,22 @@
 <p align="right"><a href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#user-content-english" lang="en">English</a></p>
 
-<h1 align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; 面向物理智能的世界模型综述</h1>
+<div align="center">
 
-<p align="center">
-  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/zh-pdf.svg" alt="论文 PDF" height="30"></a>
-  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/"><img src=".github/assets/badges/zh-website.svg" alt="项目主页" height="30"></a>
-  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html"><img src=".github/assets/badges/zh-explorer.svg" alt="Evidence Explorer" height="30"></a>
-  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip"><img src=".github/assets/badges/zh-data.svg" alt="证据数据" height="30"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/hero-zh-light.svg">
+  <img src=".github/assets/hero-zh-light.svg" alt="面向物理智能的世界模型：接口、实验证据与下游效用" width="840">
+</picture>
+
+<p>
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/zh-pdf.svg" alt="论文 · 34 页" height="30"></a>&nbsp;
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/"><img src=".github/assets/badges/zh-website.svg" alt="项目官网" height="30"></a>&nbsp;
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html"><img src=".github/assets/badges/zh-explorer.svg" alt="证据浏览器" height="30"></a>&nbsp;
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf"><img src=".github/assets/badges/zh-review.svg" alt="审稿版 · 32 页" height="30"></a>&nbsp;
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip"><img src=".github/assets/badges/zh-data.svg" alt="证据附录包" height="30"></a>
 </p>
+
+</div>
 
 **预测动作后果，究竟何时能帮助机器人做出更好的决策？** 本综述不将更高的预测保真度直接等同于策略收益，而是沿着预测进入学习与控制的具体接口，系统梳理了 **82 篇物理智能核心研究**中的 **105 项可追溯实验比较**（共引用 143 篇文献），并对 **RoboTwin 2.0**（33 组配置、1,650 对匹配任务）和 **RoboDojo**（66 组配置、3,536 个已观测单元）开展了任务级基准剖析。
 

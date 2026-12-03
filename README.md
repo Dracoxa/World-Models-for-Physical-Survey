@@ -1,13 +1,22 @@
 <p align="right"><a name="english"></a><a name="chinese"></a><a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>
 
-<h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="32" height="32" align="absmiddle" alt="">&nbsp; World Models for Physical AI: A Survey</h1>
+<div align="center">
 
-<p align="center">
-  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/en-pdf.svg" alt="Paper PDF" height="30"></a>
-  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/"><img src=".github/assets/badges/en-website.svg" alt="Project website" height="30"></a>
-  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html"><img src=".github/assets/badges/en-explorer.svg" alt="Evidence Explorer" height="30"></a>
-  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip"><img src=".github/assets/badges/en-data.svg" alt="Evidence data" height="30"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/hero-light.svg">
+  <img src=".github/assets/hero-light.svg" alt="World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility" width="840">
+</picture>
+
+<p>
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/en-pdf.svg" alt="Paper · 34 pp" height="30"></a>&nbsp;
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/"><img src=".github/assets/badges/en-website.svg" alt="Project Website" height="30"></a>&nbsp;
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html"><img src=".github/assets/badges/en-explorer.svg" alt="Evidence Explorer" height="30"></a>&nbsp;
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf"><img src=".github/assets/badges/en-review.svg" alt="Review · 32 pp" height="30"></a>&nbsp;
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip"><img src=".github/assets/badges/en-data.svg" alt="Companion Data" height="30"></a>
 </p>
+
+</div>
 
 **When does predicting the consequences of an action help a robot make a better decision?** Rather than treating higher rollout fidelity as automatic policy progress, this survey traces where predictions enter learning and control across **82 purposively selected Physical AI studies** (**105 source-linked comparisons**, 143 total references), paired with task-level analyses of **RoboTwin 2.0** (33 configurations, 1,650 matched task pairs) and **RoboDojo** (66 configurations, 3,536 observed cells).
 
