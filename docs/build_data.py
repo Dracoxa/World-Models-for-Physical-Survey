@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synchronize finalized r9 manuscript artifacts, figures, and deterministic JSON data for docs/."""
+"""Synchronize finalized r19 manuscript artifacts, figures, and deterministic JSON data for docs/."""
 
 from __future__ import annotations
 
@@ -597,7 +597,7 @@ def main() -> None:
         "--r6",
         dest="src",
         type=Path,
-        default=Path(__file__).resolve().parents[2] / "outputs" / "WM_r9_语言精修_20261203",
+        default=Path(__file__).resolve().parents[2] / "outputs" / "WM_r19_终检正文修订_20261206",
     )
     args = parser.parse_args()
 

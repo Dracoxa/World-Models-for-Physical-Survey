@@ -620,17 +620,17 @@
       "use": "train",
       "use_label": "Policy training",
       "endpoint": "Simulated visual-control policy return",
-      "comparison": "Reconstruction vs contrastive vs reward-only representation objective",
+      "comparison": "Reconstruction vs reward-only representation objective",
       "other_changes": "Learning objective changes under Dreamer imagination learner; 20 tasks 5 seeds",
       "downstream": true,
       "specific": true,
       "bundled_omitted": false,
       "direction": "improves",
-      "result": "Fig 8 reconstruction supports stronger control than reward-only; task-dependent graphical comparison; no shared effect estimate.",
+      "result": "Fig 8 reconstruction supports stronger control than reward-only; task-dependent graphical comparison; no shared effect estimate. The separately plotted contrastive objective exceeds reconstruction on Finger Spin and is retained as context outside this two-arm direction code.",
       "locator": "ICLR2020; arXiv v3 §§4, 6 Figure 8",
       "url": "https://arxiv.org/pdf/1912.01603v3",
       "granularity": "training supervision",
-      "rationale": "The representation objective changes within the same Dreamer model-based learner. The reported visual-control experiments provide the execution endpoint.",
+      "rationale": "The representation objective changes within the same Dreamer model-based learner. This record codes reconstruction relative to reward-only, matching its extracted result and the manuscript training table. Figure 8 also plots contrastive learning, which exceeds reconstruction on Finger Spin; that comparison remains contextual and is outside this two-arm direction code.",
       "provenance": "original_r9",
       "shared_arms": []
     },
@@ -1473,7 +1473,7 @@
       "bundled_omitted": false,
       "direction": "mixed",
       "result": "Fig 5 GNS diverges on cloth, mesh positions help but fail dynamic meshes; learned vs groundtruth remeshing similar accuracy with interpolation penalty.",
-      "locator": "v1 §4 Figure 5 and Appendix training-noise details; inspected simulation/ablation evaluation scope",
+      "locator": "v1 §5, Figure 5; Appendix A.2.2 (training noise); inspected simulation/ablation evaluation scope",
       "url": "https://arxiv.org/abs/2010.03409v1",
       "granularity": "excluded simulation fidelity endpoint",
       "rationale": "Graph connectivity and mesh-resolution variants are evaluated on recursive simulation and remeshing error. The cited experiments do not evaluate a policy consuming those simulation variants.",
@@ -1680,7 +1680,7 @@
       "specific": false,
       "bundled_omitted": false,
       "direction": "improves",
-      "result": "Video supervision ADE/FDE at 4 s 1.23/3.79 to 0.83/2.47 m; no executed driving endpoint in this comparison.",
+      "result": "Video supervision ADE/FDE at 4 s 1.23/3.79 to 0.83/2.47; no executed driving endpoint in this comparison.",
       "locator": "v1 §4.4 Table 4; main NAVSIM result and Appendix A-D also screened",
       "url": "https://arxiv.org/abs/2605.28544v1",
       "granularity": "excluded open-loop driving endpoint",
@@ -2923,16 +2923,16 @@
   ],
   "figure_dims": {
     "figure-01": {
-      "width": 2934,
-      "height": 1724
+      "width": 2859,
+      "height": 1733
     },
     "figure-02": {
-      "width": 2934,
-      "height": 1537
+      "width": 2946,
+      "height": 1473
     },
     "figure-03": {
-      "width": 3627,
-      "height": 1974
+      "width": 3638,
+      "height": 1906
     },
     "figure-04": {
       "width": 2934,
@@ -2943,12 +2943,12 @@
       "height": 726
     },
     "figure-06": {
-      "width": 2934,
-      "height": 1391
+      "width": 2902,
+      "height": 1213
     },
     "figure-07": {
-      "width": 2857,
-      "height": 1128
+      "width": 2859,
+      "height": 1126
     }
   }
 }

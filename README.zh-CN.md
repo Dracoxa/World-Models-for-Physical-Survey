@@ -61,12 +61,12 @@
 
 1. **Test 1 — 候选打分检验（`L5`）：** 在匹配物理重置与相同候选预算 *K* 下（*K* = 1 单独报告作为低预算参考），基于共享预测对比随机均匀选择、视觉一致性与完成度预测；记录全部候选得分，并通过独立匹配重置试验或仿真回放估计未选候选的执行结果。
 2. **Test 2 — 预测输入与接触代价解耦（`L2, L4, L5`）：** 固定视觉编码器、视觉目标代价、搜索预算与重规划规则，分别通过 `B − A` 检验视触觉动力学输入增益、通过 `C − B` 检验显式预测接触代价项增益。
-3. **Test 3 — 训练监督与未来特征读出解耦（`L5`）：** 对齐网络结构（含辅助头）、数据、动作损失、更新步数与三模式读出日程，仅向 `B` 加入未来目标损失（`B − A` 测训练收益）；在 `B` 的检查点上将未来特征读出（`C`）与等算力固定替换 token（`D`）对照。
-4. **Test 4 — 截止时间内的运行时修正（`L5, L6`）：** 固定已提交前缀、算力预算、可编辑后缀窗口与硬性实时截止线，在连续闭环中对比无辅助执行、无缓存反应式修正与缓存预测后缀修正，并统计涵盖常规回合与超时丢帧的净完成率。
+3. **Test 3 — 训练监督与未来特征读出解耦（`L5`）：** 对齐网络结构（含辅助头）、数据、动作损失、更新步数与三模式读出日程（`A` 的未来头仅接受动作损失梯度，仅向 `B` 加入未来目标损失，`B − A` 测训练收益）；在 `B` 的检查点上将未来特征读出（`C`）与保留 token 数量、维度、位置与掩码的固定空 token 替换（`D`）对照。
+4. **Test 4 — 截止时间内的运行时修正（`L5, L6`）：** 固定观测历史、已提交前缀、算力预算、可编辑后缀窗口与实时截止线，在闭环中对比无辅助执行（`A`）、无缓存反应式修正（`B`）与缓存预测后缀修正（`C`），统计涵盖常规回合与超时更新的全尝试完成率（`C − B` 度量缓存增益，`C − A` 度量整体干预收益）。
 
 ## 可复现证据包与引用
 
-- **论文与图表：** [期刊预览版 PDF（34 页）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf) · [带行号审稿版 PDF（32 页）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf) · [全部 7 张交互图表](https://dracoxa.github.io/World-Models-for-Physical-Survey/#fig-switcher)
+- **论文与图表：** [期刊预览版 PDF（32 页）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf) · [带行号审稿版 PDF（31 页）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf) · [全部 7 张交互图表](https://dracoxa.github.io/World-Models-for-Physical-Survey/#fig-switcher)
 - **数据归档（[Evidence-companion.zip](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip)）：** 包含全部冻结提取表（`papers.csv`、`comparisons.csv`、`coding_decisions.csv`、`shared_arms.csv`、`summary.csv`）及 `benchmark_tasks.zip`，可完整复现表 7–9 及基准统计。
 - **静态伴随网站（`docs/`）：** 零外部构建依赖，可在仓库根目录执行 `python3 docs/check_site.py` 校验全部页面、锚点、7 张图表与 JSON 计数。
 
