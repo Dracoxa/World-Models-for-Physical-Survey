@@ -1,0 +1,44 @@
+\begin{table}[!t]
+\caption{Prediction-guided intervention and conditional safety.}
+\label{tab:safety}
+\begingroup
+\footnotesize
+\tblsetup
+\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.14}
+{\raggedright\textbf{A. Conditional safety guarantees}\par}\vspace{2.5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.305\linewidth}Y}
+\toprule
+\rowcolor{tblhead}
+\tblstrut\textbf{Study} & \textbf{Mechanism and guarantee} & \textbf{Required assumptions} \\
+\midrule
+Berkenkamp et al.~\cite{berkenkamp2017safe} & Confidence + Lyapunov: $\boldsymbol{1{-}\delta}$ \textbf{invariance} & Valid uncertainty model; initially stabilizing policy \\
+\addlinespace[1.5pt]
+Safety filter~\cite{wabersich2021psf} & Backup trajectory and input adjustment; \textbf{constraint feasibility} & Valid state and uncertainty model, terminal backup, and tightening \\
+\addlinespace[1.5pt]
+CBF-QP~\cite{ames2019cbf} & Barrier / QP; \textbf{set invariance} & Control-affine dynamics and admissible safe input \\
+\addlinespace[1.5pt]
+SMBPO~\cite{thomas2021imagining} & Set-valued dynamics; \textbf{Bellmin bound} & Specified unsafe set, calibrated dynamics, bounded time to violation, and sufficient penalty \\
+\bottomrule
+\end{tabularx}
+\par\vspace{7pt}{\raggedright\textbf{B. Alarms and observed responses}\par}\vspace{2.5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.18\linewidth}>{\raggedright\arraybackslash}p{.225\linewidth}>{\raggedright\arraybackslash}p{.21\linewidth}Y}
+\toprule
+\rowcolor{tblhead}
+\tblstrut\textbf{Study} & \textbf{Mechanism} & \textbf{Measured endpoint} & \textbf{Evaluation scope and boundary} \\
+\midrule
+SafeDreamer~\cite{huang2024safedreamer} & Reward / cost world model & Return / violation & 5 runs; 10 episodes of 1,000 steps \\
+\addlinespace[1.5pt]
+Foresight~\cite{zhang2026foresight} & Calibrated risk alarm & AUC / BalAcc & 404 physical trials (2 cohorts); calibration size unreported \\
+\addlinespace[1.5pt]
+DreamAvoid~\cite{fan2026dreamavoid} & Candidate ranking / replacement & Task completion & 4 tasks $\times$ 40 trials; \textbf{rejected outcomes unobserved} \\
+\addlinespace[1.5pt]
+TacPAC~\cite{ma2026tacpac} & Cached tactile suffix revision & Task completion (\mbox{47\% $\to$ \textbf{64\%}}) & 5 tasks $\times$ 20 trials; call count and p95 latency unreported \\
+\addlinespace[1.5pt]
+Recovery RL~\cite{thananjeyan2021recovery} & Risk-critic policy switch & Success / violation & \textbf{Model-free variant} in physical tests \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3.5pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Notes.} Foresight's 404 trials comprise 360 policy--task trials (3 policies $\times$ 3 tasks $\times$ 40 trials) and 44 Franka episodes (3-fold cross-validation for $\alpha$); TacPAC timing details appear in Section~\ref{sec:runtime}. Abbreviations: AUC = area under curve; BalAcc = balanced accuracy; CBF = control barrier function; QP = quadratic program.
+\end{minipage}
+\endgroup
+\end{table}

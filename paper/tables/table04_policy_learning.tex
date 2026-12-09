@@ -1,0 +1,59 @@
+% Printed Table 3; retain the filename used by main.tex.
+\begin{table}[t]
+\caption{World-model signals for policy learning: within-study contrasts.}
+\label{tab:policy-learning}
+\begingroup
+\footnotesize
+\tblsetup
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash\hangindent=0.55em\hangafter=0}p{.205\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.205\linewidth}Y}
+\toprule
+\rowcolor{tblhead}
+\multicolumn{1}{>{\raggedright\arraybackslash}p{.205\linewidth}}{\tblstrut\textbf{Study and signal}} & \textbf{Manipulated contrast} & \textbf{Protocol / budget} & \textbf{Within-study outcome} \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{4}{l}{\tblstrut\textbf{Latent or state rollouts}} \\
+Dreamer~\cite{hafner2020dreamer}\newline\emph{Latent return} &
+  Pixel reconstruction vs.\ reward-only objective &
+  20 visual tasks, 5 seeds &
+  \textbf{Reconstruction} improves control return \\
+\addlinespace[1.5pt]
+DreamerV3~\cite{hafner2025dreamerv3}\newline\emph{Normalized REINFORCE} &
+  With vs.\ without return normalization &
+  14-task ablation, fixed hyperparams &
+  Aggregate score drops \textbf{without norm.} (Fig.~6a) \\
+\addlinespace[1.5pt]
+PWM~\cite{georgiev2025pwm}\newline\emph{Shared world model} &
+  Per-task vs.\ multitask actors &
+  MT30 / MT80, 10 seeds/task &
+  \textbf{Per-task actors} lead on MT30 \\
+\addlinespace[1.5pt]
+MBPO~\cite{janner2019mbpo}\newline\emph{Short-rollout SAC} &
+  1-step / 1--15-step vs.\ long or no-model SAC &
+  Hopper (matched real steps) &
+  \textbf{1-step} keeps most gain; \textbf{1--15} best \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{4}{l}{\tblstrut\textbf{Video-based policy updates}} \\
+VLAW~\cite{guo2026vlaw}\newline\emph{Reward-filtered rollouts} &
+  2-round VLAW vs.\ filtered BC &
+  5 tasks; 50 trials/task (matched real rollouts) &
+  \textbf{86.8\%} vs.\ 75.2\% \\
+\addlinespace[1.5pt]
+WMPO~\cite{zhu2026wmpo}\newline\emph{GRPO rollout rewards} &
+  WMPO vs.\ DPO and Base &
+  200 demos; 128 real rollouts; 30 trials/arm &
+  \textbf{70\%} vs.\ 60\% (DPO) and 53\% (Base) \\
+\addlinespace[1.5pt]
+World-VLA-Loop~\cite{liu2026worldvlaloop}\newline\emph{Imagined rollouts} &
+  Latent reward head vs.\ VLM scorer; iterative RL vs.\ SFT &
+  2 LIBERO tasks; 30 physical rollouts &
+  LIBERO \textbf{97.9/91.9\%} vs.\ 93.9/88.0\%; phys.\ Cup \textbf{36.7} vs.\ 13.3\%, Cube \textbf{40.0} vs.\ 26.7\% \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3.5pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Notes.} VLAW matches real-rollout counts across rounds while excluding generation cost; World-VLA-Loop's physical per-cell rollout split is unreported. Abbreviations: BC = behavior cloning; DPO = direct preference optimization; GRPO = group relative policy optimization; SAC = soft actor-critic; SFT = supervised fine-tuning.
+\end{minipage}
+\endgroup
+\end{table}

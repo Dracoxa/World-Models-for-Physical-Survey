@@ -1,0 +1,46 @@
+\begin{table}[!t]
+\caption{Predictive operations, execution outcomes, and component tests in the reviewed studies.}
+\label{tab:evidence-coverage}
+\begingroup
+\footnotesize
+\tblsetup
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.20\linewidth}rrrY}
+\toprule
+\rowcolor{tblhead}
+ & \multicolumn{3}{c}{\rule{0pt}{2.2ex}\textbf{Coverage across papers}} & \\
+\cmidrule(lr){2-4}
+\rowcolor{tblhead}
+\rule[-0.9ex]{0pt}{0pt}\textbf{Use examined} & \textbf{Core} & \textbf{Exec.} & \textbf{Comp.} & \textbf{Representative result (one study)} \\
+\midrule
+Predictive representation & 11 & 0 & 0 &
+  \emph{Rollout error (L2).} Higher training noise worsens clean one-step fit; \textbf{intermediate noise} gives the best recursive Goop rollout~\cite{sanchez2020gns}. \\
+\addlinespace[2.5pt]
+Policy training & 29 & 27 & 17 &
+  \emph{RoboTwin success (L5).} Training-only video supervision raises the mean from 83.8\% to \textbf{91.8\%}~\cite{yuan2026fastwam}. \\
+\addlinespace[2.5pt]
+Planning and selection & 19 & 16 & 12 &
+  \emph{RoboCasa success (L5).} Geometric \textbf{82.5\%} vs.\ consensus 77.4\% at $K{=}8$; single-candidate reference 80.8\% ($K{=}1$)~\cite{zhao2026geometricverification}. \\
+\addlinespace[2.5pt]
+Action generation & 21 & 18 & 4 (2) &
+  \emph{Processed target length (L5).} With future vision: wiping 66\%$\to$\textbf{70\%}, peeling 40\%$\to$38\%~\cite{zheng2026omnivta}. \\
+\addlinespace[2.5pt]
+Assessment & 8 & 0 & 0 &
+  \emph{Eval.\,(L5).} Mean Pearson $r$ with reference policy outcomes: WM-Mix \textbf{0.844} vs.\ WM-Robot 0.646~\cite{qin2026dextouch}. \\
+\addlinespace[2.5pt]
+Execution and intervention & 9 & 9 & 4 (3) &
+  \emph{Physical success (L5).} With cached tactile predictions, the five-task mean rises from 47\% to \textbf{64\%}~\cite{ma2026tacpac}. \\
+\midrule
+\rowcolor{tblhi}
+\tblstrut\textbf{Distinct papers} & \textbf{82} & \textbf{63} & \textbf{36 (33)} &
+  \textbf{33 papers / 34 comparisons} retained after excluding 5 bundled cases (4 studies). \\
+\midrule
+\multicolumn{5}{p{\dimexpr\linewidth-2\tabcolsep\relax}}{\tblstrut\textbf{Component directions (all 39 comparisons):} \textbf{28 favorable}, 9 mixed, 1 unchanged, 1 unfavorable.} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Notes.} \textbf{Core} = papers assigned to each use (multi-use allowed; total counts distinct papers once); \textbf{Exec.} = with simulated/physical task outcomes; \textbf{Comp.} = with component tests (post-exclusion counts in parentheses). Directions reflect reported endpoints across all 39 comparisons (shared arms in Section~\ref{sec:attribution}); L2/L5 apply to the illustrated endpoints.
+\end{minipage}
+\endgroup
+\end{table}

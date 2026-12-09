@@ -1,0 +1,55 @@
+\begin{table}[!t]
+\caption{RoboDojo simulation and real-robot outcomes.}\label{tab:dojo-results}
+\begingroup
+\footnotesize
+\tblsetup
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.14}
+{\raggedright\textbf{A. Selected simulation configurations (9 of 66)}\par}\vspace{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.255\linewidth}*{7}{>{\raggedleft\arraybackslash}X}}
+\toprule
+\rowcolor{tblhead}
+\textbf{Method} & \tblstack{Gen.\ avg.}{SR (\%)} & \tblstack{Precision}{SR (\%)} & \tblstack{Long}{SR (\%)} & \tblstack{Memory}{SR (\%)} & \tblstack{Open}{SR (\%)} & \tblstack{Avg.}{SR (\%)} & \tblstack{Overall}{Score} \\
+\midrule
+Fast-WAM & 1.11 & 0.00 & 5.17 & 3.44 & 0.42 & 2.03 & 3.48 \\
+AHA-WAM & 3.27 & 2.42 & 2.67 & 2.78 & 0.83 & 2.39 & 4.82 \\
+X-WAM & 3.33 & 1.83 & 9.08 & 4.67 & 0.25 & 3.83 & 7.69 \\
+GigaWorld-Policy-0 & 2.89 & 1.83 & 8.92 & 2.22 & 0.50 & 3.27 & 6.20 \\
+VPP2 & 29.50 & \textbf{35.17} & \textbf{37.00} & 55.56 & 4.08 & 32.26 & 39.26 \\
+OpenWAM-$\alpha$ & 14.83 & 9.25 & 25.33 & 9.11 & 1.08 & 11.92 & 17.18 \\
+$\pi_{0.5}$ & 8.17 & 5.50 & 14.67 & 4.67 & 1.67 & 6.93 & 11.44 \\
+Spatial Forcing & 9.34 & 10.58 & 14.58 & 4.11 & 1.58 & 8.04 & 12.38 \\
+WALL-OSS-1.0-lite & \textbf{37.94} & 29.08 & 32.25 & \textbf{56.00} & \textbf{19.58} & \textbf{34.97} & \textbf{42.59} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Source.} Official feed updated 3 November 2026, retrieved 10 November 2026~\cite{robodojoBoard}. SR = success rate; Gen.\ avg.\ averages standard and randomized Generalization; Avg.\ SR is the published five-dimension aggregate; Score credits partial progress. Bold marks the highest value per column.
+\end{minipage}\par\vspace{8pt}
+{\raggedright\textbf{B. All 14 real-robot configurations}\par}\vspace{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.30\linewidth}*{5}{>{\raggedleft\arraybackslash}X}}
+\toprule
+\rowcolor{tblhead}
+\textbf{Method} & \tblstack{ARX X5}{Score} & \tblstack{Piper}{Score} & \tblstack{Piper X}{Score} & \tblstack{Overall}{Score} & \tblstack{Overall}{SR (\%)} \\
+\midrule
+SLA-Preview & 50.33 & \textbf{60.33} & 16.33 & \textbf{42.33} & \textbf{33.89} \\
+InternW0-$\Delta$ & \textbf{59.70} & 39.30 & 17.80 & 38.90 & 31.70 \\
+OpenWAM-$\alpha$ & 39.00 & 46.70 & \textbf{27.20} & 37.60 & 24.40 \\
+MWA-Phoenix-Preview & 29.00 & 58.00 & 18.83 & 35.28 & 26.11 \\
+$\pi_{0.5}$ & 27.70 & 32.00 & 9.10 & 22.90 & 12.80 \\
+\addlinespace[2pt]
+InternVLA-A1 & 10.00 & 23.20 & 2.70 & 12.00 & 7.20 \\
+GalaxeaVLA (G0) & 3.40 & 22.00 & 1.70 & 9.00 & 4.40 \\
+Xiaomi-Robotics-0 & 15.00 & 7.60 & 1.20 & 7.90 & 3.90 \\
+X-VLA & 6.80 & 15.90 & 0.10 & 7.60 & 3.30 \\
+GROOT-N1.7 & 9.30 & 6.80 & 1.40 & 5.90 & 1.70 \\
+\addlinespace[2pt]
+$\pi_{0}$ & 8.10 & 9.00 & 0.30 & 5.80 & 1.70 \\
+StarVLA & 0.00 & 12.00 & 0.50 & 4.10 & 1.70 \\
+Spirit v1.5 & 0.00 & 4.00 & 0.70 & 1.60 & 0.60 \\
+DM0 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Source.} Official feed updated 3 November 2026, retrieved 10 November 2026~\cite{robodojoBoard}. Platform columns and Overall Score are progress scores; only Overall SR is a success rate. Real and simulated suites contain different tasks and demonstrations. Bold marks the highest value per column.
+\end{minipage}
+\endgroup
+\end{table}

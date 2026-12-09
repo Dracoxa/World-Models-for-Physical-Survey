@@ -1,0 +1,51 @@
+% Table 1: structured positioning matrix against seven 2026 world-model surveys.
+\begin{table}[t]
+\caption{Positioning against seven 2026 world-model surveys.}
+\label{tab:related-surveys}
+\begingroup
+\footnotesize
+\tblsetup
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.24\linewidth}Y>{\centering\arraybackslash}p{.052\linewidth}>{\centering\arraybackslash}p{.052\linewidth}>{\centering\arraybackslash}p{.052\linewidth}>{\centering\arraybackslash}p{.055\linewidth}}
+\toprule
+\rowcolor{tblhead}
+ & & \multicolumn{4}{c}{\rule{0pt}{2.1ex}\textbf{Analytical focus}} \\
+\cmidrule(lr){3-6}
+\rowcolor{tblhead}
+\rule[-0.8ex]{0pt}{0pt}\textbf{Survey and scope} & \textbf{Primary lens} & \textbf{Tax.} & \textbf{Eval.} & \textbf{Attr.} & \textbf{Rean.} \\
+\midrule
+Wang et al.~\cite{wang2026manipulationsurvey}\newline\emph{Robotic manipulation} &
+  Prediction targets, action interfaces, and use stages \mbox{(\S\S3, 5, 7)} &
+  $\boldsymbol{\checkmark}$ & -- & -- & -- \\
+\addlinespace[2pt]
+Hou et al.~\cite{hou2026survey}\newline\emph{Robot learning} &
+  Policies, simulators, video generation, and evaluation &
+  $\boldsymbol{\checkmark}$ & $\boldsymbol{\checkmark}$ & -- & -- \\
+\addlinespace[2pt]
+Kirchner et al.~\cite{kirchner2026physicalai}\newline\emph{Physical AI} &
+  World modeling, uncertainty representations, and closed-loop control &
+  $\boldsymbol{\checkmark}$ & -- & -- & -- \\
+\addlinespace[2pt]
+Lu et al.~\cite{lu2026survey}; Shen et al.~\cite{shen2026wamsurvey}\newline\emph{World--action models} &
+  WAM architectures, action coupling, and training/deployment stages &
+  $\boldsymbol{\checkmark}$ & -- & -- & -- \\
+\addlinespace[2pt]
+Yao et al.~\cite{yao2026actionablesurvey}\newline\emph{Embodied intelligence} &
+  Capability ladder and embodied evaluation protocols \mbox{(\S\S6, 9.2)} &
+  $\boldsymbol{\checkmark}$ & $\boldsymbol{\checkmark}$ & -- & -- \\
+\addlinespace[2pt]
+Jena et al.~\cite{jena2026evaluation}\newline\emph{Predictive embodied AI} &
+  Closed-loop benchmark advantage over direct policies \mbox{(\S\S4--5)} &
+  -- & $\boldsymbol{\checkmark}$ & -- & -- \\
+\midrule
+\rowcolor{tblhi}
+\rule{0pt}{2.3ex}\textbf{This survey}\newline\emph{Physical AI}\rule[-0.9ex]{0pt}{0pt} &
+  \textbf{105 within-study contrasts (82 studies)}, frozen task-level snapshots, and four controlled tests &
+  $\boldsymbol{\checkmark}$ & $\boldsymbol{\checkmark}$ & $\boldsymbol{\checkmark}$ & $\boldsymbol{\checkmark}$ \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3.5pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Columns.} \textbf{Tax.} = target/interface/use taxonomy; \textbf{Eval.} = embodied evaluation protocols or benchmarks; \textbf{Attr.} = within-study component attribution with sensitivity checks (Table~\ref{tab:evidence-coverage}); \textbf{Rean.} = task-level snapshot reanalysis (1,650 RoboTwin pairs; 3,536 RoboDojo cells) and falsifiable follow-up tests (Table~\ref{tab:priority-tests}). $\boldsymbol{\checkmark}$ = primary documented focus; -- = not a primary focus.
+\end{minipage}
+\endgroup
+\end{table}

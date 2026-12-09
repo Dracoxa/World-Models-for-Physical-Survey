@@ -1,46 +1,400 @@
-% Venue-neutral survey draft using acmart.
-\documentclass[manuscript,review,anonymous,nonacm]{acmart}
-\usepackage{tabularx}
+% Main review entrypoint. Compile main-preview.tex for the acmsmall page-count preview.
+\ifdefined\wmPublication
+\documentclass[acmsmall]{acmart}
+\else
+\documentclass[manuscript,review]{acmart}
+\fi
+\usepackage{tabularx,booktabs,array,colortbl}
+\usepackage{xurl}
+\usepackage{placeins}
+\raggedbottom
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{tblhead}{HTML}{EDF1F5}
+\definecolor{tblgroup}{HTML}{F7F8FA}
+\definecolor{tblhi}{HTML}{ECF3FA}
+\newcommand{\tblindent}{\hspace{0.55em}}
+\newcommand{\tblsetup}{%
+  \setlength{\aboverulesep}{0pt}%
+  \setlength{\belowrulesep}{0pt}%
+  \setlength{\extrarowheight}{2.0pt}%
+}
+\newcommand{\tblstrut}{\rule{0pt}{2.4ex}\rule[-1.0ex]{0pt}{0pt}}
+\newcommand{\tblstack}[2]{\shortstack[r]{\rule{0pt}{2.3ex}\textbf{#1}\\\textbf{#2}\rule[-0.9ex]{0pt}{0pt}}}
+\acmJournal{CSUR}
+% Review drafts have no assigned publication metadata or rights statement.
 \setcopyright{none}
-\settopmatter{printacmref=false,printfolios=true}
 \acmDOI{}
-\acmYear{2026}
-\copyrightyear{2026}
+\settopmatter{printacmref=true,printfolios=true}
 
-\title{World Models for Physical AI: Learning to Predict, Plan, and Act in the Real World}
-\author{Anonymous Author(s)}
+\title[World Models for Physical AI: Interfaces, Evidence, and Utility]{World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility}
+% Pagination draft: replace this placeholder with the actual author and affiliation details.
+\author{Author details pending}
 
 \begin{abstract}
-World models provide a means of representing how physical environments evolve and how an agent's actions may change them. Their relevance to Physical AI extends across predictive representation learning, simulation, planning, policy training, and execution monitoring. These roles place different demands on what a model predicts, how actions condition its predictions, and how the predictions are used; architecture labels alone do not reveal whether a system supports prediction, decision making, or physical execution. This survey examines world models through these three questions, connecting model-based control with visual and latent prediction, structured physical representations, multimodal interaction data, and robot policies. We organize the discussion into foundations, data and model design, integration with decision making, and evaluation and deployment, and trace each system claim through its prediction target, action interface, operational role, and evaluation setting. Across the mapped evidence, three distinctions recur. First, offline predictive quality, simulated closed-loop performance, and physical closed-loop utility are related but not interchangeable. Second, system-level gains often combine data, representation, policy, planning, and inference changes, so attribution to a world-model component requires matched controls. Third, safety evidence spans conditional guarantees, empirical violation reduction, monitoring, intervention, and recovery rather than a single strength ranking. We also examine reasoning-policy hybrids as an emerging interface between general-purpose reasoning and robot control. The resulting framework connects design choices to evidence appropriate to their role while preserving the scope and denominator of each claim.
+World models increasingly forecast how physical environments respond to robot commands, yet better forecasts do not automatically yield better decisions. Whether a prediction helps depends on what is predicted, how actions enter the model, and where the forecast enters learning or control. We synthesize 105 comparisons from 82 purposively selected studies covering predictive representations and five downstream uses, alongside task-level reanalyses of frozen RoboTwin and RoboDojo snapshots. Across this evidence, predictive training supervision can raise task success even when deployment skips future generation, whereas scoring rules or world-model evaluators that lead offline can reverse in closed-loop execution or policy training. Of the 82 studies, 63 report execution outcomes and 36 include component comparisons, concentrated more in policy training than in action generation. Snapshot reanalyses show that scene randomization lowers mean success in 32 of 33 RoboTwin configurations, while 24.3\% of observed RoboDojo cells earn partial progress with zero completions. Manipulation anchors the quantitative analysis, with driving and navigation illustrating cross-domain interfaces.
 \end{abstract}
 
 \begin{CCSXML}
 <ccs2012>
  <concept>
-  <concept_id>10010147.10010178.10010187.10010192</concept_id>
-  <concept_desc>Computing methodologies~Robotics</concept_desc>
+  <concept_id>10010520.10010553.10010554</concept_id>
+  <concept_desc>Computer systems organization~Robotics</concept_desc>
   <concept_significance>500</concept_significance>
  </concept>
  <concept>
-  <concept_id>10010147.10010257.10010258.10010259</concept_id>
+  <concept_id>10010147.10010257.10010258.10010261</concept_id>
   <concept_desc>Computing methodologies~Reinforcement learning</concept_desc>
   <concept_significance>300</concept_significance>
  </concept>
 </ccs2012>
 \end{CCSXML}
-\ccsdesc[500]{Computing methodologies~Robotics}
+\ccsdesc[500]{Computer systems organization~Robotics}
 \ccsdesc[300]{Computing methodologies~Reinforcement learning}
 \keywords{world models, Physical AI, robot learning, predictive representations, vision-language-action models, model-based control}
 
 \begin{document}
 \maketitle
+% ===== BEGIN 01_foundations =====
+\section{Introduction}\label{sec:foundations}
 
-\input{sections/01_foundations}
-\input{sections/02_data_models}
-\input{sections/03_policy_integration}
-\input{sections/04_evaluation}
+Physical agents act where mistakes are costly, contacts resist analytical modeling, and real-world data is slow to collect. A world model---a learned predictor of how an environment evolves on its own or under robot commands---promises to anticipate outcomes before action. Recent video predictors, latent dynamics models, and joint world--action models (WAMs) have expanded what can be forecast, yet they place predictions at very different points in a robotic stack and evaluate them on mismatched criteria. As a result, stronger perceptual quality or offline agreement does not reliably translate into higher closed-loop task success.
+
+Two controlled comparisons show why interface and endpoint both matter. In RoboCasa simulation, GeoBoN fixes an X-WAM policy and compares rules for selecting among eight candidate action sequences per step~\cite{zhao2026geometricverification}: consensus scoring recovers more of the offline trajectory-error gap, yet geometric reprojection achieves higher closed-loop success (82.5\% versus 77.4\%).
+
+Prediction can also shape behavior before any candidate is scored. In mixed-data RoboTwin simulation, Fast-WAM Base predicts future video during training, skips video generation at deployment, and emits actions from the current observation and task instruction; removing video co-training lowers mean success from 91.8\% to 83.8\%~\cite{yuan2026fastwam}.
+
+The first contrast varies how a fixed policy chooses among candidate action sequences at decision time; the second varies what it learns before deployment without adding runtime generation. This survey asks where predictions enter learning or control, and what existing experiments establish about their downstream effect.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig01_survey_organization.pdf}
+  \caption{Organization of the survey across prediction interfaces, information requirements, downstream uses, and evaluation. The RoboDojo percentage is the share of observed configuration--task--condition cells with positive progress and zero success rate (SR).}
+  \Description{Four horizontal bands show the scope of the survey, the information each prediction requires, its use in learning and action, and how it is evaluated. The RoboDojo statistic refers to positive-progress, zero-completion cells.}
+  \label{fig:organization}
+\end{figure}
+
+For a robot reaching toward an object, a future image and a predicted contact state specify different \emph{prediction targets}. To choose between grasps, a planner needs an \emph{action interface} that predicts what follows each command. A goal-conditioned generator can depict a successful grasp while leaving its commands to a separate decoder.
+
+The third axis is \emph{use}: who reads the forecast, and when? Future-video supervision shapes Fast-WAM Base during training~\cite{yuan2026fastwam}; VPP2 feeds predicted latents to its action expert at inference~\cite{vpp2}. Joint WAMs represent actions and future states together, with the architecture determining whether action generation reads a predicted future. Direct vision-language-action (VLA) policies such as OpenVLA can emit commands without exposing an environmental prediction~\cite{kim2024openvla}. The three axes build on earlier taxonomies of representations, action coupling, and stages of use~\cite{hou2026survey,wang2026manipulationsurvey,yao2026actionablesurvey}.
+
+Formally, let $h_t$ denote the observation--action history, $H$ the prediction horizon, and $a_{t:t+H-1}$ a proposed command sequence. An action-conditioned environmental predictor estimates
+
+\begin{equation}
+ p_\theta(y_{t+1:t+H}\mid h_t,a_{t:t+H-1}),
+ \label{eq:predictor}
+\end{equation}
+
+where $y$ is a future observation, state, or physical quantity. Holding $h_t$ fixed while varying $a_{t:t+H-1}$ gives a planner predicted consequences to compare. Conditioning on an optional goal $g$ without candidate actions yields a goal-conditioned generator $p_\theta(y_{t+1:t+H}\mid h_t,g)$. A policy $\pi_\phi(a_{t:t+H-1}\mid h_t,g)$ samples commands directly, and a joint world--action generator models $p_\theta(y_{t+1:t+H},a_{t:t+H-1}\mid h_t,g)$. In the passive case, the model receives past observations alone.
+
+The same grasp distinguishes six evaluation dimensions, building on prior embodied-evaluation frameworks~\cite{hou2026survey,yao2026actionablesurvey,jena2026evaluation}. A plausible image (L1, perceptual fidelity) can misplace the object (L2, physical state). The fingers may follow the command (L3, action realization) yet fail to move the object as predicted (L4, interaction grounding). A grasp that lifts the object tests policy utility (L5); recovering when it slips tests operational reliability (L6). Figure~\ref{fig:organization} traces the predictions to these tests.
+
+To examine how far the literature tests these six evaluation dimensions, we extracted 105 comparisons from 82 purposively selected studies of learned prediction for training, control, or evaluation in Physical AI. We extended a topic-organized catalogue through related bibliographies, backward citation tracing, and targeted searches on tactile prediction, failure recovery, and related uses. The archive lacks a complete search and exclusion log. Manipulation anchors the quantitative analysis because RoboTwin and RoboDojo provide task-level outcomes under documented protocols, and DROID illustrates the available supervision for action-conditioned manipulation dynamics~\cite{khazatsky2024droid}. Driving and navigation broaden the interface comparison: Drive-WM tests trajectory scoring against an offline driving metric, and NavForesee tests how predicted milestones affect navigation success~\cite{wang2024drivewm,liu2026navforesee}.
+
+Dyna used models for both planning and learning~\cite{sutton1991dyna}. Figure~\ref{fig:usage-map} shows how later systems used learned dynamics to evolve controllers~\cite{ha2018worldmodels}, plan online~\cite{hafner2019planet}, and train policies on imagined trajectories, including for physical robots~\cite{hafner2020dreamer,wu2023daydreamer}.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig02_predictive_uses_timeline.pdf}
+  \caption{Representative world models, action policies, datasets, and benchmarks, grouped by research direction and period; cross-cutting methods appear under each relevant direction.}
+  \Description{A historical and thematic map of prediction-for-acting approaches, model-based planning and learning methods, and evaluation resources, with supporting data and benchmark examples.}
+  \label{fig:usage-map}
+\end{figure}
+
+A \emph{component test} varies a named predictive operation under comparable tasks, endpoints, and procedures. An \emph{execution outcome} measures physical or simulated task performance. We group comparisons by the operation tested and retain favorable, mixed, unchanged, and unfavorable results on both execution and proxy endpoints. Table~\ref{tab:evidence-coverage} counts distinct publications across the five downstream uses (policy training, planning and selection, action generation, assessment, and execution and intervention), an upstream predictive-representation row, and overall. The \emph{Evidence Companion} (3 December 2026) documents comparisons R001--R105.
+
+We reanalyzed the 10 November 2026 RoboTwin and RoboDojo snapshots to characterize complete-system performance~\cite{robotwinBoard,robodojoBoard}. For RoboTwin, we paired clean and randomized outcomes within each configuration and task. For RoboDojo, we examined progress together with completion in each observed configuration--task--condition cell.
+
+Among the seven reviews in Table~\ref{tab:related-surveys}, Wang et al.\ classify manipulation models by target, action interface, and use~\cite{wang2026manipulationsurvey}; Yao et al.\ match controls to embodied capabilities~\cite{yao2026actionablesurvey}; and Jena et al.\ map closed-loop evaluation benchmarks~\cite{jena2026evaluation}.
+
+\input{tables/table01_related_surveys.tex}
+
+We compare what each experiment changes and what it holds fixed. In DexTouch-WM, WM-Mix agreed more closely with real-world policy outcomes than WM-Robot did~\cite{qin2026dextouch}. Yet two of the three policies earned lower mean scores on the robot when trained with trajectories generated by WM-Mix. In our sample, 17 of 29 policy-training studies tested a predictive component on task performance, compared with 4 of 21 action-generation studies (Table~\ref{tab:evidence-coverage}). Task-level reanalyses of RoboTwin and RoboDojo further locate where complete systems fail across tasks and settings.
+
+The remainder of the survey follows the four-part organization in Figure~\ref{fig:organization}. Section~\ref{sec:data} examines the supervision, state representations, and coverage each interface requires; Section~\ref{sec:policy} traces how predictions enter the five downstream uses; and Section~\ref{sec:evaluation} presents the benchmark reanalyses, attribution boundaries, and priority tests for open questions.
+
+\FloatBarrier
+
+\section{Information Requirements for Downstream Use}\label{sec:data}
+
+Passive video can show a gripper closing on an object without recording the command that drove it. While such footage teaches a model what a grasp looks like, a planner choosing between two commands must predict how their physical consequences differ. Figure~\ref{fig:data-overview} summarizes the data and model interfaces.
+
+\subsection{From Observed Motion to Command Consequences}\label{sec:supervision}
+
+Visual pretraining teaches a model what motion looks like, whereas predicting what a robot command will do requires training pairs linking commands to observed outcomes. Two approaches supply that link after video pretraining. V-JEPA~2 freezes an action-free visual encoder and fits an action-conditioned predictor on synchronized robot observations and base-frame end-effector deltas, using trajectories that carry actions even without task, reward, or success labels~\cite{assran2025vjepa2}. DreamDojo instead learns continuous latent-action proxies from human video before replacing them with robot actions during target-domain post-training~\cite{gao2026dreamdojo}. The first attaches command conditioning after visual representation learning, whereas the second re-conditions an already pretrained predictor; related JEPA-based robot policies similarly trade off frozen predictive embeddings against training-time latent transition heads~\cite{lin2026jepawam,sun2026vlajepa,miao2026jepavla}.
+
+A pretrained video model can forecast from a supplied action, condition on realized motion, or generate a future from which commands can be inferred. AVID adds an action-conditioning adapter and a learned denoising mask~\cite{rigter2024avid}. OSCAR's policy evaluation conditions on calibrated projections of recorded joint trajectories~\cite{wu2026oscar}. DreamGen adapts to the target embodiment, synthesizes instruction-conditioned trajectories, and infers latent-action labels or inverse-dynamics action chunks for offline training~\cite{jang2025dreamgen}. Errors in synthesized motion or contact can propagate to the inferred labels. Planners query action consequences (Section~\ref{sec:planning}). Inverse dynamics decodes commands from a forecast (Section~\ref{sec:action-generation}).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig03_data_models_overview.pdf}
+  \caption{Data sources, predictive representations, and downstream uses of world models. Generalization and adaptation settings are shown below.}
+  \Description{Robot demonstrations, human videos, simulation data, and generated data feed predictive world models. Video/pixels, latent/object states, particles/graphs, and geometry/3D representations connect to simulation, policy learning, planning/control, action generation, policy evaluation, and runtime correction. The lower band shows new scenes/views, objects, tasks, and embodiments, limited data budgets, and unseen environments.}
+  \label{fig:data-overview}
+\end{figure}
+
+Pooling trajectories across datasets broadens coverage only if identically stored action labels still denote the same physical transition. DROID broadens scene diversity on shared hardware, whereas Open X-Embodiment (OXE) pools bodies with coarsely aligned end-effector actions while retaining frame and control differences~\cite{khazatsky2024droid,oxe2024}. Their policy co-training comparisons evaluate data mixtures, whereas reusing DROID to fit V-JEPA~2's predictor tests action-conditioned model learning~\cite{assran2025vjepa2}. Reference frames, rotation and gripper conventions, timestamps, control frequencies, action-chunk duration, and embodiment-specific control protocols determine which physical transition each training pair represents. In ActRosetta, repairing three coupled action-encoding discrepancies in the input to a fixed navigation world model reduces mean DreamSim error by 42\% on 150 RECON clips without retraining~\cite{apon2026actrosetta}. Action-following diagnostics also test whether generated videos reflect off-expert commands~\cite{chen2026worldsync}. A separate interface repair is evaluated in closed loop in Section~\ref{sec:planning}.
+
+DexTouch-WM aligns tactile layouts, coordinate frames, and vision and touch streams across humans and robots. Kinematic retargeting aligns their motion interfaces so human demonstrations can supervise robot-domain prediction~\cite{qin2026dextouch}. The contact-overlap metric evaluates contact regions separately from predominantly non-contact reconstructions. Section~\ref{sec:assessment} follows the model into policy evaluation and training. Related multimodal work studies residual control or joint visuo-tactile--action generation~\cite{zhou2026touchworld,yuan2026vtam}, multi-view 4D geometry~\cite{wang2026mvista4d}, and transfer from human hand motion~\cite{goswami2025dexwm}.
+
+Failed rollouts likewise serve two distinct training roles: teaching a predictor which outcome is likely versus teaching a policy how to recover. VLAW fits its action-conditioned video model on both successful and failed real rollouts while fitting its policy only on real successes and reward-filtered synthetic successes~\cite{guo2026vlaw}. Adding online rollouts in its interaction-replay comparison reduces false-positive predictions of success while increasing false negatives, shifting data volume and outcome balance together. By contrast, REBOOT timestamps failure, correction, and completion phases to expose demonstrated corrective actions and valid continuation states~\cite{oforiampofo2026reboot}.
+
+Rendered physical state adds information about hidden quantities~\cite{zhou2026physinone}. Table~\ref{tab:predictive-interfaces} summarizes which queries and uses each source supports.
+
+\input{tables/table02_data_prediction_matrix.tex}
+
+\subsection{Task State, Readout, and Recursive Prediction}\label{sec:representation}
+
+Even with action-labeled data, a predictor depends on how task state is initialized. Gripper pose alone leaves the shape and contact force of a deforming object undetermined. GNS begins from supplied particle states, predicts accelerations, and rebuilds proximity edges during integration, whereas MeshGraphNets begins from a supplied mesh combining mesh and contact edges with adaptive remeshing~\cite{sanchez2020gns,pfaff2021meshgraphnets}. Rather than assuming simulator-supplied geometry, ParticleFormer estimates a point-cloud state from stereo observations and predicts its evolution under candidate commands for model predictive path integral (MPPI) control~\cite{huang2025particleformer}, while active exploration with structured latent objectives aims to learn task-sufficient state directly from interaction~\cite{feng2026tasksufficient}. Graph simulators therefore test state propagation from known geometry, whereas observation-based controllers also depend on recovering an accurate state from sensors.
+
+When partial physics is known, a learned residual can refine analytical dynamics. Heiden et al. fit friction alongside analytical normal contact in simulation and identify physical parameters on a real double pendulum~\cite{heiden2020augmenting}. Physics-Guided Residual Dynamics (PGRD) fits a spring--mass model to RGB-D-derived state and adds a learned velocity residual that is zeroed on held particles to preserve gripper boundary conditions before MPPI searches over the corrected dynamics~\cite{patel2026pgrd}.
+
+Recursive rollout introduces a further discrepancy between one-step fit and multi-step stability as predicted outputs become subsequent inputs. In GNS, intermediate training noise yields the best recursive Goop rollout even as higher noise degrades clean one-step accuracy~\cite{sanchez2020gns}. Video simulators encounter the same shift from observed to self-generated context. UniSim conditions on a finite observation window and a supplied action, whose semantics depend on the source of its language or low-level commands~\cite{yang2024unisim}. Interactive World Simulator keeps a bounded history of predicted latents and actions under a frozen encoder and decoder. It perturbs context during dynamics training to prepare for errors from its own predictions~\cite{wang2026interactive}. Its recorded-action benchmarks measure reference-matched accuracy, and longer interactive demonstrations test sustained generation.
+
+Action fidelity and frame fidelity rank predictors differently. On RT-1 at 145M trainable parameters, the Action-Conditioned Diffusion baseline trained from scratch has a lower regressor-based action error ratio than AVID (1.384 versus 1.609) and lower FVD. AVID scores better on the paired-frame metrics structural similarity index measure (SSIM), learned perceptual image patch similarity (LPIPS), and peak signal-to-noise ratio (PSNR)~\cite{rigter2024avid}.
+
+OmniVTA conditions on observations and projected past end-effector positions. Its slow generator uses current and predicted deformation and the difference between them. A separate fast controller combines anticipated touch, observed touch, and robot state~\cite{zheng2026omnivta}. With future visual features, the fraction of target length processed (labeled as success rates in the source) shifts from 0.66 to 0.70 for wiping and from 0.40 to 0.38 for peeling. Slow-policy latency rises from 230 to 480 ms, and the authors report no significant performance gain. The deployed system omits the future visual branch and retains joint prediction during training. The fast-controller ablation tests recovery-trained correction separately.
+
+In ContactWorld, the lowest six-step recursive error growth and the highest closed-loop planning success come from different representations (Section~\ref{sec:planning}).
+
+\subsection{Training Coverage, Observation History, and Embodiment}\label{sec:coverage}
+
+Beyond single-state accuracy, a predictor can fail when a short observation window omits an earlier event, a shifted camera changes viewpoint while the required command stays fixed, or a new scene or robot alters visual appearance and actuation mapping. RoboTwin's clean-only and mixed-data protocols expose policies to contrasting training coverage before testing scene variation (Section~\ref{sec:rt}).
+
+Retaining past observations restores events absent from the current frame. UniSim's Ego4D ablation favors recent over distant frames on video-distribution and appearance metrics, while its finite window can omit task-relevant earlier events~\cite{yang2024unisim}. VPP2 supplies observed history to its action expert (Section~\ref{sec:action-generation}), while Mem-World retrieves observations for policy evaluation (Section~\ref{sec:assessment}).
+
+Viewpoint adaptation can hold command semantics invariant while letting predicted images vary with camera pose. Selective Cross-View Consistency (SCVC) enforces cross-view consistency on action, proprioception, and value outputs across same-state camera pairs (using base-frame end-effector increments and two task-informative views) while exempting predicted images from that penalty~\cite{huang2026scvc}. Against training on the same camera pairs without the consistency penalty, SCVC improves simulated orbital extrapolation across two seeds and yields no interpolation gain. The first-seed breakdown shows a sharp drop on the object suite under an extreme compound shift.
+
+Additional visual experience can transfer a policy across scenes while leaving its physical command interface intact. Sim-to-real WAM adapts Cosmos Policy with approximately 800 simulated demonstrations per task and visual domain randomization, reaching 35\% mean zero-shot success across four Franka manipulation tasks (10 physical trials per task) without real policy demonstrations or real-data fine-tuning~\cite{wang2026simtorealwam}. OXE instead pools real-robot trajectories across existing interfaces~\cite{oxe2024}, while DreamZero co-trains AgiBot data with unseen-task videos from YAM or humans to improve task progress after additional fitting~\cite{ye2026dreamzero}, and Zero-WAM supplies human video directly as an in-context task prompt~\cite{zhou2026zerowam}.
+
+Transferring across robot bodies further requires mapping shared motion priors into target-embodiment commands. OSCAR shares calibrated, projected skeleton trajectories across humans and robots, though these trajectories are not hardware commands~\cite{wu2026oscar}, and DreamZero separately adapts its AgiBot model to YAM trajectories for new-body execution~\cite{ye2026dreamzero}. For touch, calibrated coordinates and compatible sensory layouts remain integral to DexTouch-WM's transfer interface~\cite{qin2026dextouch}.
+
+DyPES-VLA preserves embodiment-specific actuation in joint training. Future-frame supervision shapes shared query states while statically routed experts decode native action chunks. The future head is skipped at deployment~\cite{li2026dypesvla}. A separately trained variant without future supervision scores 86.67\% versus the full model's 89.02\% on RoboTwin, 56.75\% versus 59.25\% on RoboCasa-GR1, and 96.1\% versus 98.0\% on LIBERO. A separate dense-head variant also scores lower. For hardware deployment, the authors jointly fine-tune the co-trained checkpoint on demonstrations from the physical embodiments.
+
+\FloatBarrier
+
+\section{How Predictions Enter Learning and Action}\label{sec:policy}
+
+\subsection{Predictive Supervision and Imagined Experience}\label{sec:learning}
+
+Future supervision can reshape the policy learned from identical demonstrations even when the deployed policy uses current observations and task instructions without generating future frames. Fast-WAM tests that loss directly by removing video co-training while holding the architecture and observation--instruction deployment path fixed: mean success drops by 8.0 percentage points on RoboTwin and 4.1 on LIBERO~\cite{yuan2026fastwam}. Its Joint variant couples video--action attention and denoising, whereas IDM generates future representations before actions and trains with noisy video tokens; the smaller simulation differences among those variants bundle changes in training with changes in runtime information flow.
+
+Fast-WAM evaluates RoboTwin (2,500 clean and 25,000 randomized demonstrations; 30k steps, 100 trials/task/setting) and LIBERO (500 demonstrations per ten-task suite; 20k steps, 2,000 evaluations across 40 tasks) under distinct protocols~\cite{yuan2026fastwam}, with action-interface contrasts collected in Section~\ref{sec:action-generation}. On Galaxea R1 Lite towel folding (60 hours of demonstrations, 30k training steps), the variant without video co-training succeeds in 10\% of trials. IDM has the highest success in the Fast-WAM family. Base has lower inference latency (190 ms versus 810 ms) and shorter task completion time than IDM. Pretrained $\pi_{0.5}$ leads on success and completion time.
+
+Auxiliary prediction can shape task state without supplying a new execution-time input. In JOPAT, visibility is supervised through an output head and is not fed to the track encoder during denoising. Adding this head raises success from 19/40 to 23/40 across four physical SO-101 tasks~\cite{guan2026jopat}. Aegis-VLA isolates another training contribution by adding current-state and future object-trajectory supervision to a shared motion context, raising simulated Dynamic Object Manipulation (DOM) success from 48.11\% to 50.56\% over 1,800 trials per model variant, with the same ungated execution rule for both independently trained refiners~\cite{wei2026aegisvla}. Section~\ref{sec:runtime} separately examines its gate.
+
+The benefit of future supervision can depend on whether the evaluation accounts for scene motion during inference. FoveaWAM skips its prediction heads at deployment and tests future versus current-target supervision on 1,400 shared simulated scenes~\cite{yin2026foveawam}. Future supervision raises success by 4.3 percentage points at native latency (12.6 on rotation-sensitive tasks) and by 3.4 points with an extra 150 ms of delay. With physics paused, the difference is $-0.2$ points. The training benefit is visible when the target can move while the policy computes its command.
+
+Short imagined rollouts can also improve sample efficiency before multi-step prediction error compounds. MBPO feeds short predicted state--reward branches starting from real replay to soft actor-critic (SAC)~\cite{janner2019mbpo}. On Hopper, fixed one-step rollouts retain most of the gain. Gradually extending rollouts from one to 15 steps performs best. Much longer rollouts perform worse, and extra SAC updates without model data fall short of MBPO's sample efficiency. Original Dreamer differentiates imagined returns through fixed latent dynamics, using a value model to extend returns beyond the finite rollout and reduce sensitivity to imagination horizon, while showing in visual-control tests that learning a representation from rewards alone is insufficient~\cite{hafner2020dreamer}. Together, these experiments probe three separate failure modes: error accumulation in replay, horizon truncation, and loss of task-relevant state.
+
+Even lower prediction error can yield a worse policy when an optimizer differentiates directly through the learned model. DreamerV3 adopts normalized REINFORCE across both discrete and continuous actions~\cite{hafner2025dreamerv3}, whereas PWM differentiates returns through a shared multi-task world model to train per-task actors~\cite{georgiev2025pwm}. On Ant, less regularized models achieve lower prediction error and faster initial learning yet plateau at lower policy returns, demonstrating that dynamics fit alone cannot validate a gradient-coupled training objective. PWM's strong MT30/MT80 performance alongside weaker single-policy MT30 results further separates sharing dynamics from sharing an actor, while its comparisons against TD-MPC2 span model, training, and optimizer choices together.
+
+For video-based VLAs, imagined rollouts can supply training demonstrations or relative rewards without backpropagating actor gradients through video generation. VLAW adapts its simulator on both successful and failed real rollouts, then fits flow-matching targets on real successes combined with reward-filtered imagined successes~\cite{guo2026vlaw}. WMPO likewise adapts on target-policy rollouts but converts binary rewards across imagined groups sharing an initial frame into group relative policy optimization (GRPO) advantages, using dynamic sampling to discard and resample all-success or all-failure groups~\cite{zhu2026wmpo}. A tighter success criterion could change which demonstrations pass VLAW's filter and which WMPO groups contain both successes and failures. A reward error can therefore alter a demonstration target in one pipeline and a relative learning signal in the other. Other post-training approaches use real-robot model-based RL~\cite{xue2026worldsample}, collect human corrections inside an interactive model~\cite{li2026hiwm}, or update the predictor against expert future latents~\cite{ge2026vampo}.
+
+In VLAW's first-round drawing evaluation, success is 22\% for the base policy, 46\% with real data only, 50\% with synthetic data only, 60\% with real data and half the synthetic budget, and 68\% with the full mixture~\cite{guo2026vlaw}. After two rounds across five task categories at matched real-rollout counts (50 evaluations/task; 50 real and 500 generated rollouts per task and round), VLAW reaches 86.8\% versus 75.2\% for filtered behavior cloning (BC). On a separate 40-trajectory reward audit, filtering cuts false positives from eight to two while raising false negatives from seven to twelve without sweeping policy-success thresholds. WMPO's separate physical trials and budgets appear in Table~\ref{tab:policy-learning}; neither pipeline equalizes total compute across video generation, adaptation, and reward labeling.
+
+World-VLA-Loop feeds both generated observations and reward estimates into policy post-training~\cite{liu2026worldvlaloop}. On two LIBERO-Object tasks, its integrated latent reward head achieves 97.9\% and 91.9\% success versus 93.9\% and 88.0\% for a vision-language model (VLM) scoring rendered frames, isolating the reward source within a shared update loop. Its iterative physical experiments instead add real rollouts across model-training and RL stages initialized from base checkpoints.
+
+When deployment latency is tight, a policy with training-only future supervision, such as Fast-WAM Base or DyPES-VLA, provides a baseline for testing online video generation.
+
+\input{tables/table04_policy_learning.tex}
+
+\subsection{Predicting and Selecting Candidate Consequences}\label{sec:planning}
+
+A forecast enters planning through the predicted state, the score assigned to each future, and the search over commands. PETS uses the cross-entropy method (CEM) to search for high-reward sequences through probabilistic dynamics ensembles~\cite{chua2018pets}. PlaNet infers a latent belief from images and runs CEM over predicted states and rewards in latent space without rendering frames~\cite{hafner2019planet}. TD-MPC2 guides latent search with a learned policy prior and terminal value~\cite{hansen2024tdmpc2}. DINO-WM predicts transitions between frozen visual patch features and scores candidates against a goal observation in that space~\cite{zhou2025dinowm}. Candidate generation and scoring can each change the selected action, so their contributions call for separate comparisons.
+
+Goal-image control shifts how predicted trajectories are scored. Visual Foresight forecasts future images under candidate commands and scores them via designated-pixel or goal-image costs~\cite{ebert2018visualforesight}. For designated-pixel tracking, a learned registration module updates the target object's location from real observations rather than relying solely on positions propagated through predicted frames. In physical pushing experiments, registration-based tracking improves success over alternatives at long distances and matches them at short distances.
+
+A generic receding-horizon decision can be expressed as
+\begin{equation}
+ a^*_{t:t+H-1}=\operatorname*{arg\,max}_{a_{t:t+H-1}}
+ \mathbb{E}_{y_{t+1:t+H}\sim p_\theta(\cdot\mid h_t,a_{t:t+H-1})}\!\left[\sum_{k=0}^{H-1}\gamma^k r(y_{t+k+1},a_{t+k};g)+\gamma^H V(y_{t+H};g)\right].
+ \label{eq:planning}
+\end{equation}
+The controller executes the first action or action chunk before replanning. Here $y$ denotes the physical or learned predictive state, $p_\theta(\cdot\mid h_t,a_{t:t+H-1})$ the action-conditioned trajectory distribution, $H$ the planning horizon, $r$ the step reward or negative cost (optionally conditioned on goal $g$), $\gamma$ the discount factor, and $V$ an optional terminal value (omitted in pure finite-horizon reward or pixel rollouts, and present in value-guided planners such as TD-MPC2). This objective optimizes an open-loop action sequence $a_{t:t+H-1}$ for receding-horizon search, as in CEM or MPPI. It can include constraints and uncertainty penalties.
+
+Even with a fixed search rule, physically grounded state supervision can improve planning outcomes. In action-conditioned JEPA planning, adding supervision from measured configuration and motion to inverse-dynamics training raises success by 2--22 percentage points across four simulated goal-conditioned tasks~\cite{liu2026physicallygroundedjepa}. Both variants run the same latent-distance CEM planner across 50 fixed start--goal problems per task and three independently trained seeds, using physical measurements strictly during training to yield a more informative planning state.
+
+In a fixed candidate bank, reranking can improve binary task success over uniform selection only at states with both successful and unsuccessful continuations under the same continuation policy. Yuan et al.\ restore 48 decision states and test 16 candidates at each (768 branches under matched continuation)~\cite{yuan2026visualqualitystudytesttime}. An oracle with access to outcomes reaches 79.2\%, versus 68.9\% expected under uniform selection. Six mixed-outcome states account for the gap. The other 42 offer no reranking gain. SSIM, the best of three scorers on this bank, reaches 68.8\%~\cite{yuan2026visualqualitystudytesttime}.
+
+At the same states, selecting wider-spread subsets of four or eight from 32 archived candidates increases action spread and matches oracle success for equally sized ordered subsets. A separate 64-state full-chunk analysis uses a different pool and horizon. Section~\ref{sec:open-tests} proposes a fixed-pool follow-up.
+
+In a separate online RoboCasa evaluation, Yuan et al.\ hold the base model fixed and compare selectors at $K=4$ across 24 tasks, with 50 trials per task for each standard rule~\cite{yuan2026visualqualitystudytesttime}. Learned value reaches 66.8\% success (two independent runs pooled). Background consistency reaches 66.7\%, SSIM 65.5\%, and VideoPhy 64.3\%. The separately run $K=1$ reference reaches 65.9\% under a lower search budget. Relative to that reference, the task-resampled intervals span $-1.46$ to $+3.17$ percentage points for learned value and $-1.58$ to $+3.17$ for background consistency. Both intervals span zero.
+
+Driving and navigation studies test changes to the scoring rule, how proposals are generated, and how commands are encoded. Drive-WM scores multiview futures for three VAD command trajectories using map and object rewards~\cite{wang2024drivewm}. The selected commands approach ground-truth-command performance. Adding the map reward to the object reward leaves average $\ell_2$ at 0.80 m and changes the collision rate from 0.27\% to 0.26\%.
+
+NWM either reranks 16 or 32 fixed NoMaD proposals or uses CEM to optimize commands, changing candidate generation and query allocation~\cite{bar2025nwm}. ActRosetta holds the NWM checkpoint and World-in-World planner fixed and repairs only their action-normalization offset. Both interfaces succeed on the same 28 of 100 simulated Active Recognition episodes across 26 scenes~\cite{apon2026actrosetta}. Its separate visual-fidelity experiment tests three repairs.
+
+In ContactWorld, different tactile representations lead on recursive prediction and closed-loop planning~\cite{zhang2026contactworld}. In source Table~VI, PointCloud+TacRGB (tactile RGB images) has the lowest 12-task median six-step relative error-growth ratio (3.85, with fitted growth rate 0.295).
+
+For closed-loop planning, ContactWorld sends candidate commands to a gated recurrent unit (GRU) predictor. CEM minimizes squared terminal distance to the goal latent, and the controller replans after the first action. In source Table~III, PointCloud+TacFF (tactile force fields) leads the 12-task simulated planning results, with 36.1\% mean success versus 32.1\% for point clouds. Each task--modality configuration uses 400 rollouts, with 100 at each of four goal offsets.
+
+In the four-task ablation, adding TacFF to point clouds raises mean planning success from 32.3\% to 39.5\%~\cite{zhang2026contactworld}. The mean remains above the point-cloud baseline with a visual-only terminal cost (38.6\%) and with matched total latent width (36.5\%). Source Table~VIII reports per-task means and standard deviations over three seeds and four goal offsets, with 100 rollouts per seed and offset (1,200 per task and method). On Valve, full TacFF reaches 60.8\%, the visual-only cost variant reaches 53.3\%, point clouds reach 53.6\%, and dimension matching reaches 65.3\%. On Dim Sorting (exploration), the dimension-matched variant reaches 9.5\% versus 14.9\% for point clouds. These task-level differences motivate the predictive-input and planning-cost controls in Section~\ref{sec:open-tests}.
+
+In GeoBoN, the scorer that recovers more of the offline trajectory-error gap can yield fewer successes in closed loop~\cite{zhao2026geometricverification}. On fixed eight-candidate X-WAM rollouts in RoboCasa, consensus scoring recovers 8.6\% of the gap to the oracle, compared with 6.9\% for geometric reprojection. Using eight candidates in closed-loop RoboCasa evaluation, geometric reprojection reaches 82.5\% success and consensus reaches 77.4\%. With Motus on RoboTwin, consensus reaches 90.5\% and geometric reprojection 89.9\%. The separately run single-candidate RoboCasa reference reaches 80.8\% under a lower search budget.
+
+Matched receiving procedures also distinguish a better predictor from a better readout of its futures. AFFECT retains a five-checkpoint proposal ensemble and frozen success scorer while adapting DreamDojo with action-effect matching, raising simulated UR5e success from 60.0\% to 68.3\%~\cite{won2026affect}. FOREWARN holds its base policy and latent world model fixed while changing how predicted consequences are related to task preferences~\cite{wu2025forewarn}. Across three physical tasks with 20 trials per task and method, its verifier matches a latent classifier on familiar descriptions (80/70/70\%) and improves success on new preferences from 0/10/20\% to 80/70/60\%.
+
+Proposing new actions and scoring supplied candidates use different budgets. Real data collection and planning compute do not trade off one-for-one~\cite{moerland2023mbrlsurvey}.
+
+\input{tables/table03_action_interfaces_results.tex}
+
+\subsection{Future-Conditioned and Joint Action Generation}\label{sec:action-generation}
+
+An action generator can decode a desired future, condition its action head on predictive context, or sample actions and future states jointly---placing forecasts at distinct points in command synthesis. UniPi generates a target video from an initial observation and task instruction, then recovers commands via independently trained inverse dynamics~\cite{du2023unipi}, whereas AVID conditions video forecasting on supplied actions~\cite{rigter2024avid}. For future-to-action decoding, executing the decoded commands tests whether they produce the intended motion and physical interaction.
+
+Predictive features can also guide action generation without rendering future video. V-JEPA Policy's action expert reads context-position keys and values (K/V) updated by learnable future queries rather than reading final predicted latents~\cite{zhang2026vjepapolicy}. Observed visual context, instruction, and proprioception condition both the predictor and the action path, without querying the predictor over candidate commands. Dropping the future loss preserves the future-query/context pathway at inference and lowers one-seed LIBERO-Plus success from 79.25\% to 68.81\%, whereas the context-only baseline reaches 65.86\% by removing that pathway as well. Figure~\ref{fig:prediction-action} contrasts these information paths.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig04_prediction_action_generation.pdf}
+  \caption{Training and deployment paths in Fast-WAM Base, V-JEPA Policy, and Fast-WAM Joint~\cite{yuan2026fastwam,zhang2026vjepapolicy}. Task-instruction inputs are omitted from the two Fast-WAM rows. FM denotes flow matching.}
+  \Description{Three rows compare predictive supervision without future-token readout, predictor-context readout, and joint video--action generation during training and deployment. V-JEPA Policy receives a task instruction, and its frozen encoder supplies future-latent targets during training. The two Fast-WAM rows omit the task instruction.}
+  \label{fig:prediction-action}
+\end{figure}
+
+LaRA-VLA's action expert reads current observations, instructions, latent reasoning, and future visual latents~\cite{bai2026laravla}. Joint latent text and vision supervision gives the highest SimplerEnv mean in source Table~5. In source Table~9, retaining chain-of-thought (CoT) at inference gives a higher mean than training-only CoT, with task-dependent gains. Disabling inference-time CoT removes reasoning and image-next tokens together, so this comparison measures their combined contribution.
+
+Joint denoising lets action and future-state tokens interact directly during sampling before any command is issued. DreamZero jointly denoises future video and action chunks, inserting each newly observed frame into the K/V cache after chunk execution while discarding the predicted video latent~\cite{ye2026dreamzero}. JOPAT jointly denoises visual latents, 2D point-track coordinates, and actions, with visibility predicted by a separate output head~\cite{guan2026jopat}; holding DROID action-free pretraining, optimization schedule, and fine-tuning protocol fixed on LIBERO-Long while varying modalities and inference branches together yields 77.4\% success for visual latents, 26.2\% for tracks, and 96.4\% for the joint model. Related joint-supervision designs couple interaction-dynamics latents or parallel multimodal generation with control~\cite{wang2026dynbridge,liang2026mmact}.
+
+Observed history and predicted futures supply complementary temporal context to an action expert. VPP2 conditions its action expert on video latents and, in its RoboDojo configuration, appends the episode's initial frame plus eight past frames sampled at one-second intervals alongside RoboDojo-specific video and joint post-training~\cite{vpp2}. That longer history extends beyond the finite windows in Section~\ref{sec:coverage}. VPP2's event-level versus fixed-step ablation measures video instruction following. Its RoboDojo Memory scores (Section~\ref{sec:dojo}) evaluate the complete adapted policy.
+
+Cross-domain interfaces in driving and navigation mirror these design choices across open-loop trajectory scoring, hierarchical milestones, and iterative refinement. In driving, OccWorld jointly forecasts occupancy and ego displacement from history~\cite{zheng2024occworld}, DAWN iteratively refines future and action hypotheses~\cite{lu2026dawn}, and Drive-OccWorld ranks sampled paths via occupancy costs, refines the selection with bird's-eye-view (BEV) features, and conditions forecasting on that trajectory~\cite{yang2025driveoccworld}. Conditioning Drive-OccWorld on ground-truth trajectories reduces planning $\ell_2$ error and collision rate relative to conditioning on predicted trajectories. Occupancy and flow prediction accuracy fall slightly in this coupled forecasting--planning test. In navigation, NavForesee passes predicted milestones to a hierarchical policy~\cite{liu2026navforesee}, and NavThinker separates future-feature policy inputs from a trajectory-prediction training reward~\cite{hu2026navthinker}. Across both domains, related systems map predictions onto the same interface roles: training supervision~\cite{li2026drivevlaw0}, imagined-rollout learning~\cite{shanks2025dreamernav}, predictive policy context~\cite{zhou2026drivedreamerpolicy,shi2026drivewam}, or post-chunk world-model re-querying~\cite{azuma2026navwam}, with quantitative within-study contrasts summarized in Table~\ref{tab:action-interface-results}.
+
+Cosmos Policy can directly sample actions, futures, and values or score candidate-conditioned futures after rollout adaptation~\cite{kim2026cosmospolicy}; in its successive RoboCasa ablation across 24 tasks (with world-model/value batches and auxiliary value supervision already removed), retaining future-state supervision yields 62.5\% success versus 44.4\% without it. Motus uses flow-derived latent actions weakly aligned to commands, accepting actions in world-model mode while generating them in policy/joint modes~\cite{bi2026motus}. Once a world model generates observations in closed loop with a policy, it can also serve as an evaluator---shifting the central test to agreement with real policy outcomes.
+
+\subsection{Policy Evaluation and Training Utility}\label{sec:assessment}
+
+A simulator that agrees more closely with outcomes of existing policies can still produce weaker training results for new learners. In evaluation, a policy reacts to generated observations and feeds back its actions; in training, generated trajectories serve as supervision. Interactive World Simulator (IWS) supports both workflows by evaluating policies inside generated rollouts and letting teleoperators collect synthetic demonstrations~\cite{wang2026interactive}.
+
+Ranking policies and estimating their success rates require different checks. For five RoboTwin policies based on $\pi_{0.5}$, WorldArena reports ranking agreement alongside optimistic success estimates~\cite{shang2026worldarena}. WorldGym measures agreement from ten matched physical starts per task and policy across 17 tasks and three policies, and summarizes uncertainty across tasks~\cite{quevedo2026worldgym}. WorldEval uses physical trials across five tasks as its reference~\cite{li2025worldeval}. In driving, WorldLens distinguishes a fixed planner's response to generated frames from route completion under model feedback~\cite{liang2026worldlens}. Other embodied benchmarks cover multimodal capabilities, ranking proxies, and physical interactions~\cite{shang2026worldarena2,jeon2026roboworld,fan2026wowworldeval}. Table~\ref{tab:policy-evaluation} summarizes the endpoint, setup, and primary boundary of each protocol.
+
+\input{tables/table05_policy_evaluation.tex}
+
+The same data substitution can raise one learner's score and lower another's. IWS trains each policy on 100 demonstrations per mixture (source Figure~5)~\cite{wang2026interactive}. Switching from simulator-only to real-only data raises mean normalized scores from 73.1\% to 88.8\% for $\pi_{0.5}$ and from 87.9\% to 90.3\% for Diffusion Policy (DP). Action Chunking with Transformers (ACT) moves in the opposite direction, from 76.2\% to 73.6\%.
+
+DexTouch-WM's WM-Mix replaces half of WM-Robot's adaptation demonstrations with human data and has higher mean evaluator agreement across four tasks and three existing policies (source Table~III)~\cite{qin2026dextouch}. On Stand Bottle, WM-Mix raises Pearson correlation from 0.334 to 0.577. Both generators retain the same ranking inversion (mean maximum rank violation 0.067).
+
+In the separate training comparison (source Table~IV), each policy trains per task on 100 real plus 100 imagined trajectories, with 200 real trajectories as the reference (Figure~\ref{fig:evaluator-training}). WM-Mix yields lower mean physical scores than WM-Robot for $\pi_{0.5}$ and X-VLA. FTP-1 scores 0.006 higher with WM-Mix than with WM-Robot. X-VLA scores 0.506 with WM-Robot and 0.500 with all-real data. No uncertainty test is reported for either rounded 0.006 difference.
+
+For X-VLA on Stand Bottle, WM-Mix scores 0.000 versus 0.600 for both WM-Robot and the all-real reference. Excluding that task in a post hoc analysis reverses the ordering, with WM-Mix at 0.533 versus 0.475 for WM-Robot across the remaining tasks.
+
+Ctrl-World supplies an action-conditioned video simulator for policy evaluation~\cite{guo2025ctrlworld}. Mem-World retrieves wrist-centered observations from 4D memory conditioned on actions, reporting Pearson correlation $r=0.97$ with physical policy success across five tasks versus $r=0.85$ for its Ctrl-World baseline~\cite{zheng2026memworld}. WorldScape Policy~2.0 instead supplies recent visual context, completed subgoals, and latent subgoal reasoning directly to the policy choosing the next command~\cite{su2026worldscape2}.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/fig06_evaluator_training_preferences.pdf}
+  \caption{DexTouch-WM evaluator agreement versus policy training~\cite{qin2026dextouch}. Panel~A plots source Table~III correlations; Panel~B plots source Table~IV scores (100 real + 100 imagined trajectories/task vs.\ 200 real).}
+  \Description{Panel A plots evaluator correlations of 0.844 for WM-Mix and 0.646 for WM-Robot. Panel B compares WM-Mix, WM-Robot, and all-real four-task mean normalized scores for FTP-1 (0.694, 0.688, 0.731), pi-0.5 (0.494, 0.563, 0.625), and X-VLA (0.400, 0.506, 0.500).}
+  \label{fig:evaluator-training}
+\end{figure}
+
+\subsection{Runtime Timing, Executable Intervention, and Safety Guarantees}\label{sec:runtime}
+
+FutureRTC's LIBERO diagnostic with $\pi_{0.5}$ holds delay and oracle execution-time context fixed. Success reaches 96.6\% when execution starts at the first generated action and 0.9\% when it starts at index $d=20$~\cite{jiang2026futurertc}. The study reports neither the trial count nor the seeds for this diagnostic.
+
+TacPAC tests a complementary suffix-revision mechanism (Figure~\ref{fig:editable-windows}): holding the initial plan, current tactile input, action expert, and parameter count fixed, enabling access to cached tactile predictions lifts mean physical success from 47\% with the tactile cache masked to 64\% across five tasks (20 trials per task and method)~\cite{ma2026tacpac}. Without tactile prediction during planning, reactive touch averages 33\%---scoring 45\% and 25\% on chip and fruit transfer versus 60\% and 30\% for the vision-only baseline. TacPAC averages 628.6 ms for ten-step chunk generation, 62.6 ms for cache prefill, and 30.4 ms for a cache-based correction. Robot motion advances by at least one control step during 1.6\% of expert calls.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig07_editable_action_windows.pdf}
+  \caption{FutureRTC anticipates the context at the start of the next action chunk (top). TacPAC uses fresh tactile feedback and cached predictions to revise the unexecuted suffix (bottom)~\cite{jiang2026futurertc,ma2026tacpac}.}
+  \Description{Two rows illustrate anticipating a future execution context and updating an unexecuted action suffix from fresh tactile feedback, with gray committed and colored editable action blocks.}
+  \label{fig:editable-windows}
+\end{figure}
+
+When a runtime monitor intervenes on suspected failures, net completion can still drop if the substituted action is weak. On two physical Franka tasks in VLA-FixBench, automated VLM judges yield 0--25\% completion versus 30\% for unassisted execution and 65\% with human intervention~\cite{yan2026vlafixbench}. Detection monitors such as Foresight (which bounds false alarms on successful rollouts under exchangeability) and FoMo-FD therefore test alarm discrimination~\cite{zhang2026foresight,huang2026fomofd}, leaving action replacement to a learned corrector or candidate ranker. Detecting Is Not Choosing tests these demands on 289 held-out contested decisions. Candidate-conditioned critics achieve an area under the receiver operating characteristic curve (AUROC) of 0.778--0.864 for pooled hazard detection and 0.551--0.560 for ranking 16 alternatives within the same state~\cite{bolla2026detecting}. Its documented closed-loop safety gains use exact simulator lookahead, providing an oracle diagnostic outside the learned-component count.
+
+Dream2Fix trains a VLM on grasp keyframes and paired recovery trajectories under a fixed action budget, whereas Failure-Aware RL switches to an offline recovery policy using a short-horizon constraint score~\cite{li2026dream2fix,li2026farl}. Although DreamAvoid ranks imagined futures across four physical tasks (40 trials per task and method), its high-level controller pauses new commands while the low-level servos track the last position setpoint~\cite{fan2026dreamavoid}. Relative to a 48.8\% base-policy average, stochastic proposals with random selection drop to 45.0\%, the full DreamDojo-plus-evaluator ranking package reaches 72.5\%, and pairing that scorer with repeated deterministic proposals yields 57.5\%.
+
+AgentChord counts all attempts, including those that need no recovery. Its precompiled failure branches yield 77.5\% final completion across six physical tasks and 20 trials per task, compared with 72.5\% for the strongest comparator~\cite{xu2026agentchord}. LIBERO-Recover improves retry or restoration, with gains in nominal success varying across settings~\cite{liu2026liberorecover}. ViFailback uses a task-fine-tuned policy that follows visual symbols or a point-based controller, and evaluates tasks outside its dataset~\cite{zeng2026vifailback}. Recovery RL uses a model-free policy switch in its physical tests~\cite{thananjeyan2021recovery}. REBOOT provides 2,160 phase-annotated demonstrations across 18 assembly tasks~\cite{oforiampofo2026reboot}. Other studies learn risk cues from takeover labels or measure when assistance triggers and how much work it requires from the operator~\cite{yin2026whirl,ren2023knowno,hoque2022thriftydagger}.
+
+\input{tables/table06_safety.tex}
+
+WAtcher retains its host policy and retreat controller while toggling imagined future frames inside Safe-Guard~\cite{shan2026watcher}. Across three physical hazard scenarios with 20 paired layouts each, supplying those frames reduces hazardous trials from 13/60 to 6/60. In a separate nominal-task evaluation, enabling the complete guard changes success from 75.5\% to 74.0\% across 200 trials per setting.
+
+In simulated DOM, Aegis-VLA adds a reliability gate to an independently trained predictive refiner, raising success from 50.56\% to 56.72\%. The gate combines learned admission, reliability regulation, and their training objectives~\cite{wei2026aegisvla}. At the full-model checkpoint, bypassing admission reduces success to 51.33\% and removing uncertainty modulation to 55.22\%, while forcing a fixed scale of 0.70 drops it to 17.78\%. That last test changes the execution rule applied to gate-trained residuals.
+
+Empirical recovery in trials and formal safety guarantees answer different questions~\cite{garcia2015saferlsurvey}. The conditional certificates in Table~\ref{tab:safety}---Lyapunov learning, predictive safety filters, and control barrier function quadratic programs (CBF-QPs)---establish admissible invariance or feasibility only under explicit assumptions on state, dynamics, and feasible controls~\cite{berkenkamp2017safe,wabersich2021psf,ames2019cbf}. In SafeDreamer's SafetyPointPush1 benchmark, a background safe actor discovers a pushing strategy missed by finite-horizon, finite-candidate online search~\cite{huang2024safedreamer}. In SMBPO, the Bellmin fixed point lower-bounds the optimal $Q$-function of the safety-penalized MDP with exact dynamics when the set-valued model is calibrated~\cite{thomas2021imagining}. The continuous-control implementation averages critic targets across the dynamics ensemble to reduce conservatism.
+
+\FloatBarrier
+
+\section{Evaluating Downstream Utility and Reliability}\label{sec:evaluation}
+
+\subsection{Protocols and Comparable Outcomes}\label{sec:protocols}
+
+RoboTwin~2.0 covers 50 bimanual tasks~\cite{robotwinPaper,robotwinBoard}. Its official clean-only protocol uses 50 demonstrations per task. Author-reported mixed-data runs use 2,500 clean and 25,000 randomized demonstrations, with varying initialization, training steps, and software. Co-training shares one policy across tasks, while single-task entries aggregate task-specific checkpoints.
+
+RoboDojo covers 42 simulation tasks in five equally weighted capability dimensions and 18 physical tasks on three embodiments~\cite{robodojoPaper,robodojoBoard}. Generalization averages standard and randomized settings. SR measures task completion, while Score credits partial progress. Table~\ref{tab:rt-results} separates official and mixed-data RoboTwin reports, and Table~\ref{tab:dojo-results} lists selected simulation and all 14 physical submissions. Below, we analyze every configuration in the 10 November 2026 snapshots. Public aggregates lack run-level variance, and the simulated and physical suites use different tasks and demonstrations.
+
+\subsection{RoboTwin: Scene Variation and Task-Level Changes}\label{sec:rt}
+
+Scene randomization lowers mean RoboTwin success in 32 of 33 configurations, including 27 co-trained entries. The 33 configurations comprise 28 co-trained entries and five aggregating task-specific policies, yielding 1,650 same-task clean/randomized pairs. Twelve configurations (11 co-trained), including Fast-WAM, AHA-WAM, and 4D-WAM, decline on all 50 tasks~\cite{robotwinBoard}. GigaBrain-0.7 is the sole configuration whose mean improves. Its success rates fall on 18 tasks, tie on six, and rise on 26. Fast-WAM's mean drop is 75.84 percentage points and its median drop is 84.50 percentage points.
+
+PrismWAM pairs sparse future-RGB goal prediction with joint depth-latent and action denoising. In a 50-task ablation of the 6B base model (20 episodes per task and condition), removing future-RGB supervision lowers success from 87.40\% to 81.60\% on clean scenes and from 54.10\% to 51.40\% on randomized scenes. The 15B PrismWAM$^{*}$ submission, which also changes the backbone and video pretraining, attains 91.84\% clean and 75.50\% randomized success~\cite{prismwam}. Fast-WAM's official clean-only submission and the authors' mixed-data Base run are separate training configurations (Table~\ref{tab:rt-results})~\cite{yuan2026fastwam}.
+
+Under the clean-only protocol, adding 4D-WAM's trajectory-alignment supervision to LingBot-VA raises success from 80.7\% to 81.5\% on clean scenes and from 34.6\% to 41.8\% on randomized scenes (gains of 0.8 and 7.2 percentage points). 4D-WAM's mixed-data row in Table~\ref{tab:rt-results} instead uses Fast-WAM-Joint~\cite{fourdwam}. Across 50 paired simulated drawer start--goal tasks, the 95\% confidence intervals for differences in success rate between clean sensing and each primary degradation condition include zero. The separate restoration probe tests planner decisions without executing the revised trajectories~\cite{lee2026stagewise}. WAM/VLA orderings reverse across RoboTwin and LIBERO under unmatched training~\cite{zhang2026wamrobustness}.
+
+\input{tables/robotwin_results.tex}
+
+\subsection{RoboDojo: Capabilities, Progress, and Completion}\label{sec:dojo}
+
+On RoboDojo, WALL-OSS-1.0-lite and VPP2 achieve similar Memory success rates (56.00\% and 55.56\%, Table~\ref{tab:dojo-results}). Of these two systems, WALL-OSS-1.0-lite scores higher overall, on Open (19.58\% versus 4.08\%), and on Generalization. VPP2 has higher success on Precision and Long-Horizon~\cite{vpp2,robodojoBoard}. VPP2 combines historical input with RoboDojo-specific post-training (Section~\ref{sec:action-generation}).
+
+\input{tables/robodojo_results.tex}
+
+Partial progress and task completion can diverge. On \texttt{organize\_table}, VPP2 earns a Score of 63.17 with 7.33\% completion~\cite{robodojoBoard}. All 66 simulation configurations have cells with positive progress and zero completion, with a median of 13 and a range of 3--26 per configuration. VPP2 has five among 54 observed cells. Twelve generalization tasks each contribute standard and randomized cells. Of 3,564 expected configuration--task--condition cells, 3,536 are visible and 28 missing. Among visible cells, 858 (24.3\%) earn progress credit despite zero completions, counting each cell equally regardless of its underlying trial count.
+
+\subsection{Component Tests and Downstream Outcomes}\label{sec:attribution}
+
+Fast-WAM varies video supervision during training with the action architecture and inference procedure fixed, and GeoBoN varies candidate scoring at decision time with eight candidates from the same policy~\cite{yuan2026fastwam,zhao2026geometricverification}. FutureRTC isolates action-index alignment by varying the first executed action index at the same delay and with the same oracle execution-time context~\cite{jiang2026futurertc}. Aegis-VLA varies object supervision under ungated execution and tests its gate separately~\cite{wei2026aegisvla}. NavForesee varies the whole long-horizon branch with the planner and short-horizon branch retained, combining changes in training and deployment readout~\cite{liu2026navforesee}.
+
+Of 82 studies, 63 report execution outcomes. The other 19 report endpoints such as forecast fidelity, open-loop driving proxies, alarm discrimination, and evaluator agreement. In the full set, 36 papers contribute 39 component comparisons (Table~\ref{tab:evidence-coverage}). The sensitivity check removes five bundled comparisons from four studies: whole navigation branches in NavForesee and NavThinker, joint changes to prediction and scoring in DreamAvoid, and a gate plus its training objectives in Aegis-VLA. This leaves 34 comparisons across 33 papers. Aegis-VLA remains through its separate training contrast and same-checkpoint gate ablations.
+
+\input{tables/evidence_coverage.tex}
+
+In the full set, Aegis-VLA's training and gating contrasts share the 50.56\% ungated-refiner result, and its gating and inference-ablation records reuse the 56.72\% full-model run~\cite{wei2026aegisvla}. JOPAT's modality and visibility tables report the same four task scores for the full joint model; the paper does not specify whether the trials were rerun~\cite{guan2026jopat}.
+
+All extracted driving evaluations use open-loop or proxy endpoints, leaving no closed-loop component tests in that domain. ActRosetta's fixed-model action-interface test in simulated Active Recognition records 28/100 successes both before and after repairing the normalization offset~\cite{apon2026actrosetta}. The retained papers concentrate on manipulation and continuous control, alongside this active-recognition diagnostic and a multi-task JEPA study that includes simulated TwoRoom navigation~\cite{liu2026physicallygroundedjepa}. Controls range from equal-budget changes to a single operation to comparisons that also vary compute, reward-labeling, or adaptation budgets. Several comparisons lack run-level uncertainty. Training-seed variation concerns learned policies, whereas task-resampled intervals describe uncertainty across tasks.
+
+In this sample, component tests with execution outcomes appear in 17 of 29 policy-training studies and 4 of 21 action-generation studies (2 after excluding bundled navigation branches, Table~\ref{tab:evidence-coverage}). Fast-WAM and DyPES-VLA favor future supervision with their future heads disabled at deployment~\cite{yuan2026fastwam,li2026dypesvla}. In the Cosmos Policy ablation, the future-state target improves success after auxiliary value supervision is removed. Its direct policy still decodes auxiliary outputs in parallel~\cite{kim2026cosmospolicy}. FoveaWAM's native and paused evaluations show that the contribution of predictive supervision depends on the temporal demands of the evaluation~\cite{yin2026foveawam}. NavForesee illustrates why retained branches matter: adding long-horizon prediction to the planner and short-horizon branch lifts navigation success from 58.6\% to 66.2\%, whereas running the short-horizon branch alone reaches 47.8\%, below the 52.6\% baseline with all three branches disabled~\cite{liu2026navforesee}.
+
+GeoBoN isolates candidate ranking, while DreamAvoid varies scoring and proposal diversity in separate comparisons~\cite{zhao2026geometricverification,fan2026dreamavoid}. In DexTouch-WM, WM-Mix has the higher evaluator correlation and WM-Robot yields higher mean training scores for $\pi_{0.5}$ and X-VLA (Figure~\ref{fig:evaluator-training})~\cite{qin2026dextouch}. Figure~\ref{fig:design-evidence-bridge} maps these contrasts to the operations tested.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig05_design_evidence_contrasts.pdf}
+
+  \caption{World-model interfaces and downstream uses. The top row shows prediction targets, action interfaces, and uses. The lower panels show GNS rollouts and ContactWorld planning (left), DexTouch-WM evaluation and training (center), and FutureRTC anticipation and TacPAC correction (right).}
+
+  \Description{The top row groups prediction targets, action interfaces, and downstream uses. The lower panels show recursive GNS rollouts and ContactWorld candidate planning, separate DexTouch-WM policy-evaluation and policy-training branches linked to source Tables III and IV, and FutureRTC context anticipation alongside TacPAC suffix correction.}
+
+  \label{fig:design-evidence-bridge}
+\end{figure}
+
+\subsection{Synthesis and Open Tests}\label{sec:open-tests}
+
+For a policy that acts without generating future frames, evaluate predictive supervision at the latency and scene-update rate the policy will face~\cite{yin2026foveawam}. Hold the action interface and optimization budget fixed when comparing training objectives. A separate readout test can then measure what predictive information the deployed policy uses.
+
+In Yuan et al.'s bank of 48 recorded replanning states, three starts at $K=4$ and six at $K=16$ offer both successful and unsuccessful continuations under the same continuation policy~\cite{yuan2026visualqualitystudytesttime}. Use the fixed candidate pool and continuation policy in Test~1 (Table~\ref{tab:priority-tests}) to test whether the scorer selects actions that succeed on execution, and report completion over all starts.
+
+Test whether forecasts arrive in time to revise an action, and report all-attempt completion to capture both successful revisions and harm to nominal runs~\cite{jiang2026futurertc,ma2026tacpac,yan2026vlafixbench} (Table~\ref{tab:priority-tests}).
+
+\input{tables/priority_tests.tex}
+
+% ===== END 04_evaluation =====
 
 \bibliographystyle{ACM-Reference-Format}
+\begingroup
+\widowpenalty=10000
+% Keep the question mark in the official title and suppress the style's extra period.
+\ExplSyntaxOn
+\cs_set_protected:Npn \showarticletitle #1
+  {
+    #1
+    \str_if_eq:eeT { \tl_item:nn {#1} {-1} } {?}
+      { \peek_meaning_remove:NT . {} }
+  }
+\ExplSyntaxOff
 \bibliography{references}
+\endgroup
 \end{document}

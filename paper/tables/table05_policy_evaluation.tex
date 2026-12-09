@@ -1,0 +1,40 @@
+\begin{table}[!t]
+\caption{Prediction tests and policy-evaluation protocols.}
+\label{tab:policy-evaluation}
+\begingroup
+\footnotesize
+\tblsetup
+\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.174\linewidth}>{\raggedright\arraybackslash}p{.174\linewidth}>{\raggedright\arraybackslash}p{.268\linewidth}Y}
+\toprule
+\rowcolor{tblhead}
+\tblstrut\textbf{Study} & \textbf{Measured endpoint} & \textbf{Evaluation setup} & \textbf{Primary boundary} \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{4}{l}{\tblstrut\textbf{Prediction and physical-event tests}}\\
+\tblindent AVID~\cite{rigter2024avid} & Frame fidelity (L1); AER (L3 proxy) & 1,024 trajectories $\times$ 16 steps & Regressor-based action error; \textbf{no closed-loop policy} \\
+\addlinespace[1.5pt]
+\tblindent GNS~\cite{sanchez2020gns} & State error (L2) & Goop; 1-step and rollout; seeds unspecified & \textbf{No planner} (rollout error only) \\
+\addlinespace[1.5pt]
+\tblindent IntPhys 2~\cite{bordes2025intphys2} & Physical event (L2) & 1,012 main; 344 held-out videos & Passive video tests; \textbf{no actions} \\
+\addlinespace[1.5pt]
+\tblindent Physion~\cite{bear2021physion} & Contact event (L2) & 8 scenarios $\times$ 150 stimuli & \textbf{No motor execution} \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{4}{l}{\tblstrut\textbf{Policy evaluation or ranking against L5 outcomes}}\\
+\tblindent WorldArena~\cite{shang2026worldarena} & VLM judgment & 5 $\pi_{0.5}$ policies & \textbf{Proxy optimism}; trial count unreported \\
+\addlinespace[1.5pt]
+\tblindent WorldEval~\cite{li2025worldeval} & Video verifier & 5 tasks; 40 rollouts/task & \textbf{Trials per policy--task unreported} \\
+\addlinespace[1.5pt]
+\tblindent WorldGym~\cite{quevedo2026worldgym} & Rubric score & 3 policies; 17 tasks; 10 starts/pair & \textbf{Initial states reused} across policies \\
+\addlinespace[1.5pt]
+\tblindent IWS~\cite{wang2026interactive} & Score agreement & 4 tasks; 20 matched starts/task & \textbf{Training utility evaluated separately} \\
+\addlinespace[1.5pt]
+\tblindent DexTouch-WM~\cite{qin2026dextouch} & Pearson $r$ & 4 tasks; 3 policies/task (10 rollouts, 5 raters) & \textbf{Higher agreement}; weaker training on 2/3 policies \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3.5pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Notes.} IWS matches starts from its simulator training distribution (source Fig.~7); its separate training test (source Fig.~5) uses 100 MuJoCo or 10 physical trials/pair. See Fig.~\ref{fig:evaluator-training} for DexTouch-WM.
+\end{minipage}
+\endgroup
+\end{table}

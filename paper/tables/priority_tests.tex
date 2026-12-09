@@ -1,0 +1,45 @@
+% Single-page compact matrix for Table 10 (replaces 2-page prose longtable while
+% preserving every arm, fixed control, decision criterion, and reporting standard).
+\begin{table}[!t]
+\caption{Four proposed controlled tests of prediction in planning, policy training, and runtime correction.}
+\label{tab:priority-tests}
+\begingroup
+\footnotesize
+\tblsetup
+\setlength{\extrarowheight}{1.2pt}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{4.5pt}
+\newlength{\prioritylabelwidth}
+\settowidth{\prioritylabelwidth}{\textbf{Decision criterion}}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{\prioritylabelwidth}Y}
+\toprule
+\rowcolor{tblgroup}
+\multicolumn{2}{l}{\tblstrut\textbf{Test 1 --- Candidate scoring (L5)}~\cite{yuan2026visualqualitystudytesttime,zhao2026geometricverification,fan2026dreamavoid}}\\
+\textbf{Arms} & \textbf{(A)}~Uniform selection; \textbf{(B)}~visual consistency; \textbf{(C)}~predicted completion ($K{=}1$ reported separately as lower-budget reference). \\
+\textbf{Held fixed} & Physical resets, candidate pool, continuation policy, $K$; B/C share forecasts and context; randomized run order; replay estimates of rejected outcomes reported separately. \\
+\textbf{Decision criterion} & Terminal completion over all starts vs.\ \textbf{A at fixed $K$} within latency budget; report mixed-outcome fraction and compare forecasts with measured outcomes. \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{2}{l}{\tblstrut\textbf{Test 2 --- Predictive inputs and contact cost (L2, L4, L5)}~\cite{sanchez2020gns,zhang2026contactworld}}\\
+\textbf{Arms} & \textbf{(A)}~Visual dynamics; \textbf{(B)}~vision--tactile dynamics; \textbf{(C)}~B plus prespecified predicted-contact cost. \\
+\textbf{Held fixed} & Training data/budgets, frozen visual encoder, visual goal cost, search budget, and replanning rule. \\
+\textbf{Decision criterion} & Per-task \textbf{B$-$A} (inputs at fixed cost) and \textbf{C$-$B} (contact cost at fixed predictor); report rollout error (L2), object/contact response (L4), closed-loop completion (L5), and latency. \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{2}{l}{\tblstrut\textbf{Test 3 --- Supervision and future-feature readout (L5)}~\cite{yuan2026fastwam,zhang2026vjepapolicy,bai2026laravla,zheng2026omnivta}}\\
+\textbf{Arms} & Train \textbf{(A)}~without vs.\ \textbf{(B)}~with future supervision (both deployed with readout off). On B: \textbf{(C)}~read future features vs.\ \textbf{(D)}~compute them and substitute fixed training-seen null tokens. \\
+\textbf{Held fixed} & Full architecture/heads, data, action loss, updates, mode schedule, reasoning-token readout, and token layout/mask; only B adds future loss (log added compute). \\
+\textbf{Decision criterion} & \textbf{B$-$A} tests supervision at fixed updates; \textbf{C must beat B and D} by prespecified margin at acceptable latency (a precise C$-$B gain below margin favors readout off). \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{2}{l}{\tblstrut\textbf{Test 4 --- Runtime correction before the deadline (L5, L6)}~\cite{jiang2026futurertc,ma2026tacpac,yan2026vlafixbench}}\\
+\textbf{Arms} & \textbf{(A)}~Unassisted execution; \textbf{(B)}~reactive correction without predictive cache; \textbf{(C)}~suffix correction with cached prediction. \\
+\textbf{Held fixed} & Observation history, base chunk, action index, committed prefix, compute, editable window, and deadline in closed-loop simulation or hardware. \\
+\textbf{Decision criterion} & All-attempt completion (incl.\ nominal and late runs), p50/p95 latency, deadline misses; \textbf{C$-$B} isolates cache gain, \textbf{C$-$A} overall effect; count weak revisions, false alarms, and late delivery. \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3.5pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Reporting standard.} Prespecify a practical completion margin: intervals wholly below it count against practical benefit; intervals spanning it are inconclusive. Report confidence intervals across seeds and trials, failure modes, and latency.
+\end{minipage}
+\endgroup
+\end{table}

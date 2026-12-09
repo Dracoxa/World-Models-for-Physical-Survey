@@ -1,0 +1,49 @@
+\begin{table}[!t]
+\caption{RoboTwin 2.0 success rates by training protocol.}\label{tab:rt-results}
+\begingroup
+\footnotesize
+\tblsetup
+\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.15}
+{\raggedright\textbf{A. Official clean-only co-training}\par}\vspace{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.34\linewidth}*{3}{>{\raggedleft\arraybackslash}X}}
+\toprule
+\rowcolor{tblhead}
+\textbf{Method} & \tblstack{Clean}{SR (\%)} & \tblstack{Randomized}{SR (\%)} & \tblstack{Derived gap}{(pp)} \\
+\midrule
+Fast-WAM & 77.76 & 1.92 & 75.84 \\
+AHA-WAM & 64.32 & 3.20 & 61.12 \\
+X-WAM & 69.98 & 25.84 & 44.14 \\
+4D-WAM & \textbf{81.50} & 41.80 & 39.70 \\
+$\pi_{0.5}$ & 70.66 & \textbf{46.00} & \textbf{24.66} \\
+Spatial Forcing & 77.18 & 26.74 & 50.44 \\
+X-VLA & 67.96 & 20.95 & 47.01 \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{4}{l}{\tblstrut\textbf{Leaderboard context}} \\
+\tblindent GigaBrain-0.7 & 66.80 & 67.92 & $\boldsymbol{-1.12}$ \\
+\tblindent GO-3 Nano Preview & \textbf{88.54} & \textbf{81.48} & 7.06 \\
+\bottomrule
+\end{tabularx}
+\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Source.} Official board updated 30 October 2026, retrieved 10 November 2026~\cite{robotwinBoard}. Gap = Clean $-$ Randomized, in percentage points (pp). Panel A lists co-trained entries using 2,500 clean benchmark demonstrations across 50 tasks. GigaBrain-0.7 and GO-3 Nano Preview provide leaderboard context with unverified checkpoint-specific prediction use. Bold marks the highest SR and smallest gap within each group.
+\end{minipage}\par\vspace{8pt}
+{\raggedright\textbf{B. Author-reported mixed-data fine-tuning}\par}\vspace{3pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.245\linewidth}*{2}{>{\raggedleft\arraybackslash}p{.14\linewidth}}Y}
+\toprule
+\rowcolor{tblhead}
+\textbf{Method} & \tblstack{Clean}{SR (\%)} & \tblstack{Randomized}{SR (\%)} & \textbf{Variant / fine-tuning} \\
+\midrule
+Fast-WAM~\cite{yuan2026fastwam} & 91.88 & 91.78 & Base, 30k steps \\
+Motus~\cite{bi2026motus} & 88.66 & 87.02 & Joint video--action, 100k steps \\
+LingBot-VA~\cite{lingbot} & 91.99 & 91.11 & Main reported model, 50k steps \\
+X-WAM~\cite{xwam} & 89.8\phantom{0} & 90.7\phantom{0} & Main reported model, 20k steps \\
+AHA-WAM~\cite{ahawam} & 93.40 & 92.20 & Main (not Flash), 5 epochs \\
+4D-WAM~\cite{fourdwam} & 91.92 & 90.76 & Fast-WAM-Joint base, 30k steps \\
+OpenWAM-$\alpha$~\cite{openwam} & \textbf{93.74} & \textbf{93.46} & Full, 5 epochs (118,655 steps) \\
+\bottomrule
+\end{tabularx}
+\par\vspace{4pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Notes.} All rows use 2,500 clean and 25,000 randomized benchmark demonstrations; scores follow the evaluation protocols of the source studies. Fast-WAM Base averages 91.83\% across clean and randomized settings (reported as 91.8\% in ablation tables). Motus uses CVPR 2026 Table 2; LingBot-VA uses RSS 2026 Table S2; other rows use pinned preprint versions. Bold marks the highest SR per column.
+\end{minipage}
+\endgroup
+\end{table}

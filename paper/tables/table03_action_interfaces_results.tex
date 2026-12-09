@@ -1,0 +1,50 @@
+% Printed Table 4. Focused strictly on quantitative within-study contrasts;
+% verified against Evidence Companion R003, R005, R016, R035, R044-R045, R048,
+% R060, R066, R077-R078, R083, R092.
+\begin{table}[t]
+\caption{Where predictions enter decisions: quantitative \emph{within-study} contrasts by interface role.}
+\label{tab:action-interface-results}
+\begingroup
+\footnotesize
+\tblsetup
+\setlength{\tabcolsep}{3.3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash\hangindent=0.55em\hangafter=1}p{.195\linewidth}>{\raggedright\arraybackslash}p{.145\linewidth}>{\raggedright\arraybackslash}p{.165\linewidth}Y}
+\toprule
+\rowcolor{tblhead}
+\tblstrut\textbf{System} & \textbf{Interface role} & \textbf{Setting / metric} & \textbf{Within-study contrast} \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{4}{l}{\tblstrut\textbf{Driving}}\\
+\tblindent Drive-WM~\cite{wang2024drivewm} & Candidate ranking & nuScenes & Random $\to$ tree search: $\ell_2$ $1.02\to\textbf{0.80}$\,m;\newline collision $0.93\to\textbf{0.26\%}$ \\
+\addlinespace[1.5pt]
+\tblindent DriveDreamer-Policy~\cite{zhou2026drivedreamerpolicy} & Predictive context & NAVSIM v1 PDMS & Action-only $\to$ depth+video: $88.0\to\textbf{89.2}$ \\
+\addlinespace[1.5pt]
+\tblindent DriveWAM~\cite{shi2026drivewam} & Train / context & 4-s pred.\ (1k clips) & No-vid $\to$ +vid: \mbox{ADE $1.23\to\textbf{0.83}$};\newline \mbox{FDE $3.79\to\textbf{2.47}$} \\
+\addlinespace[1.5pt]
+\tblindent DAWN~\cite{lu2026dawn} & Iterative refinement & NAVSIM PDMS & Resampler 82.8 $\to$ +pred.\ 85.2 $\to$ \mbox{+update \textbf{87.9}} \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{4}{l}{\tblstrut\textbf{Navigation}}\\
+\tblindent NavForesee~\cite{liu2026navforesee} & Predictive context & R2R-CE SR & Full \textbf{66.2\%} vs.\ no long-horizon 58.6\%\newline (short-only 47.8\%; none 52.6\%) \\
+\addlinespace[1.5pt]
+\tblindent NavWAM~\cite{azuma2026navwam} & Post-chunk re-query & Physical success & NavWAM \textbf{19/24} vs.\ OmniVLA 14/24, \mbox{NWM 4/24} \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{4}{l}{\tblstrut\textbf{World--action models}}\\
+\tblindent Fast-WAM~\cite{yuan2026fastwam} & Train / joint & RoboTwin / LIBERO SR & RoboTwin: $83.8\to$ Base \textbf{91.8\%} (Joint 90.6, IDM 91.3);\newline LIBERO: $93.5\to$ Base 97.6\% (Joint \textbf{98.5}, IDM 98.0) \\
+\addlinespace[1.5pt]
+\tblindent V-JEPA Policy~\cite{zhang2026vjepapolicy} & Predictive context & LIBERO-Plus SR \mbox{(1 seed)} & Full \textbf{79.25\%} vs.\ no future loss 68.81\% \\
+\addlinespace[1.5pt]
+\tblindent LaRA-VLA~\cite{bai2026laravla} & Train / readout & SimplerEnv SR & Modality (T5): text 64.6, vis.\ 63.5, \mbox{\textbf{both 68.8\%}};\newline CoT (T9): none 55.2, train 61.4, \mbox{\textbf{train+infer 68.7\%}} \\
+\addlinespace[1.5pt]
+\tblindent JOPAT~\cite{guan2026jopat} & Joint denoising & LIBERO-Long SR & Latent 77.4\%, track 26.2\%, \mbox{\textbf{joint 96.4\%}} \\
+\addlinespace[1.5pt]
+\tblindent Cosmos Policy~\cite{kim2026cosmospolicy} & Joint / ranking & RoboCasa 24-task SR & With future-state loss \textbf{62.5\%} vs.\ \mbox{without 44.4\%} \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3.5pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Notes.} Outcomes are paired only within each row (bold marks the headline value); NavWAM compares whole systems across shared sites. LaRA-VLA tests latent supervision with Text-CoT off in Table~5 (T5); JOPAT variants share DROID pretraining; V-JEPA Policy retains future queries when dropping future loss. Abbreviations: ADE/FDE = average/final displacement error; PDMS = Predictive Driver Model Score; SR = success rate.
+\end{minipage}
+\endgroup
+\end{table}

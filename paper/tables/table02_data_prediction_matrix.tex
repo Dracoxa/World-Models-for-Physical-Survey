@@ -1,0 +1,62 @@
+% Table 2: Panel A separates data/environment resources (no empty A/G/S cells);
+% Panel B reports model query interfaces only.
+\begin{table}[t]
+\caption{Representative supervision resources and predictive model interfaces.}
+\label{tab:predictive-interfaces}
+\begingroup
+\footnotesize
+\tblsetup
+\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.10}
+{\raggedright\textbf{A. Data and environment resources}\par}\vspace{2.5pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.32\linewidth}Y}
+\toprule
+\rowcolor{tblhead}
+\tblstrut\textbf{Resource} & \textbf{Supervision or scope} & \textbf{Primary downstream use} \\
+\midrule
+DROID~\cite{khazatsky2024droid} & Shared-hardware robot demonstrations & Policy transfer / predictor training \\
+OXE~\cite{oxe2024} & Cross-embodiment robot trajectories & Multi-embodiment co-training \\
+PhysInOne~\cite{zhou2026physinone} & Physics-labeled visual suites & Physical fidelity tests (FVD / PMF) \\
+REBOOT~\cite{oforiampofo2026reboot} & Phase-annotated failure and recovery & Recovery policy training \\
+GRUtopia~\cite{wang2024grutopia} & Interactive scenes and control API & Embodied agent task tests \\
+LIBERO / CALVIN~\cite{liu2023libero,mees2022calvin} & Manipulation task benchmarks & Task and long-horizon chain success \\
+\bottomrule
+\end{tabularx}
+\par\vspace{7pt}{\raggedright\textbf{B. Predictive model interfaces}\par}\vspace{2.5pt}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{.205\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\centering\arraybackslash}p{.045\linewidth}>{\centering\arraybackslash}p{.045\linewidth}>{\centering\arraybackslash}p{.045\linewidth}Y}
+\toprule
+\rowcolor{tblhead}
+ & & \multicolumn{3}{c}{\rule{0pt}{2.1ex}\textbf{Interfaces}} & \\
+\cmidrule(lr){3-5}
+\rowcolor{tblhead}
+\rule[-0.8ex]{0pt}{0pt}\textbf{Model} & \textbf{Predictive target} & \textbf{A} & \textbf{G} & \textbf{S} & \textbf{Primary downstream use} \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{6}{l}{\tblstrut\textbf{Visual and latent prediction}}\\
+\tblindent V-JEPA 2~\cite{assran2025vjepa2} & Robot-conditioned latent & $\boldsymbol{\checkmark}$ & -- & -- & Latent planning and probes \\
+\tblindent UniPi~\cite{du2023unipi} & Desired future video & $\times$ & $\boldsymbol{\checkmark}$ & -- & Inverse-dynamics decoding \\
+\tblindent AVID~\cite{rigter2024avid} & Action-conditioned video & $\boldsymbol{\checkmark}$ & -- & -- & Frame fidelity and AER \\
+\tblindent UniSim~\cite{yang2024unisim} & Interactive video & $\boldsymbol{\checkmark}$ & -- & -- & Video simulation and policy training \\
+\tblindent IWS~\cite{wang2026interactive} & Latent / action histories & $\boldsymbol{\checkmark}$ & -- & -- & Policy evaluation and training \\
+\tblindent DreamDojo~\cite{gao2026dreamdojo} & Robot-adapted video & $\boldsymbol{\checkmark}$ & -- & -- & Adaptation and rollout tests \\
+\tblindent OSCAR~\cite{wu2026oscar} & Projected skeleton video & $\times$ & -- & $\boldsymbol{\checkmark}$ & Offline evaluation agreement \\
+\tblindent Dreamer~\cite{hafner2020dreamer} & Latent states and rewards & $\boldsymbol{\checkmark}$ & -- & -- & Imagined-rollout policy learning \\
+\midrule
+\rowcolor{tblgroup}
+\multicolumn{6}{l}{\tblstrut\textbf{Structured, geometry, and contact prediction}}\\
+\tblindent C-SWM~\cite{kipf2020cswm} & Object successor states & $\boldsymbol{\checkmark}$ & -- & $\boldsymbol{\checkmark}$ & Structured successor ranking \\
+\tblindent SlotFormer~\cite{wu2023slotformer} & Post-intervention slots & $\times$ & -- & $\boldsymbol{\checkmark}$ & Physical reasoning (PHYRE AUCCESS) \\
+\tblindent GNS~\cite{sanchez2020gns} & Particle acceleration & $\times$ & -- & $\boldsymbol{\checkmark}$ & Recursive state rollout \\
+\tblindent MeshGraphNets~\cite{pfaff2021meshgraphnets} & Mesh / node dynamics & $\times$ & -- & $\boldsymbol{\checkmark}$ & Recursive state rollout \\
+\tblindent TesserAct~\cite{zhen2025tesseract} & Future RGB-DN / 3D & $\times$ & $\boldsymbol{\checkmark}$ & $\boldsymbol{\checkmark}$ & Inverse dynamics (RLBench) \\
+\tblindent OmniVTA~\cite{zheng2026omnivta} & Tactile deformation & $\times$ & -- & $\boldsymbol{\checkmark}$ & Contact-rich action refinement \\
+\tblindent ContactWorld~\cite{zhang2026contactworld} & Contact-state latent & $\boldsymbol{\checkmark}$ & -- & $\boldsymbol{\checkmark}$ & Closed-loop CEM planning \\
+\tblindent DexTouch-WM~\cite{qin2026dextouch} & Vision / touch dynamics & $\boldsymbol{\checkmark}$ & -- & $\boldsymbol{\checkmark}$ & Policy evaluation and training \\
+\bottomrule
+\end{tabularx}
+\par\vspace{3.5pt}\noindent\begin{minipage}{\linewidth}\footnotesize\raggedright
+\textbf{Interfaces.} \textbf{A} = forward query for supplied candidate actions; \textbf{G} = task/goal-to-future generation; \textbf{S} = explicit object, geometry, particle, or contact structure. $\boldsymbol{\checkmark}$ = documented; $\times$ = not exposed in cited setup; -- = not applicable or not established.
+\par\vspace{1pt}\textbf{Notes.} Abbreviations: FVD = Fr\'echet Video Distance; PMF = Physical Motion Fidelity; AER = Action Error Ratio; AUCCESS = area under success curve; RGB-DN = RGB, depth, and surface normals; CEM = cross-entropy method. TesserAct beats the authors' UniPi* reimplementation on 7 of 9 RLBench tasks (100 episodes/task).
+\end{minipage}
+\endgroup
+\end{table}

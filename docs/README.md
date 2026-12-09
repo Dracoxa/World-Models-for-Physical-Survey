@@ -1,6 +1,6 @@
 # Survey website
 
-Static companion website based on the supplied anonymous manuscript and seven original figure PDFs. `assets/survey.pdf` is the manuscript associated with this website; the older `paper/` source and preview are preserved separately.
+Static companion website for the r31 manuscript and its seven figures. `assets/survey.pdf` and `assets/survey-review.pdf` are the journal preview and the line-numbered review build. The matching LaTeX sources are in the repository’s `paper/` directory.
 
 - Edit `index.html` and `assets/style.css`. When replacing a figure, update its PNG, PDF, and lossless WebP preview together.
 - Validate with `python3 docs/check_site.py` from the repository root.
