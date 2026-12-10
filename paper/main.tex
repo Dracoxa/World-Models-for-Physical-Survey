@@ -26,7 +26,7 @@
 \acmDOI{}
 \settopmatter{printacmref=true,printfolios=true}
 
-\title[World Models for Physical AI: Interfaces, Evidence, and Utility]{World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility}
+\title[World Models for Physical AI: Interfaces, Uses, and Evidence]{World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence}
 % Pagination draft: replace this placeholder with the actual author and affiliation details.
 \author{Author details pending}
 
@@ -57,25 +57,23 @@ World models increasingly forecast how physical environments respond to robot co
 % ===== BEGIN 01_foundations =====
 \section{Introduction}\label{sec:foundations}
 
-Physical agents act where mistakes are costly, contacts resist analytical modeling, and real-world data is slow to collect. A world model---a learned predictor of how an environment evolves on its own or under robot commands---promises to anticipate outcomes before action. Recent video predictors, latent dynamics models, and joint world--action models (WAMs) have expanded what can be forecast, yet they place predictions at very different points in a robotic stack and evaluate them on mismatched criteria. As a result, stronger perceptual quality or offline agreement does not reliably translate into higher closed-loop task success.
+A world model learns to predict how a physical environment evolves. Some models forecast from past observations alone. Others predict what would happen if an agent took a particular action. In autonomous driving, for example, Drive-WM predicts the camera views that would follow each candidate trajectory and uses them to score the alternatives~\cite{wang2024drivewm}. A robot policy can also learn to predict future observations during training and then act without generating them at deployment. When does either use of prediction improve the decisions a system makes?
 
-Two controlled comparisons show why interface and endpoint both matter. In RoboCasa simulation, GeoBoN fixes an X-WAM policy and compares rules for selecting among eight candidate action sequences per step~\cite{zhao2026geometricverification}: consensus scoring recovers more of the offline trajectory-error gap, yet geometric reprojection achieves higher closed-loop success (82.5\% versus 77.4\%).
+In RoboCasa simulation, GeoBoN fixes an X-WAM policy and compares rules for selecting among eight candidate action sequences per step~\cite{zhao2026geometricverification}: consensus scoring recovers more of the offline trajectory-error gap, yet geometric reprojection achieves higher closed-loop success (82.5\% versus 77.4\%).
 
 Prediction can also shape behavior before any candidate is scored. In mixed-data RoboTwin simulation, Fast-WAM Base predicts future video during training, skips video generation at deployment, and emits actions from the current observation and task instruction; removing video co-training lowers mean success from 91.8\% to 83.8\%~\cite{yuan2026fastwam}.
-
-The first contrast varies how a fixed policy chooses among candidate action sequences at decision time; the second varies what it learns before deployment without adding runtime generation. This survey asks where predictions enter learning or control, and what existing experiments establish about their downstream effect.
 
 \begin{figure}[!t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig01_survey_organization.pdf}
-  \caption{Organization of the survey across prediction interfaces, information requirements, downstream uses, and evaluation. The RoboDojo percentage is the share of observed configuration--task--condition cells with positive progress and zero success rate (SR).}
+  \caption{Organization of the survey: Sections~2--4 trace what a model predicts and requires, how learning and control use it, and what experiments establish about task performance. The RoboDojo percentage is the share of observed configuration--task--condition cells with positive progress and zero success rate (SR).}
   \Description{Four horizontal bands show the scope of the survey, the information each prediction requires, its use in learning and action, and how it is evaluated. The RoboDojo statistic refers to positive-progress, zero-completion cells.}
   \label{fig:organization}
 \end{figure}
 
 For a robot reaching toward an object, a future image and a predicted contact state specify different \emph{prediction targets}. To choose between grasps, a planner needs an \emph{action interface} that predicts what follows each command. A goal-conditioned generator can depict a successful grasp while leaving its commands to a separate decoder.
 
-The third axis is \emph{use}: who reads the forecast, and when? Future-video supervision shapes Fast-WAM Base during training~\cite{yuan2026fastwam}; VPP2 feeds predicted latents to its action expert at inference~\cite{vpp2}. Joint WAMs represent actions and future states together, with the architecture determining whether action generation reads a predicted future. Direct vision-language-action (VLA) policies such as OpenVLA can emit commands without exposing an environmental prediction~\cite{kim2024openvla}. The three axes build on earlier taxonomies of representations, action coupling, and stages of use~\cite{hou2026survey,wang2026manipulationsurvey,yao2026actionablesurvey}.
+The third axis is \emph{use}: who reads the forecast, and when? Future-video supervision shapes Fast-WAM Base during training~\cite{yuan2026fastwam}; VPP2 feeds predicted latents to its action expert at inference~\cite{vpp2}. Joint world--action models (WAMs) represent actions and future states together, with the architecture determining whether action generation reads a predicted future. Direct vision-language-action (VLA) policies such as OpenVLA can emit commands without exposing an environmental prediction~\cite{kim2024openvla}. The three axes build on earlier taxonomies of representations, action coupling, and stages of use~\cite{hou2026survey,wang2026manipulationsurvey,yao2026actionablesurvey}.
 
 Formally, let $h_t$ denote the observation--action history, $H$ the prediction horizon, and $a_{t:t+H-1}$ a proposed command sequence. An action-conditioned environmental predictor estimates
 
@@ -88,7 +86,7 @@ where $y$ is a future observation, state, or physical quantity. Holding $h_t$ fi
 
 The same grasp distinguishes six evaluation dimensions, building on prior embodied-evaluation frameworks~\cite{hou2026survey,yao2026actionablesurvey,jena2026evaluation}. A plausible image (L1, perceptual fidelity) can misplace the object (L2, physical state). The fingers may follow the command (L3, action realization) yet fail to move the object as predicted (L4, interaction grounding). A grasp that lifts the object tests policy utility (L5); recovering when it slips tests operational reliability (L6). Figure~\ref{fig:organization} traces the predictions to these tests.
 
-To examine how far the literature tests these six evaluation dimensions, we extracted 105 comparisons from 82 purposively selected studies of learned prediction for training, control, or evaluation in Physical AI. We extended a topic-organized catalogue through related bibliographies, backward citation tracing, and targeted searches on tactile prediction, failure recovery, and related uses. The archive lacks a complete search and exclusion log. Manipulation anchors the quantitative analysis because RoboTwin and RoboDojo provide task-level outcomes under documented protocols, and DROID illustrates the available supervision for action-conditioned manipulation dynamics~\cite{khazatsky2024droid}. Driving and navigation broaden the interface comparison: Drive-WM tests trajectory scoring against an offline driving metric, and NavForesee tests how predicted milestones affect navigation success~\cite{wang2024drivewm,liu2026navforesee}.
+To examine how far the literature tests these six evaluation dimensions, we extracted 105 comparisons from 82 purposively selected studies of learned prediction for training, control, or evaluation in Physical AI. We extended a topic-organized catalogue through related bibliographies, backward citation tracing, and targeted searches on tactile prediction, failure recovery, and related uses. The archive lacks a complete search and exclusion log. Manipulation anchors the quantitative analysis because RoboTwin and RoboDojo provide task-level outcomes under documented protocols, and DROID illustrates action-conditioned manipulation supervision~\cite{khazatsky2024droid}. Driving and navigation broaden the cross-domain comparison: Drive-WM evaluates trajectory scoring against an offline driving metric~\cite{wang2024drivewm}, and NavForesee tests how predicted milestones affect navigation success~\cite{liu2026navforesee}.
 
 Dyna used models for both planning and learning~\cite{sutton1991dyna}. Figure~\ref{fig:usage-map} shows how later systems used learned dynamics to evolve controllers~\cite{ha2018worldmodels}, plan online~\cite{hafner2019planet}, and train policies on imagined trajectories, including for physical robots~\cite{hafner2020dreamer,wu2023daydreamer}.
 
@@ -108,9 +106,14 @@ Among the seven reviews in Table~\ref{tab:related-surveys}, Wang et al.\ classif
 
 \input{tables/table01_related_surveys.tex}
 
-We compare what each experiment changes and what it holds fixed. In DexTouch-WM, WM-Mix agreed more closely with real-world policy outcomes than WM-Robot did~\cite{qin2026dextouch}. Yet two of the three policies earned lower mean scores on the robot when trained with trajectories generated by WM-Mix. In our sample, 17 of 29 policy-training studies tested a predictive component on task performance, compared with 4 of 21 action-generation studies (Table~\ref{tab:evidence-coverage}). Task-level reanalyses of RoboTwin and RoboDojo further locate where complete systems fail across tasks and settings.
+In contrast to prior reviews, this survey makes three contributions:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\topsep}{2.5pt}
+  \item \emph{Interface-and-use synthesis (Sections~\ref{sec:data}--\ref{sec:policy}).} Building on prior taxonomies, we compare physical-AI world models by prediction target, action interface, and stage of use across training, planning, action generation, evaluation, and runtime control.
+  \item \emph{Within-study attribution audit (Section~\ref{sec:attribution}, Table~\ref{tab:evidence-coverage}).} Across 105 comparisons from 82 studies, we separate whole-system results from component tests (39 comparisons across 36 studies; 34 across 33 after excluding 5 bundled comparisons), exposing reversals such as DexTouch-WM (higher evaluator correlation with weaker training on two of three policies~\cite{qin2026dextouch}) and uneven coverage (17/29 in training vs.\ 4/21 in action generation).
+  \item \emph{Task-level benchmark forensics and open tests (Sections~\ref{sec:rt}--\ref{sec:dojo}, \ref{sec:open-tests}, Tables~\ref{tab:rt-results}--\ref{tab:dojo-results}, \ref{tab:priority-tests}).} We reanalyze frozen RoboTwin (1,650 pairs) and RoboDojo (3,536 cells) snapshots to expose scene-randomization drops and progress without task completion, and specify four falsifiable protocols.
+\end{itemize}
 
-The remainder of the survey follows the four-part organization in Figure~\ref{fig:organization}. Section~\ref{sec:data} examines the supervision, state representations, and coverage each interface requires; Section~\ref{sec:policy} traces how predictions enter the five downstream uses; and Section~\ref{sec:evaluation} presents the benchmark reanalyses, attribution boundaries, and priority tests for open questions.
+Following Figure~\ref{fig:organization}, Sections~\ref{sec:data}--\ref{sec:evaluation} address three sequential questions: (Q1, Section~\ref{sec:data}) What does a world model predict, and what observations, actions, or supervision does it need? (Q2, Section~\ref{sec:policy}) How do predictions shape policy training, planning, action generation, evaluation, or runtime control? (Q3, Section~\ref{sec:evaluation}) Which experiments establish that changing how a prediction is used changes task-level outcomes?
 
 \FloatBarrier
 
@@ -371,7 +374,7 @@ GeoBoN isolates candidate ranking, while DreamAvoid varies scoring and proposal 
   \label{fig:design-evidence-bridge}
 \end{figure}
 
-\subsection{Synthesis and Open Tests}\label{sec:open-tests}
+\subsection{Synthesis, Open Tests, and Future Directions}\label{sec:open-tests}
 
 For a policy that acts without generating future frames, evaluate predictive supervision at the latency and scene-update rate the policy will face~\cite{yin2026foveawam}. Hold the action interface and optimization budget fixed when comparing training objectives. A separate readout test can then measure what predictive information the deployed policy uses.
 
@@ -380,6 +383,10 @@ In Yuan et al.'s bank of 48 recorded replanning states, three starts at $K=4$ an
 Test whether forecasts arrive in time to revise an action, and report all-attempt completion to capture both successful revisions and harm to nominal runs~\cite{jiang2026futurertc,ma2026tacpac,yan2026vlafixbench} (Table~\ref{tab:priority-tests}).
 
 \input{tables/priority_tests.tex}
+
+Predictive supervision can improve a policy even when it generates no future frames at deployment. In GeoBoN's RoboCasa evaluation with X-WAM, consensus scoring recovered more of the offline trajectory-error gap, whereas geometric scoring achieved higher closed-loop success~\cite{zhao2026geometricverification}. In DexTouch-WM, the model that better matched real policy scores produced training trajectories that yielded lower scores for two of three policies~\cite{qin2026dextouch}. Beyond the controlled protocols in Table~\ref{tab:priority-tests}, three open directions emerge directly from this synthesis. First, \emph{in-context and test-time adaptation}: with policy weights fixed, can a robot use recent prediction errors or short demonstration context~\cite{zhou2026zerowam} to select a better action on its next attempt? Second, \emph{agentic exploration and structured recovery}: can world models couple active interaction~\cite{feng2026tasksufficient} with explicit task graphs~\cite{xu2026agentchord} to learn task-sufficient state and recover from contact failures rather than relying on passive replay? Third, \emph{closed-loop driving evaluation}: on the same driving routes, does a scorer that performs better offline also improve closed-loop route completion when the proposal generator, number of candidates per step, and planning budget are held fixed?
+
+\FloatBarrier
 
 % ===== END 04_evaluation =====
 

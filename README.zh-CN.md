@@ -2,7 +2,7 @@
 
 <h1 align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="34" height="34" align="absmiddle" alt="">&nbsp; 面向物理智能的世界模型</h1>
 
-<p align="center"><em>接口、实验证据与下游效用</em></p>
+<p align="center"><em>接口、下游用途与实验证据</em></p>
 
 <p align="center">
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/zh-pdf.svg" alt="论文 PDF" height="30"></a>
@@ -66,7 +66,7 @@
 
 ## 可复现证据包与引用
 
-- **论文与图表：** [期刊预览版 PDF（32 页）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf) · [带行号审稿版 PDF（31 页）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf) · [全部 7 张交互图表](https://dracoxa.github.io/World-Models-for-Physical-Survey/#fig-switcher)
+- **论文与图表：** [期刊预览版 PDF（33 页）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf) · [带行号审稿版 PDF（31 页）](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf) · [全部 7 张交互图表](https://dracoxa.github.io/World-Models-for-Physical-Survey/#fig-switcher)
 - **数据归档（[Evidence-companion.zip](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip)）：** 包含全部冻结提取表（`papers.csv`、`comparisons.csv`、`coding_decisions.csv`、`shared_arms.csv`、`summary.csv`）及 `benchmark_tasks.zip`，可完整复现表 7–9 及基准统计。
 - **静态伴随网站（`docs/`）：** 零外部构建依赖，可在仓库根目录执行 `python3 docs/check_site.py` 校验全部页面、锚点、7 张图表与 JSON 计数。
 
@@ -75,7 +75,7 @@
 
 ```bibtex
 @misc{worldmodelsphysical2026,
-  title  = {World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility},
+  title  = {World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence},
   author = {{Author details pending}},
   year   = {2026},
   url    = {https://dracoxa.github.io/World-Models-for-Physical-Survey/},

@@ -2,7 +2,7 @@
 
 <h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="34" height="34" align="absmiddle" alt="">&nbsp; World Models for Physical AI</h1>
 
-<p align="center"><em>Interfaces, Experimental Evidence, and Downstream Utility</em></p>
+<p align="center"><em>Interfaces, Downstream Uses, and Experimental Evidence</em></p>
 
 <p align="center">
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/en-pdf.svg" alt="Paper PDF" height="30"></a>
@@ -66,7 +66,7 @@ To resolve the remaining attribution splits without conflating compute, architec
 
 ## Reproducible companion
 
-- **Manuscript builds:** [Journal-preview PDF (32 pp)](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf) · [Line-numbered review PDF (31 pp)](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf) · [All 7 interactive figures](https://dracoxa.github.io/World-Models-for-Physical-Survey/#fig-switcher)
+- **Manuscript builds:** [Journal-preview PDF (33 pp)](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf) · [Line-numbered review PDF (31 pp)](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey-review.pdf) · [All 7 interactive figures](https://dracoxa.github.io/World-Models-for-Physical-Survey/#fig-switcher)
 - **Data archive ([Evidence-companion.zip](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip)):** contains the frozen extraction tables (`papers.csv`, `comparisons.csv`, `coding_decisions.csv`, `shared_arms.csv`, `summary.csv`) and `benchmark_tasks.zip` reproducing every Table 7–9 count and benchmark figure.
 - **Static companion site (`docs/`):** zero-dependency HTML/JS portal validated with `python3 docs/check_site.py`.
 
@@ -77,7 +77,7 @@ To resolve the remaining attribution splits without conflating compute, architec
 
 ```bibtex
 @misc{worldmodelsphysical2026,
-  title  = {World Models for Physical AI: Interfaces, Experimental Evidence, and Downstream Utility},
+  title  = {World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence},
   author = {{Author details pending}},
   year   = {2026},
   url    = {https://dracoxa.github.io/World-Models-for-Physical-Survey/},
