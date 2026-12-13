@@ -13,7 +13,7 @@
 
 **When does predicting the consequences of an action help a robot make a better decision?** Rather than treating higher rollout fidelity as automatic policy progress, this survey traces where predictions enter learning and control across **82 purposively selected Physical AI studies** (**105 source-linked comparisons**, 143 total references), paired with task-level analyses of **RoboTwin 2.0** (33 configurations, 1,650 matched task pairs) and **RoboDojo** (66 configurations, 3,536 observed cells).
 
-[Key findings](#key-findings) · [Research landscape](#research-landscape) · [Methods & evidence](#methods-and-evidence-by-use) · [Benchmark forensics](#benchmark-forensics) · [Open tests](#open-controlled-tests) · [Companion](#reproducible-companion) · [Citation](#citation)
+[**Awesome List (143 Papers & Resources)**](AWESOME_LIST.md) · [Key findings](#key-findings) · [Research landscape](#research-landscape) · [Methods & evidence](#methods-and-evidence-by-use) · [Benchmark forensics](#benchmark-forensics) · [Open tests](#open-controlled-tests) · [Companion](#reproducible-companion) · [Citation](#citation)
 
 ## Key findings
 

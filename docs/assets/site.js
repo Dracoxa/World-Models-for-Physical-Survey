@@ -218,8 +218,16 @@
 
     const params = new URLSearchParams(window.location.search);
     const validUses = new Set(['all', 'train', 'generate', 'plan', 'representation', 'assess', 'execute']);
-    const initialUse = validUses.has(params.get('use')) ? params.get('use') : 'all';
-    const initialStrict = params.get('strict') === '1';
+    const initialRecord = (params.get('record') || '').trim().toUpperCase();
+    const matchedRecord = initialRecord
+      ? evidence.comparisons.find((c) => (c.record_id || '').toUpperCase() === initialRecord)
+      : null;
+    const initialUse = matchedRecord
+      ? matchedRecord.use
+      : validUses.has(params.get('use'))
+        ? params.get('use')
+        : 'all';
+    const initialStrict = !matchedRecord && params.get('strict') === '1';
 
     const state = {
       use: initialUse,
@@ -228,8 +236,8 @@
       execOnly: false,
       compOnly: initialStrict,
       strictOnly: initialStrict,
-      showAll: false,
-      expandedId: null,
+      showAll: Boolean(matchedRecord),
+      expandedId: matchedRecord ? matchedRecord.id : null,
     };
 
     if (initialStrict) {
@@ -323,7 +331,7 @@
         if (state.compOnly && !c.specific) return false;
         if (state.strictOnly && (!c.specific || c.bundled_omitted)) return false;
         if (q) {
-          const hay = `${c.key} ${c.alias || ''} ${c.title} ${c.authors} ${c.use_label} ${c.comparison} ${c.result} ${c.endpoint} ${c.other_changes} ${c.locator} ${c.rationale || ''}`.toLowerCase();
+          const hay = `${c.record_id || ''} ${c.key} ${c.alias || ''} ${c.title} ${c.authors} ${c.use_label} ${c.comparison} ${c.result} ${c.endpoint} ${c.other_changes} ${c.locator} ${c.rationale || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -360,7 +368,7 @@
                     .join(' · ')}</p></div>`
                 : '';
             return `
-              <div class="comp-item">
+              <div class="comp-item" id="record-${esc(c.record_id || c.id)}" data-record-id="${esc(c.record_id || '')}">
                 <button type="button" class="comp-summary" data-comp-id="${c.id}" aria-expanded="${isOpen}">
                   <div class="comp-paper-col">
                     <strong>${esc(c.authors || c.key)} (${esc(c.year || '—')})</strong>
@@ -478,6 +486,17 @@
     renderCoverage();
     syncUseTabs();
     renderExplorer();
+
+    if (matchedRecord) {
+      const targetEl = document.getElementById(`record-${matchedRecord.record_id}`);
+      if (targetEl) {
+        targetEl.style.boxShadow = '0 0 0 2px var(--accent, #2563eb)';
+        targetEl.style.borderRadius = '10px';
+        requestAnimationFrame(() => {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+    }
   }
 
   function initBenchmarks(bm) {
