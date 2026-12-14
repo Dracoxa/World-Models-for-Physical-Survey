@@ -2,7 +2,7 @@
 
 <h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="42" height="42" valign="middle" alt="">&nbsp;&nbsp;Awesome World Models for Physical AI</h1>
 
-<p align="center"><em>Interfaces, Downstream Uses, and Experimental Evidence</em></p>
+<p align="center"><em>A Survey from Prediction to Decision Utility</em></p>
 
 <p align="center">
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat" alt="Paper PDF"></a>
@@ -394,7 +394,7 @@ Contributions are warmly welcome! If you notice a missing Physical AI world-mode
 
 ```bibtex
 @article{wmphysicalai2026survey,
-  title  = {World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence},
+  title  = {World Models for Physical AI: A Survey from Prediction to Decision Utility},
   author = {Author details pending},
   year   = {2026},
   url    = {https://github.com/Dracoxa/World-Models-for-Physical-Survey}

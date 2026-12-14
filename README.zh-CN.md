@@ -2,7 +2,7 @@
 
 <h1 align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="42" height="42" valign="middle" alt="">&nbsp;&nbsp;面向物理智能的世界模型（Awesome List）</h1>
 
-<p align="center"><em>接口、下游用途与实验证据</em></p>
+<p align="center"><em>从预测到决策效用综述</em></p>
 
 <p align="center">
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat" alt="Paper PDF"></a>
@@ -29,7 +29,7 @@
 
 ```bibtex
 @article{wmphysicalai2026survey,
-  title  = {World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence},
+  title  = {World Models for Physical AI: A Survey from Prediction to Decision Utility},
   author = {Author details pending},
   year   = {2026},
   url    = {https://github.com/Dracoxa/World-Models-for-Physical-Survey}
