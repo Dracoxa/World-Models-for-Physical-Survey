@@ -6,14 +6,17 @@
 
 <p align="center">
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/zh-pdf.svg" alt="论文 PDF" height="30"></a>
+  <a href="AWESOME_LIST.md"><img src=".github/assets/badges/zh-awesome.svg" alt="论文清单" height="30"></a>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/"><img src=".github/assets/badges/zh-website.svg" alt="项目主页" height="30"></a>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html"><img src=".github/assets/badges/zh-explorer.svg" alt="Evidence Explorer" height="30"></a>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip"><img src=".github/assets/badges/zh-data.svg" alt="证据数据" height="30"></a>
 </p>
 
-**预测动作后果，究竟何时能帮助机器人做出更好的决策？** 本综述不将更高的预测保真度直接等同于策略收益，而是沿着预测进入学习与控制的具体接口，系统梳理了 **82 篇物理智能核心研究**中的 **105 项可追溯实验比较**（共引用 143 篇文献），并对 **RoboTwin 2.0**（33 组配置、1,650 对匹配任务）和 **RoboDojo**（66 组配置、3,536 个已观测单元）开展了任务级基准剖析。
+**预测什么时候能帮助机器人做出更好的决策？**
 
-[**Awesome 清单（143 项文献与资源）**](AWESOME_LIST.md) · [核心发现](#核心发现) · [研究版图与结构](#研究版图与综述结构) · [方法与证据分类](#按预测用途分类的方法与证据) · [基准任务级剖析](#基准任务级剖析) · [开放对照实验](#四项开放对照实验方案) · [证据包与引用](#可复现证据包与引用)
+这里收录了 82 篇研究中的 105 项实验对照，以及 RoboTwin 和 RoboDojo 的逐任务分析。
+
+[核心发现](#核心发现) · [研究版图与结构](#研究版图与综述结构) · [方法与证据分类](#按预测用途分类的方法与证据) · [基准任务级剖析](#基准任务级剖析) · [开放对照实验](#四项开放对照实验方案) · [证据包与引用](#可复现证据包与引用)
 
 ## 核心发现
 

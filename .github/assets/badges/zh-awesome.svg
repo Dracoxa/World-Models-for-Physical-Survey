@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="103" height="32" viewBox="0 0 103 32" role="img" aria-label="论文清单">
+  <rect x=".5" y=".5" width="102" height="31" rx="6" fill="#e7f5f1" stroke="#9ccbc0"/>
+  <g transform="translate(11 7)" stroke="#146b64" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M2 2h3v14H2zM8 2v14M11 4l3-1 4 12-3 1zM2 6h3"/>
+  </g>
+  <text x="37" y="20.5" fill="#155751" font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="600">论文清单</text>
+</svg>

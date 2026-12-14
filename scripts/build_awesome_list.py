@@ -339,53 +339,22 @@ def main() -> None:
     recent_papers = recent_data.get("papers", [])
 
     lines: list[str] = [
-        "# Awesome World Models for Physical AI",
+        '# <img src=".github/assets/survey-globe.svg" width="30" height="30" align="absmiddle" alt=""> Awesome World Models for Physical AI',
         "",
-        f"[Paper PDF]({SITE_BASE}/assets/survey.pdf) · "
-        f"[Project Website]({SITE_BASE}/) · "
-        f"[Evidence Explorer]({EXPLORER_BASE}) · "
-        f"[Evidence Data]({SITE_BASE}/assets/Evidence-companion.zip) · "
-        "[Survey README](README.md)",
+        f"[Survey](README.md) · [Paper PDF]({SITE_BASE}/assets/survey.pdf) · [Evidence Explorer]({EXPLORER_BASE}) · [Suggest a paper]({REPO_URL}/issues/new)",
         "",
-        f"**Last Updated:** {last_updated} · "
-        f"**Survey Collection (Frozen):** {total_refs} references ({num_papers} scholarly papers + {num_leaderboards} frozen benchmark leaderboards; "
-        f"{num_core} core studies across {num_comparisons} within-study comparisons) · "
-        f"**Recent Papers:** {len(recent_papers)} post-survey entries",
+        f"{num_papers} papers · {num_leaderboards} leaderboards · {num_comparisons} experimental comparisons · Updated {last_updated}",
         "",
-        "> Source-verified reading list accompanying *World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence*. "
-        "Every core entry links directly to its exact experimental comparison record (`?record=Rxxx`) in the interactive Evidence Explorer.",
-        "",
-        "**Per-record tags:** "
-        "`Exec` = simulated/physical task execution outcome · "
-        "`Comp` = qualifying within-study component test (Table 9) · "
-        "`Bundled` = specific record excluded in the strict sensitivity check (multi-component change; other records from the same paper may remain retained). "
-        "Studies spanning multiple uses appear under each assigned section.",
-        "",
-        "## Contents",
-        "",
-        "- [Recent Papers (Post-Survey Updates)](#recent-papers-post-survey-updates)",
-        f"- [Survey Collection · Core Evidence Sample ({num_core} Distinct Studies · Table 9)](#survey-collection--core-evidence-sample-{num_core}-distinct-studies--table-9)",
     ]
-    for use_key, label, _, _ in USE_META:
-        lines.append(f"  - [{label}](#{slugify(label)})")
-    lines.extend([
-        f"- [Supporting Literature & Resources ({num_support} References)](#supporting-literature--resources-{num_support}-references)",
-        f"  - [Surveys & Taxonomies ({len(SURVEY_KEYS)})](#surveys--taxonomies-{len(SURVEY_KEYS)})",
-        f"  - [Benchmarks, Datasets & Diagnostics ({len(BENCHMARK_KEYS)})](#benchmarks-datasets--diagnostics-{len(BENCHMARK_KEYS)})",
-        f"  - [Foundational & Adjacent World Models / WAMs ({len(additional_wm)})](#foundational--adjacent-world-models--wams-{len(additional_wm)})",
-        f"  - [Safety, Failure Recovery & Direct-Policy Controls ({len(SAFETY_CONTROL_KEYS)})](#safety-failure-recovery--direct-policy-controls-{len(SAFETY_CONTROL_KEYS)})",
-        "- [Contributing](#contributing)",
-        "- [Citation](#citation)",
-        "",
-        "---",
-        "",
-        "## Recent Papers (Post-Survey Updates)",
-        "",
-        "*Maintained separately from the frozen Survey Collection below so new Physical AI world-model studies can be added continuously without altering the manuscript's quantitative counts.*",
-        "",
-    ])
+    if recent_papers:
+        lines.append("[Recent papers](#recent-papers) · [Survey collection](#survey-collection)")
+        lines.append("")
+    for _, label, _, _ in USE_META:
+        lines.append(f"- [{label}](#{slugify(label)})")
+    lines.extend([f"- [Surveys, datasets and related work](#supporting-literature--resources-{num_support}-references)", ""])
 
     if recent_papers:
+        lines.extend(["## Recent papers", ""])
         for rp in recent_papers:
             name = rp.get("name", "")
             title = rp.get("title", "")
@@ -402,17 +371,10 @@ def main() -> None:
             title_md = f"[{title}]({url})" if url else title
             extra_str = (" · " + " · ".join(extras)) if extras else ""
             lines.append(f"- {head}{title_md} · {venue} {year} · `{use_tag}`{extra_str}")
-    else:
-        lines.append(
-            "- *No post-survey additions yet (manuscript frozen December 2026). "
-            f"Submit new papers via [Pull Request or Issue]({REPO_URL}/issues) by appending to `scripts/recent_papers.json`.*"
-        )
-
     lines.extend([
+        "## Survey collection",
         "",
-        "---",
-        "",
-        f"## Survey Collection · Core Evidence Sample ({num_core} Distinct Studies · Table 9)",
+        f"Browse {num_core} studies by use. Select a record number to see the experiment, results and source.",
         "",
     ])
 
@@ -428,13 +390,7 @@ def main() -> None:
     def fmt_record_link(c: dict) -> str:
         rid = c["record_id"]
         url = f"{EXPLORER_BASE}?record={rid}#explorer"
-        if c["bundled_omitted"]:
-            return f"[Evidence {rid} (Bundled)]({url})"
-        if c["specific"]:
-            return f"[Evidence {rid} (Comp)]({url})"
-        if c["downstream"]:
-            return f"[Evidence {rid} (Exec)]({url})"
-        return f"[Evidence {rid}]({url})"
+        return f"[{rid}]({url})"
 
     def fmt_core(key: str, comps: list[dict]) -> str:
         b = bib[key]
@@ -444,18 +400,10 @@ def main() -> None:
         meta = f"{b['venue']} {b['year']}"
         authors = f" · *{b['authors']}*" if b["authors"] else ""
 
-        # Paper-level quick status badges (only non-ambiguous paper flags; Bundled is shown per-record!)
-        flags: list[str] = []
-        if any(c["downstream"] for c in comps):
-            flags.append("`Exec`")
-        if any(c["specific"] and not c["bundled_omitted"] for c in comps):
-            flags.append("`Comp`")
-        flag_str = (" · " + " ".join(flags)) if flags else ""
-
         rec_links = " · ".join(fmt_record_link(c) for c in comps)
         extra_links = resource_links(key)
         extra_str = (" · " + " · ".join(extra_links)) if extra_links else ""
-        return f"- {head}{title_md}{authors} · {meta}{flag_str} · {rec_links}{extra_str}"
+        return f"- {head}{title_md}{authors} · {meta} · {rec_links}{extra_str}"
 
     def fmt_support(key: str) -> str:
         b = bib[key]
@@ -470,20 +418,12 @@ def main() -> None:
     for use_key, label, sec_ref, guiding_q in USE_META:
         srow = summary_map[use_key]
         c_core = srow["core_papers"]
-        c_exec = srow["execution_papers"]
-        c_comp = srow["component_papers"]
-        c_strict = srow["sensitivity_papers"]
-        comp_txt = f"{c_comp} Comp ({c_strict} strict)" if c_comp != c_strict else f"{c_comp} Comp"
-        stat_line = (
-            f"{sec_ref} · {c_core} core studies"
-            if c_exec == 0 and c_comp == 0
-            else f"{sec_ref} · {c_core} core studies ({c_exec} Exec · {comp_txt})"
-        )
+        stat_line = f"{sec_ref} · {c_core} studies"
         lines.append(f"### {label}")
         lines.append("")
         lines.append(f"> *{guiding_q}*")
         lines.append("")
-        lines.append(f"*{stat_line}* · [Filter category in Evidence Explorer →]({EXPLORER_BASE}?use={use_key}#explorer)")
+        lines.append(f"*{stat_line}* · [View experiments →]({EXPLORER_BASE}?use={use_key}#explorer)")
         lines.append("")
 
         items = by_use[use_key]
@@ -535,24 +475,7 @@ def main() -> None:
         "",
         "## Contributing",
         "",
-        "Contributions are welcome! To keep the survey's quantitative counts reproducible while keeping this list up to date:",
-        "- **New papers (post-survey):** add an entry to `scripts/recent_papers.json` with the official paper URL, venue/year, downstream use, and optional Code/Project links.",
-        "- **Official Code / Project links for existing papers:** add verified links under the BibTeX key in `scripts/resources_manifest.json`.",
-        "- **Regenerate:** run `python3 scripts/build_awesome_list.py` and open a Pull Request.",
-        "",
-        "## Citation",
-        "",
-        "```bibtex",
-        "@article{wmphysicalai2026survey,",
-        "  title  = {World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence},",
-        "  author = {Author details pending},",
-        "  year   = {2026},",
-        f"  url    = {{{REPO_URL}}}",
-        "}",
-        "```",
-        "",
-        "*Generated automatically by `scripts/build_awesome_list.py` from `paper/references.bib`, "
-        "`docs/assets/data/evidence.json`, `scripts/recent_papers.json`, and `scripts/resources_manifest.json`.*",
+        f"[Suggest a paper or correction]({REPO_URL}/issues/new) with a link to the paper, code or project.",
     ])
 
     OUT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -6,14 +6,17 @@
 
 <p align="center">
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src=".github/assets/badges/en-pdf.svg" alt="Paper PDF" height="30"></a>
+  <a href="AWESOME_LIST.md"><img src=".github/assets/badges/en-awesome.svg" alt="Awesome List" height="30"></a>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/"><img src=".github/assets/badges/en-website.svg" alt="Project website" height="30"></a>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html"><img src=".github/assets/badges/en-explorer.svg" alt="Evidence Explorer" height="30"></a>
   <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip"><img src=".github/assets/badges/en-data.svg" alt="Evidence data" height="30"></a>
 </p>
 
-**When does predicting the consequences of an action help a robot make a better decision?** Rather than treating higher rollout fidelity as automatic policy progress, this survey traces where predictions enter learning and control across **82 purposively selected Physical AI studies** (**105 source-linked comparisons**, 143 total references), paired with task-level analyses of **RoboTwin 2.0** (33 configurations, 1,650 matched task pairs) and **RoboDojo** (66 configurations, 3,536 observed cells).
+**When do predictions help robots make better decisions?**
 
-[**Awesome List (143 Papers & Resources)**](AWESOME_LIST.md) · [Key findings](#key-findings) · [Research landscape](#research-landscape) · [Methods & evidence](#methods-and-evidence-by-use) · [Benchmark forensics](#benchmark-forensics) · [Open tests](#open-controlled-tests) · [Companion](#reproducible-companion) · [Citation](#citation)
+Explore 105 comparisons from 82 studies and task-level results from RoboTwin and RoboDojo.
+
+[Key findings](#key-findings) · [Research landscape](#research-landscape) · [Methods & evidence](#methods-and-evidence-by-use) · [Benchmark forensics](#benchmark-forensics) · [Open tests](#open-controlled-tests) · [Companion](#reproducible-companion) · [Citation](#citation)
 
 ## Key findings
 
