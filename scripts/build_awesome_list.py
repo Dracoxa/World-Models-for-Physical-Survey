@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate AWESOME_LIST.md dynamically from paper/references.bib, evidence.json,
-and optional manifests (recent_papers.json, resources_manifest.json)."""
+"""Generate clean NTUMARS-style README.md with shields.io badges directly from
+paper/references.bib, docs/assets/data/evidence.json, and optional manifests."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import quote
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 BIB_PATH = REPO_ROOT / "paper" / "references.bib"
@@ -16,7 +17,7 @@ RECENT_PATH = REPO_ROOT / "scripts" / "recent_papers.json"
 RESOURCES_PATH = REPO_ROOT / "scripts" / "resources_manifest.json"
 OUT_PATH = REPO_ROOT / "README.md"
 
-REPO_URL = "https://github.com/dracoxa/World-Models-for-Physical-Survey"
+REPO_URL = "https://github.com/Dracoxa/World-Models-for-Physical-Survey"
 SITE_BASE = "https://dracoxa.github.io/World-Models-for-Physical-Survey"
 EXPLORER_BASE = f"{SITE_BASE}/explorer.html"
 
@@ -110,7 +111,6 @@ SAFETY_CONTROL_KEYS = {
     "zeng2026vifailback",
 }
 
-# Clean canonical method short names when the title does not start with "Name:"
 KNOWN_SHORT_NAMES = {
     "sutton1991dyna": "Dyna",
     "ha2018worldmodels": "World Models",
@@ -130,9 +130,9 @@ KNOWN_SHORT_NAMES = {
     "yang2025driveoccworld": "Drive-OccWorld",
     "ebert2018visualforesight": "Visual Foresight",
     "thomas2021smbpo": "SMBPO",
-    "berkenkamp2017safe": "Safe MBRL (Lyapunov)",
-    "wabersich2021psf": "Predictive Safety Filter",
-    "ames2019cbf": "Control Barrier Functions",
+    "berkenkamp2017safe": "Safe MBRL",
+    "wabersich2021psf": "PSF",
+    "ames2019cbf": "CBF",
     "xu2026agentchord": "AgentChord",
     "zeng2026vifailback": "ViFailback",
     "yin2026whirl": "WHIRL",
@@ -152,6 +152,19 @@ KNOWN_SHORT_NAMES = {
     "robotwinBoard": "RoboTwin 2.0 Leaderboard",
     "robodojoBoard": "RoboDojo Leaderboard",
 }
+
+
+def shield(label: str, message: str, color: str, url: str, logo: str = "") -> str:
+    """Build a crisp shields.io flat badge markdown link."""
+    def enc(s: str) -> str:
+        s = s.replace("-", "--").replace("_", "__")
+        return quote(s, safe="")
+
+    qs = "style=flat"
+    if logo:
+        qs += f"&logo={quote(logo)}&logoColor=white"
+    img = f"https://img.shields.io/badge/{enc(label)}-{enc(message)}-{color}?{qs}"
+    return f"[![{label}]({img})]({url})"
 
 
 def clean_tex(text: str) -> str:
@@ -193,7 +206,7 @@ def short_venue(raw: str, etype: str) -> str:
     if "neural information processing systems" in low or "neurips" in low:
         return "NeurIPS"
     if "conference on robot learning" in low or "corl" in low:
-        return "CoRL" if "workshop" not in low else "CoRL Workshop"
+        return "CoRL" if "workshop" not in low else "CoRL-W"
     if "robotics: science and systems" in low or "rss" in low:
         return "RSS"
     if "international conference on robotics and automation" in low or "icra" in low:
@@ -207,7 +220,7 @@ def short_venue(raw: str, etype: str) -> str:
     if "international journal of robotics research" in low:
         return "IJRR"
     if "ieee robotics and automation letters" in low or "ra-l" in low:
-        return "IEEE RA-L"
+        return "RA-L"
     if "journal of machine learning research" in low:
         return "JMLR"
     if "foundations and trends in machine learning" in low:
@@ -215,7 +228,7 @@ def short_venue(raw: str, etype: str) -> str:
     if "discover artificial intelligence" in low:
         return "Discover AI"
     if "frontiers in robotics and ai" in low:
-        return "Frontiers in Robotics & AI"
+        return "Frontiers"
     if "reinforcement learning journal" in low:
         return "RLJ"
     if low == "nature":
@@ -223,48 +236,40 @@ def short_venue(raw: str, etype: str) -> str:
     if "ai open" in low:
         return "AI Open"
     if "sigart" in low:
-        return "ACM SIGART"
+        return "SIGART"
     if "ieee transactions on automatic control" in low:
         return "IEEE TAC"
+    if "smartbot" in low:
+        return "SmartBot"
     if "arxiv" in low or etype == "misc":
         if "leaderboard" in low or "snapshot" in low:
             return "Leaderboard"
         return "arXiv"
-    return s[:36]
-
-
-def short_authors(raw: str) -> str:
-    parts = [p.strip() for p in re.split(r"\s+and\s+", raw) if p.strip()]
-    if not parts:
-        return ""
-
-    def last_name(p: str) -> str:
-        p = clean_tex(p)
-        if "," in p:
-            return p.split(",")[0].strip()
-        toks = p.split()
-        return toks[-1] if toks else p
-
-    if len(parts) == 1:
-        return last_name(parts[0])
-    if len(parts) == 2:
-        return f"{last_name(parts[0])} & {last_name(parts[1])}"
-    return f"{last_name(parts[0])} et al."
+    return s[:20]
 
 
 def split_method_and_title(key: str, title: str, alias: str = "") -> tuple[str, str]:
-    """Return (short_name, display_title) for scannable Awesome List entries."""
     if ":" in title:
         prefix, rest = title.split(":", 1)
         prefix = prefix.strip()
         rest = rest.strip()
         if 2 <= len(prefix) <= 32 and len(prefix.split()) <= 4 and rest:
-            return prefix, rest
+            return prefix, title
     if alias and len(alias.strip()) <= 32:
         return alias.strip(), title
     if key in KNOWN_SHORT_NAMES:
         return KNOWN_SHORT_NAMES[key], title
     return "", title
+
+
+def extract_arxiv_id(url: str, eprint: str) -> str:
+    for cand in (eprint, url):
+        if not cand:
+            continue
+        m = re.search(r"(\d{4}\.\d{4,5})(v\d+)?", cand)
+        if m:
+            return m.group(1)
+    return ""
 
 
 def parse_bib(path: Path) -> dict[str, dict]:
@@ -289,19 +294,38 @@ def parse_bib(path: Path) -> dict[str, dict]:
         doi = field("doi")
         eprint = field("eprint")
         archive = field("archiveprefix").lower()
-        if not url and doi:
-            url = f"https://doi.org/{doi}"
-        if not url and eprint and (archive == "arxiv" or re.match(r"^\d{4}\.\d{4,5}", eprint)):
-            url = f"https://arxiv.org/abs/{eprint}"
+        arxiv_id = extract_arxiv_id(url, eprint)
+        arxiv_url = f"https://arxiv.org/abs/{eprint}" if eprint and (archive == "arxiv" or re.match(r"^\d{4}\.\d{4,5}", eprint)) else (url if "arxiv.org" in url else "")
+
+        paper_url = url
+        if not paper_url and doi:
+            paper_url = f"https://doi.org/{doi}"
+        if not paper_url and arxiv_url:
+            paper_url = arxiv_url
+
         raw_venue = field("booktitle") or field("journal") or field("howpublished") or field("note")
+        venue = short_venue(raw_venue, etype)
+        year = field("year") or "n.d."
+
+        # Build crisp [Venue'YY] or [arXiv'YY.MM] tag
+        yy = year[-2:] if len(year) == 4 and year.isdigit() else year
+        if venue == "arXiv" and arxiv_id:
+            tag_prefix = f"arXiv'{arxiv_id[:2]}.{arxiv_id[2:4]}"
+        elif venue == "Leaderboard":
+            tag_prefix = f"Leaderboard'{yy}"
+        else:
+            tag_prefix = f"{venue}'{yy}"
+
         out[key] = {
             "key": key,
             "type": etype,
             "title": clean_tex(field("title")),
-            "authors": short_authors(field("author")),
-            "year": field("year") or "n.d.",
-            "venue": short_venue(raw_venue, etype),
-            "url": url,
+            "year": year,
+            "venue": venue,
+            "tag_prefix": tag_prefix,
+            "paper_url": paper_url,
+            "arxiv_id": arxiv_id,
+            "arxiv_url": arxiv_url,
         }
     return out
 
@@ -313,7 +337,7 @@ def slugify(heading: str) -> str:
 def main() -> None:
     bib = parse_bib(BIB_PATH)
     ev = json.loads(EVIDENCE_PATH.read_text(encoding="utf-8"))
-    recent_data = json.loads(RECENT_PATH.read_text(encoding="utf-8")) if RECENT_PATH.exists() else {"last_updated": "", "papers": []}
+    recent_data = json.loads(RECENT_PATH.read_text(encoding="utf-8")) if RECENT_PATH.exists() else {"papers": []}
     res_manifest = json.loads(RESOURCES_PATH.read_text(encoding="utf-8")).get("resources", {}) if RESOURCES_PATH.exists() else {}
 
     by_use: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
@@ -330,122 +354,124 @@ def main() -> None:
     additional_wm = non_core - SURVEY_KEYS - BENCHMARK_KEYS - SAFETY_CONTROL_KEYS
 
     total_refs = len(bib)
-    num_leaderboards = len(LEADERBOARD_KEYS & set(bib.keys()))
-    num_papers = total_refs - num_leaderboards
-    num_core = len(core_keys)
     num_comparisons = len(ev["comparisons"])
     num_support = len(non_core)
-    last_updated = recent_data.get("last_updated") or ev["meta"].get("evidence_map_date", "")
     recent_papers = recent_data.get("papers", [])
+
+    # Top header with crisp shields.io badges matching reference style
+    top_badges = " ".join([
+        shield("Paper", "PDF", "b31b1b", f"{SITE_BASE}/assets/survey.pdf"),
+        shield("Website", "Link", "1f80c0", f"{SITE_BASE}/"),
+        shield("Explorer", f"{num_comparisons} Comparisons", "0e8a6d", EXPLORER_BASE),
+        shield("Data", "Companion", "24292f", f"{SITE_BASE}/assets/Evidence-companion.zip", logo="github"),
+    ])
 
     lines: list[str] = [
         '<p align="right"><a name="english"></a><a name="chinese"></a><a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>',
         "",
-        '<h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="34" height="34" align="absmiddle" alt="">&nbsp; Awesome World Models for Physical AI</h1>',
+        '<h1 align="center"><a name="world-models-for-physical-ai"></a>Awesome World Models for Physical AI</h1>',
         "",
         '<p align="center"><em>Interfaces, Downstream Uses, and Experimental Evidence</em></p>',
         "",
-        '<p align="center">',
-        f'  <a href="{SITE_BASE}/assets/survey.pdf"><img src=".github/assets/badges/en-pdf.svg" alt="Paper PDF" height="30"></a>',
-        f'  <a href="{SITE_BASE}/"><img src=".github/assets/badges/en-website.svg" alt="Project website" height="30"></a>',
-        f'  <a href="{EXPLORER_BASE}"><img src=".github/assets/badges/en-explorer.svg" alt="Evidence Explorer" height="30"></a>',
-        f'  <a href="{SITE_BASE}/assets/Evidence-companion.zip"><img src=".github/assets/badges/en-data.svg" alt="Evidence data" height="30"></a>',
-        "</p>",
-        "",
-        f"Source-verified reading list accompanying *World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence*. "
-        f"For key findings, interactive figures, RoboTwin/RoboDojo benchmark analyses, and the four controlled open tests, visit the **[Project Website]({SITE_BASE}/)**.",
-        "",
-        f"**Last Updated:** {last_updated} · **Survey Collection (Frozen):** {total_refs} references ({num_papers} scholarly papers + {num_leaderboards} frozen leaderboards; {num_core} core studies across {num_comparisons} comparisons) · **Recent Papers:** {len(recent_papers)} · [Suggest a paper]({REPO_URL}/issues/new)",
-        "",
-        f'<p align="center"><a href="{SITE_BASE}/assets/figure-02.pdf"><img src="docs/assets/figure-02.webp" width="900" alt="Research landscape of world models for Physical AI"></a></p>',
-        "",
-        "**Per-record tags:** `Exec` = task execution outcome · `Comp` = qualifying component test (Table 9) · `Bundled` = specific record excluded in strict sensitivity check. Every core entry links directly to its exact experimental record (`?record=Rxxx`) in the Evidence Explorer.",
+        f'<p align="center">{top_badges}</p>',
         "",
         "## Contents",
         "",
     ]
     if recent_papers:
-        lines.append("- [Recent Papers (Post-Survey Updates)](#recent-papers-post-survey-updates)")
+        lines.append("- [Recent Papers](#recent-papers)")
     for _, label, _, _ in USE_META:
         lines.append(f"- [{label}](#{slugify(label)})")
     lines.extend([
-        f"- [Supporting Literature & Resources ({num_support} References)](#supporting-literature--resources-{num_support}-references)",
+        f"- [Supporting Literature & Resources ({num_support})](#supporting-literature--resources-{num_support})",
         "- [Contributing](#contributing) · [Citation](#citation)",
         "",
     ])
 
+    def build_badges(key: str, comps: list[dict] | None = None) -> str:
+        b = bib[key]
+        badges: list[str] = []
+
+        # 1. Venue / Paper badge (when non-arXiv)
+        if b["venue"] == "Leaderboard" and b["paper_url"]:
+            badges.append(shield("Website", "Leaderboard", "1f80c0", b["paper_url"]))
+        elif b["venue"] != "arXiv" and b["paper_url"]:
+            badges.append(shield("Paper", b["venue"], "5a626a", b["paper_url"]))
+
+        # 2. arXiv badge (when arXiv ID exists)
+        if b["arxiv_id"] and b["arxiv_url"]:
+            badges.append(shield("arXiv", b["arxiv_id"], "b31b1b", b["arxiv_url"]))
+        elif b["venue"] == "arXiv" and b["paper_url"]:
+            badges.append(shield("Paper", "arXiv", "b31b1b", b["paper_url"]))
+
+        # 3. Official Code / Project badges (from verified manifest)
+        r = res_manifest.get(key, {})
+        if r.get("code"):
+            badges.append(shield("GitHub", "code", "181717", r["code"], logo="github"))
+        if r.get("project"):
+            badges.append(shield("Website", "page", "1f80c0", r["project"]))
+
+        # 4. Per-record Evidence deep-link badges
+        if comps:
+            for c in comps:
+                rid = c["record_id"]
+                eurl = f"{EXPLORER_BASE}?record={rid}#explorer"
+                if c["bundled_omitted"]:
+                    badges.append(shield("Evidence", f"{rid} · Bundled", "c77d1a", eurl))
+                elif c["specific"]:
+                    badges.append(shield("Evidence", f"{rid} · Comp", "0e8a6d", eurl))
+                elif c["downstream"]:
+                    badges.append(shield("Evidence", f"{rid} · Exec", "1f80c0", eurl))
+                else:
+                    badges.append(shield("Evidence", rid, "6c757d", eurl))
+
+        return " ".join(badges)
+
+    def fmt_item(key: str, comps: list[dict] | None = None) -> str:
+        b = bib[key]
+        short_name, full_title = split_method_and_title(key, b["title"], alias_by_key.get(key, ""))
+        if short_name and short_name != full_title:
+            header = f"**[{b['tag_prefix']}] {short_name}** — *{full_title}*"
+        else:
+            header = f"**[{b['tag_prefix']}] {full_title}**"
+        badge_line = build_badges(key, comps)
+        return f"- {header}<br>\n  {badge_line}"
+
     if recent_papers:
-        lines.extend(["## Recent Papers (Post-Survey Updates)", ""])
+        lines.extend(["## Recent Papers", ""])
         for rp in recent_papers:
+            tag = f"{rp.get('venue', 'arXiv')}'{str(rp.get('year', ''))[-2:]}"
             name = rp.get("name", "")
             title = rp.get("title", "")
-            url = rp.get("url", "")
-            venue = rp.get("venue", "")
-            year = rp.get("year", "")
-            use_tag = rp.get("use", "")
-            extras = []
+            header = f"**[{tag}] {name}** — *{title}*" if name else f"**[{tag}] {title}**"
+            bgs = []
+            if rp.get("url"):
+                bgs.append(shield("Paper", rp.get("venue", "Link"), "b31b1b", rp["url"]))
             if rp.get("code"):
-                extras.append(f"[Code]({rp['code']})")
+                bgs.append(shield("GitHub", "code", "181717", rp["code"], logo="github"))
             if rp.get("project"):
-                extras.append(f"[Project]({rp['project']})")
-            head = f"**{name}** — " if name else ""
-            title_md = f"[{title}]({url})" if url else title
-            extra_str = (" · " + " · ".join(extras)) if extras else ""
-            lines.append(f"- {head}{title_md} · {venue} {year} · `{use_tag}`{extra_str}")
-    lines.extend([
-        "## Survey collection",
-        "",
-        f"Browse {num_core} studies by use. Select a record number to see the experiment, results and source.",
-        "",
-    ])
-
-    def resource_links(key: str) -> list[str]:
-        r = res_manifest.get(key, {})
-        out: list[str] = []
-        if r.get("code"):
-            out.append(f"[Code]({r['code']})")
-        if r.get("project"):
-            out.append(f"[Project]({r['project']})")
-        return out
-
-    def fmt_record_link(c: dict) -> str:
-        rid = c["record_id"]
-        url = f"{EXPLORER_BASE}?record={rid}#explorer"
-        return f"[{rid}]({url})"
-
-    def fmt_core(key: str, comps: list[dict]) -> str:
-        b = bib[key]
-        short_name, disp_title = split_method_and_title(key, b["title"], alias_by_key.get(key, ""))
-        title_md = f"[{disp_title}]({b['url']})" if b["url"] else disp_title
-        head = f"**{short_name}** — " if short_name else ""
-        meta = f"{b['venue']} {b['year']}"
-        authors = f" · *{b['authors']}*" if b["authors"] else ""
-
-        rec_links = " · ".join(fmt_record_link(c) for c in comps)
-        extra_links = resource_links(key)
-        extra_str = (" · " + " · ".join(extra_links)) if extra_links else ""
-        return f"- {head}{title_md}{authors} · {meta} · {rec_links}{extra_str}"
-
-    def fmt_support(key: str) -> str:
-        b = bib[key]
-        short_name, disp_title = split_method_and_title(key, b["title"])
-        title_md = f"[{disp_title}]({b['url']})" if b["url"] else disp_title
-        head = f"**{short_name}** — " if short_name and short_name != disp_title else ""
-        authors = f" · *{b['authors']}*" if b["authors"] else ""
-        extra_links = resource_links(key)
-        extra_str = (" · " + " · ".join(extra_links)) if extra_links else ""
-        return f"- {head}{title_md}{authors} · {b['venue']} {b['year']}{extra_str}"
+                bgs.append(shield("Website", "page", "1f80c0", rp["project"]))
+            lines.append(f"- {header}<br>\n  {' '.join(bgs)}")
+        lines.append("")
 
     for use_key, label, sec_ref, guiding_q in USE_META:
         srow = summary_map[use_key]
         c_core = srow["core_papers"]
-        stat_line = f"{sec_ref} · {c_core} studies"
-        lines.append(f"### {label}")
-        lines.append("")
-        lines.append(f"> *{guiding_q}*")
-        lines.append("")
-        lines.append(f"*{stat_line}* · [View experiments →]({EXPLORER_BASE}?use={use_key}#explorer)")
-        lines.append("")
+        c_exec = srow["execution_papers"]
+        c_comp = srow["component_papers"]
+        c_strict = srow["sensitivity_papers"]
+        comp_txt = f"{c_comp} Comp ({c_strict} strict)" if c_comp != c_strict else f"{c_comp} Comp"
+        stat_line = (
+            f"{sec_ref} · {c_core} studies"
+            if c_exec == 0 and c_comp == 0
+            else f"{sec_ref} · {c_core} studies · {c_exec} Exec · {comp_txt}"
+        )
+        lines.extend([
+            f"### {label}",
+            "",
+            f"> *{guiding_q}* ({stat_line})",
+            "",
+        ])
 
         items = by_use[use_key]
         sorted_keys = sorted(
@@ -458,37 +484,37 @@ def main() -> None:
             ),
         )
         for k in sorted_keys:
-            lines.append(fmt_core(k, items[k]))
+            lines.append(fmt_item(k, items[k]))
         lines.append("")
 
     lines.extend([
         "---",
         "",
-        f"## Supporting Literature & Resources ({num_support} References)",
+        f"## Supporting Literature & Resources ({num_support})",
         "",
         f"### Surveys & Taxonomies ({len(SURVEY_KEYS)})",
         "",
     ])
     for k in sorted(SURVEY_KEYS, key=lambda x: (-int(bib[x]["year"]), bib[x]["title"])):
-        lines.append(fmt_support(k))
+        lines.append(fmt_item(k))
     lines.append("")
 
     lines.append(f"### Benchmarks, Datasets & Diagnostics ({len(BENCHMARK_KEYS)})")
     lines.append("")
     for k in sorted(BENCHMARK_KEYS, key=lambda x: (-int(bib[x]["year"]), bib[x]["title"])):
-        lines.append(fmt_support(k))
+        lines.append(fmt_item(k))
     lines.append("")
 
     lines.append(f"### Foundational & Adjacent World Models / WAMs ({len(additional_wm)})")
     lines.append("")
     for k in sorted(additional_wm, key=lambda x: (-int(bib[x]["year"]), bib[x]["title"])):
-        lines.append(fmt_support(k))
+        lines.append(fmt_item(k))
     lines.append("")
 
     lines.append(f"### Safety, Failure Recovery & Direct-Policy Controls ({len(SAFETY_CONTROL_KEYS)})")
     lines.append("")
     for k in sorted(SAFETY_CONTROL_KEYS, key=lambda x: (-int(bib[x]["year"]), bib[x]["title"])):
-        lines.append(fmt_support(k))
+        lines.append(fmt_item(k))
     lines.append("")
 
     lines.extend([
@@ -496,18 +522,30 @@ def main() -> None:
         "",
         "## Contributing",
         "",
-        f"[Suggest a paper or correction]({REPO_URL}/issues/new) with a link to the paper, code or project.",
+        "- **New papers (post-survey):** append to `scripts/recent_papers.json`.",
+        "- **Official Code / Website badges:** add verified URLs to `scripts/resources_manifest.json`.",
+        "- Run `python3 scripts/build_awesome_list.py` and open a Pull Request.",
+        "",
+        "## Citation",
+        "",
+        "```bibtex",
+        "@article{wmphysicalai2026survey,",
+        "  title  = {World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence},",
+        "  author = {Author details pending},",
+        "  year   = {2026},",
+        f"  url    = {{{REPO_URL}}}",
+        "}",
+        "```",
     ])
 
     OUT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Sanity checks
     covered = core_keys | SURVEY_KEYS | BENCHMARK_KEYS | SAFETY_CONTROL_KEYS | additional_wm
     missing = set(bib.keys()) - covered
-    no_url = [k for k, v in bib.items() if not v["url"]]
+    no_url = [k for k, v in bib.items() if not v["paper_url"]]
     record_links = re.findall(r"\?record=(R\d+)", "\n".join(lines))
     print(f"Wrote {OUT_PATH} ({len(lines)} lines)")
-    print(f"Total refs: {total_refs} ({num_papers} papers + {num_leaderboards} leaderboards) | Covered: {len(covered)} | Missing: {len(missing)} | Missing URL: {no_url}")
+    print(f"Total refs: {total_refs} | Covered: {len(covered)} | Missing: {len(missing)} | Missing URL: {no_url}")
     print(f"Deep-linked Explorer records: {len(record_links)} (unique: {len(set(record_links))})")
 
 
