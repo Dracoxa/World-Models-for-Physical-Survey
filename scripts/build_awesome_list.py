@@ -14,7 +14,7 @@ BIB_PATH = REPO_ROOT / "paper" / "references.bib"
 EVIDENCE_PATH = REPO_ROOT / "docs" / "assets" / "data" / "evidence.json"
 RECENT_PATH = REPO_ROOT / "scripts" / "recent_papers.json"
 RESOURCES_PATH = REPO_ROOT / "scripts" / "resources_manifest.json"
-OUT_PATH = REPO_ROOT / "AWESOME_LIST.md"
+OUT_PATH = REPO_ROOT / "README.md"
 
 REPO_URL = "https://github.com/dracoxa/World-Models-for-Physical-Survey"
 SITE_BASE = "https://dracoxa.github.io/World-Models-for-Physical-Survey"
@@ -339,22 +339,43 @@ def main() -> None:
     recent_papers = recent_data.get("papers", [])
 
     lines: list[str] = [
-        '# <img src=".github/assets/survey-globe.svg" width="30" height="30" align="absmiddle" alt=""> Awesome World Models for Physical AI',
+        '<p align="right"><a name="english"></a><a name="chinese"></a><a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>',
         "",
-        f"[Survey](README.md) · [Paper PDF]({SITE_BASE}/assets/survey.pdf) · [Evidence Explorer]({EXPLORER_BASE}) · [Suggest a paper]({REPO_URL}/issues/new)",
+        '<h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="34" height="34" align="absmiddle" alt="">&nbsp; Awesome World Models for Physical AI</h1>',
         "",
-        f"{num_papers} papers · {num_leaderboards} leaderboards · {num_comparisons} experimental comparisons · Updated {last_updated}",
+        '<p align="center"><em>Interfaces, Downstream Uses, and Experimental Evidence</em></p>',
+        "",
+        '<p align="center">',
+        f'  <a href="{SITE_BASE}/assets/survey.pdf"><img src=".github/assets/badges/en-pdf.svg" alt="Paper PDF" height="30"></a>',
+        f'  <a href="{SITE_BASE}/"><img src=".github/assets/badges/en-website.svg" alt="Project website" height="30"></a>',
+        f'  <a href="{EXPLORER_BASE}"><img src=".github/assets/badges/en-explorer.svg" alt="Evidence Explorer" height="30"></a>',
+        f'  <a href="{SITE_BASE}/assets/Evidence-companion.zip"><img src=".github/assets/badges/en-data.svg" alt="Evidence data" height="30"></a>',
+        "</p>",
+        "",
+        f"Source-verified reading list accompanying *World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence*. "
+        f"For key findings, interactive figures, RoboTwin/RoboDojo benchmark analyses, and the four controlled open tests, visit the **[Project Website]({SITE_BASE}/)**.",
+        "",
+        f"**Last Updated:** {last_updated} · **Survey Collection (Frozen):** {total_refs} references ({num_papers} scholarly papers + {num_leaderboards} frozen leaderboards; {num_core} core studies across {num_comparisons} comparisons) · **Recent Papers:** {len(recent_papers)} · [Suggest a paper]({REPO_URL}/issues/new)",
+        "",
+        f'<p align="center"><a href="{SITE_BASE}/assets/figure-02.pdf"><img src="docs/assets/figure-02.webp" width="900" alt="Research landscape of world models for Physical AI"></a></p>',
+        "",
+        "**Per-record tags:** `Exec` = task execution outcome · `Comp` = qualifying component test (Table 9) · `Bundled` = specific record excluded in strict sensitivity check. Every core entry links directly to its exact experimental record (`?record=Rxxx`) in the Evidence Explorer.",
+        "",
+        "## Contents",
         "",
     ]
     if recent_papers:
-        lines.append("[Recent papers](#recent-papers) · [Survey collection](#survey-collection)")
-        lines.append("")
+        lines.append("- [Recent Papers (Post-Survey Updates)](#recent-papers-post-survey-updates)")
     for _, label, _, _ in USE_META:
         lines.append(f"- [{label}](#{slugify(label)})")
-    lines.extend([f"- [Surveys, datasets and related work](#supporting-literature--resources-{num_support}-references)", ""])
+    lines.extend([
+        f"- [Supporting Literature & Resources ({num_support} References)](#supporting-literature--resources-{num_support}-references)",
+        "- [Contributing](#contributing) · [Citation](#citation)",
+        "",
+    ])
 
     if recent_papers:
-        lines.extend(["## Recent papers", ""])
+        lines.extend(["## Recent Papers (Post-Survey Updates)", ""])
         for rp in recent_papers:
             name = rp.get("name", "")
             title = rp.get("title", "")
