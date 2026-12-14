@@ -358,12 +358,12 @@ def main() -> None:
     num_support = len(non_core)
     recent_papers = recent_data.get("papers", [])
 
-    # Top header with crisp shields.io badges matching reference style
-    top_badges = " ".join([
-        shield("Paper", "PDF", "b31b1b", f"{SITE_BASE}/assets/survey.pdf"),
-        shield("Website", "Link", "1f80c0", f"{SITE_BASE}/"),
-        shield("Explorer", f"{num_comparisons} Comparisons", "0e8a6d", EXPLORER_BASE),
-        shield("Data", "Companion", "24292f", f"{SITE_BASE}/assets/Evidence-companion.zip", logo="github"),
+    # Top header with crisp shields.io badges (HTML inside <p align="center"> for GFM rendering)
+    top_badges = "\n".join([
+        f'  <a href="{SITE_BASE}/assets/survey.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat" alt="Paper PDF"></a>',
+        f'  <a href="{SITE_BASE}/"><img src="https://img.shields.io/badge/Website-Link-1f80c0?style=flat" alt="Project Website"></a>',
+        f'  <a href="{EXPLORER_BASE}"><img src="https://img.shields.io/badge/Explorer-{num_comparisons}%20Comparisons-0e8a6d?style=flat" alt="Evidence Explorer"></a>',
+        f'  <a href="{SITE_BASE}/assets/Evidence-companion.zip"><img src="https://img.shields.io/badge/Data-Companion-24292f?style=flat&logo=github&logoColor=white" alt="Evidence Data"></a>',
     ])
 
     lines: list[str] = [
@@ -373,7 +373,9 @@ def main() -> None:
         "",
         '<p align="center"><em>Interfaces, Downstream Uses, and Experimental Evidence</em></p>',
         "",
-        f'<p align="center">{top_badges}</p>',
+        '<p align="center">',
+        top_badges,
+        "</p>",
         "",
         "## Contents",
         "",

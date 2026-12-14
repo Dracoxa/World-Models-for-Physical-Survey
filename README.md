@@ -4,7 +4,12 @@
 
 <p align="center"><em>Interfaces, Downstream Uses, and Experimental Evidence</em></p>
 
-<p align="center">[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat)](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf) [![Website](https://img.shields.io/badge/Website-Link-1f80c0?style=flat)](https://dracoxa.github.io/World-Models-for-Physical-Survey/) [![Explorer](https://img.shields.io/badge/Explorer-105%20Comparisons-0e8a6d?style=flat)](https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html) [![Data](https://img.shields.io/badge/Data-Companion-24292f?style=flat&logo=github&logoColor=white)](https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip)</p>
+<p align="center">
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/survey.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b?style=flat" alt="Paper PDF"></a>
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/"><img src="https://img.shields.io/badge/Website-Link-1f80c0?style=flat" alt="Project Website"></a>
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/explorer.html"><img src="https://img.shields.io/badge/Explorer-105%20Comparisons-0e8a6d?style=flat" alt="Evidence Explorer"></a>
+  <a href="https://dracoxa.github.io/World-Models-for-Physical-Survey/assets/Evidence-companion.zip"><img src="https://img.shields.io/badge/Data-Companion-24292f?style=flat&logo=github&logoColor=white" alt="Evidence Data"></a>
+</p>
 
 ## Contents
 
