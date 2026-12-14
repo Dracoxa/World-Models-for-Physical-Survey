@@ -539,6 +539,16 @@ def main() -> None:
         f"  url    = {{{REPO_URL}}}",
         "}",
         "```",
+        "",
+        "## Star History",
+        "",
+        '<a href="https://www.star-history.com/#Dracoxa/World-Models-for-Physical-Survey&Date">',
+        " <picture>",
+        '   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Dracoxa/World-Models-for-Physical-Survey&type=Date&theme=dark" />',
+        '   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Dracoxa/World-Models-for-Physical-Survey&type=Date" />',
+        '   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Dracoxa/World-Models-for-Physical-Survey&type=Date" />',
+        " </picture>",
+        "</a>",
     ])
 
     OUT_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
