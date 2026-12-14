@@ -10,11 +10,11 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 BIB_PATH = REPO_ROOT / "paper" / "references.bib"
 EVIDENCE_PATH = REPO_ROOT / "docs" / "assets" / "data" / "evidence.json"
-RECENT_PATH = REPO_ROOT / "scripts" / "recent_papers.json"
-RESOURCES_PATH = REPO_ROOT / "scripts" / "resources_manifest.json"
+RECENT_PATH = Path(__file__).resolve().parent / "recent_papers.json"
+RESOURCES_PATH = Path(__file__).resolve().parent / "resources_manifest.json"
 OUT_PATH = REPO_ROOT / "README.md"
 
 REPO_URL = "https://github.com/Dracoxa/World-Models-for-Physical-Survey"
@@ -369,7 +369,7 @@ def main() -> None:
     lines: list[str] = [
         '<p align="right"><a name="english"></a><a name="chinese"></a><a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>',
         "",
-        '<h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="34" height="34" align="absmiddle" alt="">&nbsp; Awesome World Models for Physical AI</h1>',
+        '<h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="42" height="42" valign="middle" alt="">&nbsp;&nbsp;Awesome World Models for Physical AI</h1>',
         "",
         '<p align="center"><em>Interfaces, Downstream Uses, and Experimental Evidence</em></p>',
         "",
@@ -526,9 +526,8 @@ def main() -> None:
         "",
         "## Contributing",
         "",
-        "- **New papers (post-survey):** append to `scripts/recent_papers.json`.",
-        "- **Official Code / Website badges:** add verified URLs to `scripts/resources_manifest.json`.",
-        "- Run `python3 scripts/build_awesome_list.py` and open a Pull Request.",
+        "Contributions are warmly welcome! If you notice a missing Physical AI world-model paper, an updated formal proceedings version, "
+        f"or an official code repository or project website, please feel free to open an [Issue]({REPO_URL}/issues/new) or submit a Pull Request.",
         "",
         "## Citation",
         "",

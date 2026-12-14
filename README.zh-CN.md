@@ -1,6 +1,6 @@
 <p align="right"><a href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#user-content-english" lang="en">English (Full Awesome List)</a></p>
 
-<h1 align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="34" height="34" align="absmiddle" alt="">&nbsp; 面向物理智能的世界模型（Awesome List）</h1>
+<h1 align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="42" height="42" valign="middle" alt="">&nbsp;&nbsp;面向物理智能的世界模型（Awesome List）</h1>
 
 <p align="center"><em>接口、下游用途与实验证据</em></p>
 
@@ -23,9 +23,7 @@
 
 ## 参与贡献
 
-- **补充新论文**：追加至 `scripts/recent_papers.json`。
-- **补充官方 Code / Website 徽章**：按 BibTeX 键添加至 `scripts/resources_manifest.json`。
-- 运行 `python3 scripts/build_awesome_list.py` 重新生成 `README.md` 后提交 Pull Request。
+欢迎社区共同维护本清单！如果您发现遗漏的物理 AI 世界模型相关论文、已正式发表的会议/期刊版本，或官方代码仓库与项目主页，欢迎随时提交 [Issue](https://github.com/Dracoxa/World-Models-for-Physical-Survey/issues/new) 或 Pull Request。
 
 ## 引用
 

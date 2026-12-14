@@ -1,6 +1,6 @@
 <p align="right"><a name="english"></a><a name="chinese"></a><a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>
 
-<h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="34" height="34" align="absmiddle" alt="">&nbsp; Awesome World Models for Physical AI</h1>
+<h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="42" height="42" valign="middle" alt="">&nbsp;&nbsp;Awesome World Models for Physical AI</h1>
 
 <p align="center"><em>Interfaces, Downstream Uses, and Experimental Evidence</em></p>
 
@@ -388,9 +388,7 @@
 
 ## Contributing
 
-- **New papers (post-survey):** append to `scripts/recent_papers.json`.
-- **Official Code / Website badges:** add verified URLs to `scripts/resources_manifest.json`.
-- Run `python3 scripts/build_awesome_list.py` and open a Pull Request.
+Contributions are warmly welcome! If you notice a missing Physical AI world-model paper, an updated formal proceedings version, or an official code repository or project website, please feel free to open an [Issue](https://github.com/Dracoxa/World-Models-for-Physical-Survey/issues/new) or submit a Pull Request.
 
 ## Citation
 
