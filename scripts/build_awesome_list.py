@@ -369,7 +369,7 @@ def main() -> None:
     lines: list[str] = [
         '<p align="right"><a name="english"></a><a name="chinese"></a><a href="README.zh-CN.md" lang="zh-CN">简体中文</a></p>',
         "",
-        '<h1 align="center"><a name="world-models-for-physical-ai"></a>Awesome World Models for Physical AI</h1>',
+        '<h1 align="center"><a name="world-models-for-physical-ai"></a><img src=".github/assets/survey-globe.svg" width="34" height="34" align="absmiddle" alt="">&nbsp; Awesome World Models for Physical AI</h1>',
         "",
         '<p align="center"><em>Interfaces, Downstream Uses, and Experimental Evidence</em></p>',
         "",
@@ -400,14 +400,16 @@ def main() -> None:
         elif b["venue"] != "arXiv" and b["paper_url"]:
             badges.append(shield("Paper", b["venue"], "5a626a", b["paper_url"]))
 
-        # 2. arXiv badge (when arXiv ID exists)
-        if b["arxiv_id"] and b["arxiv_url"]:
-            badges.append(shield("arXiv", b["arxiv_id"], "b31b1b", b["arxiv_url"]))
+        # 2. arXiv badge (from BibTeX or verified manifest)
+        r = res_manifest.get(key, {})
+        arxiv_id = b["arxiv_id"] or r.get("arxiv", "")
+        arxiv_url = b["arxiv_url"] or (f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else "")
+        if arxiv_id and arxiv_url:
+            badges.append(shield("arXiv", arxiv_id, "b31b1b", arxiv_url))
         elif b["venue"] == "arXiv" and b["paper_url"]:
             badges.append(shield("Paper", "arXiv", "b31b1b", b["paper_url"]))
 
         # 3. Official Code / Project badges (from verified manifest)
-        r = res_manifest.get(key, {})
         if r.get("code"):
             badges.append(shield("GitHub", "code", "181717", r["code"], logo="github"))
         if r.get("project"):

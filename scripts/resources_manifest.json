@@ -1,4 +1,219 @@
 {
-  "_comment": "Optional verified official Code and Project URLs keyed by BibTeX key. Add entries via PR with verified official links only.",
-  "resources": {}
+  "_comment": "Author-verified official arXiv IDs (for formal-venue papers), GitHub Code repos, and Project Websites extracted directly from local paper headers and verified catalogs.",
+  "resources": {
+    "ahawam": {
+      "project": "https://serene-sivy.github.io/aha-wam/"
+    },
+    "assran2025vjepa2": {
+      "code": "https://github.com/facebookresearch/vjepa2"
+    },
+    "azuma2026navwam": {
+      "project": "https://dachii-azm.github.io/navwam/"
+    },
+    "bai2026laravla": {
+      "code": "https://github.com/LoveJu1y/LaRA-VLA",
+      "project": "https://loveju1y.github.io/Latent-Reasoning-VLA"
+    },
+    "bear2021physion": {
+      "arxiv": "2106.08261"
+    },
+    "bi2026motus": {
+      "arxiv": "2512.13030",
+      "project": "https://motus-robotics.github.io/motus"
+    },
+    "bordes2025intphys2": {
+      "code": "https://github.com/facebookresearch/IntPhys2"
+    },
+    "chua2018pets": {
+      "arxiv": "1805.12114",
+      "code": "https://github.com/kchua/handful-of-trials"
+    },
+    "du2023unipi": {
+      "arxiv": "2302.00111",
+      "project": "https://universal-policy.github.io/"
+    },
+    "fan2026dreamavoid": {
+      "code": "https://github.com/XianzheFan/DreamAvoid"
+    },
+    "feng2026tasksufficient": {
+      "project": "https://sites.google.com/view/mist-wm/home"
+    },
+    "gao2026dreamdojo": {
+      "arxiv": "2602.06949",
+      "project": "https://dreamdojo-world.github.io/"
+    },
+    "georgiev2025pwm": {
+      "project": "https://www.imgeorgiev.com/pwm/"
+    },
+    "hafner2019planet": {
+      "arxiv": "1811.04551"
+    },
+    "hafner2020dreamer": {
+      "arxiv": "1912.01603"
+    },
+    "hansen2024tdmpc2": {
+      "arxiv": "2310.16828"
+    },
+    "hou2026survey": {
+      "arxiv": "2605.00080"
+    },
+    "huang2024safedreamer": {
+      "code": "https://github.com/PKU-Alignment/SafeDreamer"
+    },
+    "huang2025particleformer": {
+      "project": "https://suninghuang19.github.io/particleformer_page/"
+    },
+    "jang2025dreamgen": {
+      "arxiv": "2505.12705"
+    },
+    "janner2019mbpo": {
+      "arxiv": "1906.08253"
+    },
+    "jiang2026futurertc": {
+      "project": "https://jianghaiscu.github.io/FutureRTC_proj/"
+    },
+    "khazatsky2024droid": {
+      "arxiv": "2403.12945"
+    },
+    "kim2024openvla": {
+      "arxiv": "2406.09246"
+    },
+    "kim2026cosmospolicy": {
+      "project": "https://research.nvidia.com/labs/dir/cosmos-policy/"
+    },
+    "li2025worldeval": {
+      "project": "https://worldeval.github.io"
+    },
+    "li2026dypesvla": {
+      "project": "https://livfour.github.io/DyPES-VLA_RELEASE/"
+    },
+    "li2026farl": {
+      "project": "https://failure-aware-rl.github.io"
+    },
+    "liang2026worldlens": {
+      "code": "https://github.com/worldbench/WorldLens",
+      "project": "https://worldbench.github.io/worldlens"
+    },
+    "lingbot": {
+      "arxiv": "2601.21998",
+      "code": "https://github.com/robbyant/lingbot-va"
+    },
+    "liu2023libero": {
+      "arxiv": "2306.03310"
+    },
+    "liu2026worldvlaloop": {
+      "project": "https://showlab.github.io/World-VLA-Loop/"
+    },
+    "moerland2023mbrlsurvey": {
+      "arxiv": "1903.00374"
+    },
+    "oforiampofo2026reboot": {
+      "project": "https://nanayawoa.github.io/REBOOT"
+    },
+    "openwam": {
+      "code": "https://github.com/OpenWAM-Official/OpenWAM",
+      "project": "https://openwam-official.github.io/"
+    },
+    "oxe2024": {
+      "arxiv": "2310.08864"
+    },
+    "pfaff2021meshgraphnets": {
+      "project": "https://sites.google.com/view/meshgraphnets"
+    },
+    "prismwam": {
+      "project": "https://prism-wam.github.io/"
+    },
+    "rigter2024avid": {
+      "project": "https://sites.google.com/view/avid-world-model-adapters/home"
+    },
+    "robodojoPaper": {
+      "code": "https://github.com/RoboDojo-Benchmark/RoboDojo",
+      "project": "http://robodojo-benchmark.com/"
+    },
+    "robotwinPaper": {
+      "arxiv": "2506.18088",
+      "code": "https://github.com/robotwin-Platform/robotwin",
+      "project": "https://robotwin-platform.github.io/"
+    },
+    "sanchez2020gns": {
+      "arxiv": "2002.09405"
+    },
+    "thomas2021imagining": {
+      "code": "https://github.com/gwthomas/Safe-MBPO"
+    },
+    "vpp2": {
+      "code": "https://github.com/roboterax/video-prediction-policy-2",
+      "project": "https://robert-gyj.github.io/video-prediction-policy-2"
+    },
+    "wang2024drivewm": {
+      "arxiv": "2311.17918",
+      "code": "https://github.com/BraveGroup/Drive-WM",
+      "project": "https://drive-wm.github.io"
+    },
+    "wang2026interactive": {
+      "project": "https://www.yixuanwang.me/interactive_world_sim/"
+    },
+    "wu2023daydreamer": {
+      "arxiv": "2206.14176"
+    },
+    "wu2023slotformer": {
+      "project": "https://slotformer.github.io/"
+    },
+    "xu2026agentchord": {
+      "project": "https://shengxu.net/AgentChord/"
+    },
+    "xwam": {
+      "project": "https://sharinka0715.github.io/X-WAM/"
+    },
+    "yang2024unisim": {
+      "arxiv": "2310.06114",
+      "project": "https://universal-simulator.github.io"
+    },
+    "ye2026dreamzero": {
+      "code": "https://github.com/dreamzero0/dreamzero",
+      "project": "https://dreamzero0.github.io"
+    },
+    "yuan2026fastwam": {
+      "project": "https://yuantianyuan01.github.io/FastWAM/"
+    },
+    "zeng2026vifailback": {
+      "project": "https://x1nyuzhou.github.io/vifailback.github.io/"
+    },
+    "zhang2026contactworld": {
+      "project": "https://contact-world.github.io"
+    },
+    "zhang2026foresight": {
+      "project": "https://haoranzhangumich.github.io/Forsight_web"
+    },
+    "zhang2026vjepapolicy": {
+      "code": "https://github.com/breez3young/VJEPA-Policy"
+    },
+    "zhen2025tesseract": {
+      "project": "https://TesserActWorld.github.io"
+    },
+    "zheng2024occworld": {
+      "arxiv": "2311.16038",
+      "code": "https://github.com/wzzheng/OccWorld",
+      "project": "https://wzzheng.net/OccWorld"
+    },
+    "zheng2026omnivta": {
+      "project": "https://mrsecant.github.io/OmniVTA"
+    },
+    "zhou2025dinowm": {
+      "arxiv": "2411.04983"
+    },
+    "zhou2026drivedreamerpolicy": {
+      "project": "https://drivedreamer-policy.github.io/"
+    },
+    "zhou2026physinone": {
+      "project": "https://vlar-group.github.io/PhysInOne.html"
+    },
+    "zhou2026zerowam": {
+      "project": "https://robbyant-research.github.io/Zero-WAM/"
+    },
+    "zhu2026wmpo": {
+      "arxiv": "2511.09515",
+      "project": "https://wm-po.github.io/"
+    }
+  }
 }

@@ -1,6 +1,6 @@
 <p align="right"><a href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#user-content-english" lang="en">English (Full Awesome List)</a></p>
 
-<h1 align="center"><a name="面向物理智能的世界模型"></a>面向物理智能的世界模型（Awesome List）</h1>
+<h1 align="center"><a name="面向物理智能的世界模型"></a><img src=".github/assets/survey-globe.svg" width="34" height="34" align="absmiddle" alt="">&nbsp; 面向物理智能的世界模型（Awesome List）</h1>
 
 <p align="center"><em>接口、下游用途与实验证据</em></p>
 
