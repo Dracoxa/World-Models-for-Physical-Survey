@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence</title>
+  <title>World Models for Physical AI: A Survey from Prediction to Decision Utility</title>
   <meta name="description" content="A survey of when world-model predictions improve physical decisions, with 105 comparison records from 82 studies and task-level views of RoboTwin 2.0 and RoboDojo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -16,12 +17,12 @@
   <header class="nav">
     <div class="nav-prog" aria-hidden="true"></div>
     <div class="nav-in">
-      <a class="nav-brand" href="#top">World Models for Physical AI</a>
+      <a class="nav-brand" href="#top"><img src="assets/globe.svg" width="26" height="26" alt="">World Models for Physical AI</a>
       <nav class="nav-links" aria-label="Primary sections">
         <a href="#findings">Findings</a>
         <a href="#evidence">Evidence</a>
-        <a href="#tests">Open Tests</a>
-        <a href="#cite">Cite</a>
+        <a href="#tests">Open questions</a>
+        <a href="#cite">Resources</a>
       </nav>
       <div class="nav-actions">
         <a class="nav-pill" href="explorer.html">Explorer →</a>
@@ -34,73 +35,48 @@
     <!-- ==================== HERO ==================== -->
     <section class="hero" id="top">
       <div class="wrap">
-        <p class="hero-kicker">
-          <span class="dot" aria-hidden="true"></span>
-          <span>Survey Manuscript · December 2026</span>
-        </p>
-        <h1>World Models for Physical AI: <em>Interfaces, Downstream Uses, and Experimental Evidence</em></h1>
-        <p class="hero-lead">
-          Learned world models predict how physical environments evolve, yet higher forecast fidelity does not automatically improve physical behavior. Forecasts enter Physical AI systems through distinct interfaces—training supervision, candidate-plan scoring, action-generation context, world-model-based policy evaluation, or runtime correction—and each role requires its own experimental control.
-        </p>
-
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="assets/survey.pdf" target="_blank" rel="noopener">Read the survey (PDF · 33 pp)</a>
-          <a class="btn btn-accent" href="explorer.html">Open Evidence Explorer →</a>
-          <a class="btn" href="https://github.com/Dracoxa/World-Models-for-Physical-Survey" target="_blank" rel="noopener">GitHub / Awesome List ↗</a>
-        </div>
-        <p class="hero-sublinks">
-          Also available: <a href="assets/survey-review.pdf" target="_blank" rel="noopener">Line-numbered PDF (31 pp)</a> · <a href="assets/Evidence-companion.zip">Reproducible Evidence Companion (.zip)</a>
-        </p>
-
-        <div class="metric-ruler" role="region" aria-label="Corpus scale">
-          <div class="metric-item">
-            <span class="metric-num">82</span>
-            <span class="metric-txt">core Physical AI studies (143 total references)</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-num">105</span>
-            <span class="metric-txt">source-linked comparisons (63 execution studies)</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-num">36 <small>(33)</small></span>
-            <span class="metric-txt">studies with component tests (39 records)</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-num">1,650 &amp; 3,536</span>
-            <span class="metric-txt">RoboTwin task pairs and RoboDojo cells, respectively</span>
+        <div class="intro">
+          <h1>World Models for Physical AI<span>:</span> <em>A Survey from Prediction to Decision Utility</em></h1>
+          <p>When does predicting the future help an agent choose a better action?</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="assets/survey.pdf" target="_blank" rel="noopener">Read paper ↗</a>
+            <a class="btn" href="explorer.html">Explore evidence →</a>
+            <a class="btn" href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#contents">Paper list ↗</a>
           </div>
         </div>
+        <img class="forecast" src="assets/forecast.png" alt="Illustration of a robot gripper and a cube’s predicted path" fetchpriority="high">
       </div>
     </section>
+    <div class="wrap counts" aria-label="Survey scope">
+      <span><b>82</b> studies</span><span><b>105</b> comparisons</span><span><b>143</b> references</span><span><b>2</b> benchmarks</span>
+    </div>
 
-    <!-- ==================== 01 CORE FINDINGS & FIGURE SWITCHER ==================== -->
     <section class="band" id="findings">
       <div class="wrap">
         <div class="sec-head">
-          <p class="sec-num">01 · Core Findings &amp; Visual Roadmap</p>
-          <h2>Prediction quality, decision utility, and execution reliability separate along specific links</h2>
+          <h2>Key findings</h2>
         </div>
 
         <div class="finding-cols">
           <article class="finding-col">
-            <span class="finding-idx">01 · Training vs. Inference</span>
-            <h3>Future supervision aids learning even without deployment generation</h3>
-            <p>Across reviewed objective ablations, removing future supervision lowers policy success even when the deployed policy generates only actions from current observations and task instructions—though in moving scenes, gains can depend on whether physics advances during inference.</p>
-            <div class="finding-stat">Fast-WAM Base: 91.8% vs. 83.8% · FoveaWAM (+4.3 pp native, −0.2 pp paused)</div>
+            <span class="finding-idx">Policy training</span>
+            <h3>Learning from future video</h3>
+            <p>On RoboTwin, video supervision raised Fast-WAM Base’s mean success from 83.8% to 91.8%. The deployed policy generated no video.</p>
+            <div class="finding-stat"><a href="explorer.html?record=R077#explorer">Fast-WAM training comparison →</a></div>
           </article>
 
           <article class="finding-col">
-            <span class="finding-idx">02 · Selection &amp; Evaluation Reversals</span>
-            <h3>Higher offline fit or evaluator correlation can reverse downstream</h3>
-            <p>Test-time selection gains require mixed-outcome candidate headroom first and closed-loop alignment second. Likewise, a simulator correlating better with existing policies can train weaker new learners.</p>
-            <div class="finding-stat">GeoBoN: 77.4% → 82.5% reversal · DexTouch-WM: r = 0.844 vs. lower X-VLA</div>
+            <span class="finding-idx">Action selection</span>
+            <h3>When rankings reverse</h3>
+            <p>With eight X-WAM candidates on RoboCasa, consensus scoring led offline. Geometric reprojection achieved higher closed-loop success (82.5% vs. 77.4%).</p>
+            <div class="finding-stat"><a href="explorer.html?record=R085#explorer">GeoBoN scoring comparison →</a></div>
           </article>
 
           <article class="finding-col">
-            <span class="finding-idx">03 · Windows &amp; Benchmark Forensics</span>
-            <h3>Runtime fixes and aggregate averages hide task-level failures</h3>
-            <p>For suffix-editable controllers, revisions must beat commitment without lowering net completion. Meanwhile, frozen RoboTwin and RoboDojo snapshots expose severe randomization drops and zero-completion progress credit.</p>
-            <div class="finding-stat">RoboTwin: 32/33 mean drop · RoboDojo: 858/3,536 zero-SR progress</div>
+            <span class="finding-idx">Task completion</span>
+            <h3>Progress without completion</h3>
+            <p>In RoboDojo, 858 of 3,536 observed configuration–task–condition cells (24.3%) earned progress credit despite zero completions.</p>
+            <div class="finding-stat"><a href="explorer.html#benchmarks">RoboDojo benchmark results →</a></div>
           </article>
         </div>
 
@@ -108,8 +84,7 @@
         <div class="fig-switcher" id="fig-switcher">
           <div class="fig-switcher-head">
             <div>
-              <strong>Manuscript Figures (1–7)</strong>
-              <span class="fig-switcher-hint">Switch panels or open high-resolution view</span>
+              <strong>Survey figures</strong>
             </div>
             <div class="fig-tabs" role="tablist" aria-label="Manuscript figures">
               <button type="button" class="fig-tab active" data-fig-tab="1"
@@ -132,7 +107,7 @@
                 data-fig-webp="assets/figure-03.webp"
                 data-fig-pdf="assets/figure-03.pdf"
                 data-fig-w="3638" data-fig-h="1906"
-                data-fig-cap="Figure 3 (§2). Data sources, predictive representations, and downstream uses of world models, with generalization and adaptation settings below.">Fig. 3 · Data &amp; Use</button>
+                data-fig-cap="Figure 3 (§2). Data sources, predictive representations, and downstream uses of world models. Generalization and adaptation settings are shown below.">Fig. 3 · Data &amp; Use</button>
               <button type="button" class="fig-tab" data-fig-tab="4"
                 data-fig-num="4"
                 data-fig-src="assets/figure-04.png"
@@ -180,119 +155,17 @@
             </div>
           </div>
         </div>
-
-        <p class="framework-note">
-          <strong>Analytical axes (§1):</strong>
-          <code>Target y</code> (video, latent, geometry, contact) ×
-          <code>Action Query</code> (p<sub>θ</sub>(y<sub>t+1:t+H</sub>|h<sub>t</sub>,a<sub>t:t+H−1</sub>), goal-conditioned, joint) ×
-          <code>Consumer</code> (training, selection, generation, evaluation, runtime) — verified across <strong>L1</strong> Perceptual → <strong>L2</strong> Physical state → <strong>L3</strong> Action realization → <strong>L4</strong> Interaction → <strong>L5</strong> Policy utility → <strong>L6</strong> Reliability.
-        </p>
       </div>
     </section>
 
     <!-- ==================== 02 EVIDENCE & BENCHMARK SNAPSHOT ==================== -->
     <section class="band band-surface" id="evidence">
       <div class="wrap">
-        <div class="sec-head">
-          <p class="sec-num">02 · Evidence &amp; Benchmark Snapshot</p>
-          <h2>Where published controls concentrate—and where leaderboard scores break</h2>
-          <p>Toggle the sensitivity check on Table 9 or open the interactive explorer to filter all 105 extracted comparisons and 99 benchmark configurations.</p>
-        </div>
-
-        <div class="coverage-panel" data-cov-mode-root="home">
-          <div class="coverage-top">
-            <div>
-              <h3>Table 9 — Evidence Coverage Across Predictive Uses</h3>
-              <span style="font-size:0.84rem; color:var(--ink-mute);">Click any row to inspect matching studies in the Explorer.</span>
-            </div>
-            <div class="seg-toggle" role="group" aria-label="Sensitivity check toggle">
-              <button type="button" class="seg-btn active" data-cov-mode="full">Full component set (36)</button>
-              <button type="button" class="seg-btn" data-cov-mode="strict">Sensitivity check (−5 bundled → 33)</button>
-            </div>
-          </div>
-
-          <div class="cov-legend">
-            <span><span class="cov-dot" style="background:rgba(20,24,31,0.12);"></span>Core papers (82)</span>
-            <span><span class="cov-dot" style="background:rgba(29,78,216,0.28);"></span>Execution outcome (63)</span>
-            <span><span class="cov-dot" style="background:var(--cobalt);"></span>Component test (36 → 33)</span>
-          </div>
-
-          <div class="cov-rows" id="cov-rows">
-            <div style="padding:18px; color:var(--ink-mute);">Loading Table 9 summary…</div>
-          </div>
-
-          <div class="cov-footnote">
-            <span id="cov-total-note">Loading totals…</span>
-            <span class="mono">Source: analysis/summary.csv &amp; Table 9</span>
-          </div>
-        </div>
-
-        <div class="mini-bench-grid">
-          <article class="mini-bench-card">
-            <div class="mini-bench-head">
-              <div>
-                <span class="ed-card-kicker">RoboTwin 2.0 · 33 Configs · 1,650 Task Pairs</span>
-                <h3>Scene randomization drops mean success in 32 / 33 configs</h3>
-              </div>
-              <a class="mono" href="explorer.html#benchmarks">All 33 configs →</a>
-            </div>
-            <p><strong>27 / 28</strong> co-trained entries fall at the mean; <strong>11 / 28</strong> decline on <em>all 50 tasks</em> (incl. Fast-WAM, AHA-WAM, 4D-WAM). Even <strong>GigaBrain-0.7</strong> (+1.12 pp sole positive mean) declines on 18 tasks.</p>
-            <div class="mini-bars">
-              <div class="mini-bar-row">
-                <span class="mono">GigaBrain-0.7 (+1.1 pp)</span>
-                <div class="rt-stack" title="18 decline / 6 tie / 26 improve">
-                  <div class="rt-seg-dec" style="width:36%"></div>
-                  <div class="rt-seg-tie" style="width:12%"></div>
-                  <div class="rt-seg-inc" style="width:52%"></div>
-                </div>
-                <span class="mono tnum">18↓ · 6= · 26↑</span>
-              </div>
-              <div class="mini-bar-row">
-                <span class="mono">Fast-WAM (−75.8 pp)</span>
-                <div class="rt-stack" title="50 decline / 0 tie / 0 improve">
-                  <div class="rt-seg-dec" style="width:100%"></div>
-                </div>
-                <span class="mono tnum">50↓ · 0= · 0↑</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="mini-bench-card">
-            <div class="mini-bench-head">
-              <div>
-                <span class="ed-card-kicker">RoboDojo · 66 Configs · 3,536 Visible Cells</span>
-                <h3>24.3% of cells credit progress despite zero completion</h3>
-              </div>
-              <a class="mono" href="explorer.html#benchmarks">All 66 configs →</a>
-            </div>
-            <p><strong>858 / 3,536</strong> observed cells show positive Score with 0% SR (every config affected; median <strong>13</strong>, range <strong>3–26</strong>). On <code>organize_table</code>, VPP2 scores <strong>63.17</strong> at <strong>7.33%</strong> SR; comparing WALL-OSS-1.0-lite and VPP2 (Table 8A, 9 of 66 configs), both match on Memory while diverging on Open and Precision.</p>
-            <div class="mini-bars">
-              <div class="mini-bar-row">
-                <span class="mono">Memory SR</span>
-                <div class="mini-dual">
-                  <div class="cap-fill-vpp" style="width:55.6%" title="VPP2 55.56%"></div>
-                  <div class="cap-fill-wall" style="width:56.0%" title="WALL-OSS 56.00%"></div>
-                </div>
-                <span class="mono tnum">55.6% / 56.0%</span>
-              </div>
-              <div class="mini-bar-row">
-                <span class="mono">Overall / Open</span>
-                <div class="mini-dual">
-                  <div class="cap-fill-vpp" style="width:32.3%" title="VPP2 Avg 32.26% (Open 4.08%)"></div>
-                  <div class="cap-fill-wall" style="width:35.0%" title="WALL-OSS Avg 34.97% (Open 19.58%)"></div>
-                </div>
-                <span class="mono tnum">Open: 4.1% vs 19.6%</span>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="cta-strip">
-          <div>
-            <strong>Need to inspect individual papers, shared arms, confounders, or task tables?</strong>
-            <span>Search all 105 source-linked comparisons and 99 benchmark profiles without cluttering the overview.</span>
-          </div>
-          <a class="btn btn-primary" href="explorer.html">Launch Evidence &amp; Benchmark Explorer →</a>
+        <h2>What did the studies test?</h2>
+        <p class="evidence-summary">Of 82 studies, 63 reported task outcomes and 36 tested a predictive component. Component tests were more common in policy training (17 of 29 studies) than in action generation (4 of 21).</p>
+        <div class="evidence-links">
+          <a href="explorer.html">Explore studies by use →</a>
+          <a href="explorer.html#benchmarks">Compare RoboTwin and RoboDojo →</a>
         </div>
       </div>
     </section>
@@ -301,88 +174,34 @@
     <section class="band" id="tests">
       <div class="wrap">
         <div class="sec-head">
-          <p class="sec-num">03 · Proposed Follow-Up Protocols (Table 10)</p>
-          <h2>Four controlled protocols to resolve the open execution-loop splits</h2>
+          <h2>Open questions</h2>
         </div>
 
-        <div class="test-card-grid">
-          <article class="test-card">
-            <span class="badge badge-comp">Test 01 · Planning (L5)</span>
-            <h3>Candidate scoring</h3>
-            <dl class="test-dl">
-              <dt>Arms &amp; controls</dt>
-              <dd>At matched physical resets, hold candidate pool, continuation policy, and budget K fixed; compare (A) uniform selection, (B) visual consistency, and (C) predicted completion on shared forecasts and task context (report K=1 separately as a lower-budget reference). Randomize execution order, log all candidate scores, and estimate rejected candidates' outcomes in separate matched-reset trials or simulator replays (reported separately).</dd>
-              <dt>Metrics &amp; decisive criterion</dt>
-              <dd>Compare observed all-starts terminal completion against equal-budget A at acceptable latency; report mixed-outcome fraction and compare forecasts with measured outcomes to distinguish forecast and valuation errors.</dd>
-            </dl>
-          </article>
+        <div class="questions">
+          <details><summary>Which scoring rules select better actions?</summary><p>Hold candidate pool, continuation policy, and budget K fixed; compare uniform selection, visual consistency, and predicted completion on terminal completion over all starts.</p></details>
 
-          <article class="test-card">
-            <span class="badge badge-comp">Test 02 · Contact Planning (L2, L4, L5)</span>
-            <h3>Predictive inputs and contact cost</h3>
-            <dl class="test-dl">
-              <dt>Arms &amp; controls</dt>
-              <dd>Train (A) visual dynamics and (B) vision–tactile dynamics with matched data and training budgets under one frozen visual encoder, visual goal cost, search budget, and replanning rule; in (C), reuse B's predictor and add a prespecified cost on predicted contact.</dd>
-              <dt>Metrics &amp; decisive criterion</dt>
-              <dd>Multi-step rollout error (L2), observed object/contact responses (L4), closed-loop completion (L5), and latency; compare B−A for predictive inputs at fixed cost, and C−B for the contact cost at fixed predictor, by task.</dd>
-            </dl>
-          </article>
+          <details><summary>When does tactile prediction improve planning?</summary><p>Compare visual vs. vision–tactile dynamics under matched data and frozen visual encoder, then add a predicted-contact cost; measure L2 rollout, L4 contact response, and L5 completion.</p></details>
 
-          <article class="test-card">
-            <span class="badge badge-comp">Test 03 · Action Generation (L5)</span>
-            <h3>Supervision and future-feature readout</h3>
-            <dl class="test-dl">
-              <dt>Arms &amp; controls</dt>
-              <dd>Train (A) without and (B) with future supervision under matched architecture (including heads), data, action loss, updates, and mode schedule (off, own features, null tokens); only B adds the future-target loss, while A's future head uses action-loss gradients alone (record B's added compute). Both deploy with readout off. On B's checkpoint, compare (C) reading future features against (D) computing them and replacing each with a fixed null token seen in training, keeping reasoning-token readout, token count, dimensions, positions, and readout mask identical across B/C/D.</dd>
-              <dt>Metrics &amp; decisive criterion</dt>
-              <dd>Report completion, decision latency, and throughput. B−A tests supervision at fixed updates; C must beat both B and D by the prespecified margin at acceptable latency, while a precise C−B gain below that margin favors readout off.</dd>
-            </dl>
-          </article>
+          <details><summary>When should a policy use predicted futures at inference?</summary><p>Compare training without vs. with future supervision (readout off), then compare reading future features against fixed null tokens on the same checkpoint at matched latency.</p></details>
 
-          <article class="test-card">
-            <span class="badge badge-comp">Test 04 · Runtime Control (L5, L6)</span>
-            <h3>Deadline-bound runtime correction</h3>
-            <dl class="test-dl">
-              <dt>Arms &amp; controls</dt>
-              <dd>Match observation history, base chunk, action index, and committed prefix up to intervention; hold compute budget, editable window, and deadline fixed in continuous closed loop; compare (A) unassisted execution, (B) reactive no-cache correction, and (C) cached predictive suffix correction.</dd>
-              <dt>Metrics &amp; decisive criterion</dt>
-              <dd>All-attempt completion (including nominal runs and late updates), p50/p95 end-to-end latency, and deadline misses; C−B measures cache gain and C−A overall intervention, counting losses from weak revisions, false alarms, and late delivery.</dd>
-            </dl>
-          </article>
+          <details><summary>Can corrections arrive before action execution?</summary><p>Match history, editable window, and deadline in closed loop; compare unassisted execution, reactive correction, and cached predictive suffix correction on all-attempt completion and deadline misses.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 04 CITATION & ARTIFACTS ==================== -->
+    <!-- ==================== 04 RESOURCES ==================== -->
     <section class="band band-surface" id="cite">
       <div class="wrap">
         <div class="sec-head">
-          <p class="sec-num">04 · Citation &amp; Reproducible Artifacts</p>
-          <h2>Cite the manuscript or inspect the companion archive</h2>
-        </div>
-
-        <div class="bib-card">
-          <div class="bib-head">
-            <span>BibTeX (Survey Manuscript)</span>
-            <div style="display:flex; align-items:center; gap:12px;">
-              <span id="copy-status" class="mono" style="font-size:0.78rem; color:var(--teal);" aria-live="polite"></span>
-              <button type="button" class="nav-pill" data-copy="#bibtex-entry" style="cursor:pointer;">Copy BibTeX</button>
-            </div>
-          </div>
-          <pre class="bib-pre" id="bibtex-entry">@misc{worldmodelsphysical2026,
-  title  = {World Models for Physical AI: Interfaces, Downstream Uses, and Experimental Evidence},
-  author = {{Author details pending}},
-  year   = {2026},
-  url    = {https://dracoxa.github.io/World-Models-for-Physical-Survey/},
-  note   = {Survey manuscript}
-}</pre>
+          <h2>Resources</h2>
         </div>
 
         <div class="inline-artifacts">
-          <a href="assets/survey.pdf" target="_blank" rel="noopener">Survey PDF (33 pp) ↗</a>
-          <a href="assets/survey-review.pdf" target="_blank" rel="noopener">Line-numbered PDF (31 pp) ↗</a>
+          <a href="assets/survey.pdf" target="_blank" rel="noopener">Paper PDF ↗</a>
+          <a href="assets/survey-review.pdf" target="_blank" rel="noopener">Review PDF ↗</a>
           <a href="assets/Evidence-companion.zip">Evidence Companion (.zip)</a>
-          <a href="explorer.html">Interactive 105-Comparison &amp; Benchmark Explorer →</a>
+          <a href="explorer.html">Evidence Explorer →</a>
+          <a href="https://github.com/Dracoxa/World-Models-for-Physical-Survey" target="_blank" rel="noopener">GitHub &amp; paper list ↗</a>
         </div>
       </div>
     </section>
@@ -390,8 +209,8 @@
 
   <footer>
     <div class="wrap foot-in">
-      <div><strong>World Models for Physical AI</strong> · Survey manuscript · Evidence roster: 29 Nov 2026 (82 studies / 105 comparisons) · Benchmarks: 10 Nov 2026</div>
-      <div class="mono" style="font-size:0.78rem;">Validated via <code>python3 docs/check_site.py</code></div>
+      <div><strong>World Models for Physical AI</strong> · A Survey from Prediction to Decision Utility</div>
+      <div><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
 
