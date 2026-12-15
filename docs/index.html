@@ -44,15 +44,7 @@
             <a class="btn" href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#contents">Paper list ↗</a>
           </div>
         </div>
-        <video class="forecast" muted loop playsinline poster="assets/arm-poster.jpg" aria-label="Robot arm moving a blue cube" src="assets/arm-loop.mp4"></video>
-        <button id="motion" style="position:absolute;right:5%;bottom:8%;z-index:2;border:0;border-radius:50%;width:34px;height:34px;background:#ffffffcc;color:#183960;cursor:pointer" aria-label="Play animation">▶</button>
-        <script>
-        const movie=document.querySelector('video.forecast'), toggle=document.querySelector('#motion');
-        toggle.onclick=()=>movie.paused?movie.play():movie.pause();
-        movie.onplay=()=>{toggle.textContent='Ⅱ';toggle.setAttribute('aria-label','Pause animation')};
-        movie.onpause=()=>{toggle.textContent='▶';toggle.setAttribute('aria-label','Play animation')};
-        if(!matchMedia('(prefers-reduced-motion: reduce)').matches)movie.play().catch(()=>{});
-        </script>
+        <img class="forecast" src="assets/forecast.png" alt="Illustration of a robot gripper and a cube’s predicted path" fetchpriority="high">
       </div>
     </section>
 
