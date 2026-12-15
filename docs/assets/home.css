@@ -13,7 +13,7 @@
 .counts b{font:500 32px var(--font-serif);color:#132238;margin-right:7px;vertical-align:middle}
 section.band{padding:44px 0}
 .sec-head{margin-bottom:22px}
-.finding-col{border-top:1px solid #b9c9db}
+.finding-col{border:0;padding-top:0}
 .finding-idx{color:#2056a6}
 .finding-stat{font:500 14px var(--font-sans);border:0}
 .questions details{border-top:1px solid var(--hairline-strong);padding:17px 0}
@@ -45,3 +45,38 @@ section.band{padding:44px 0}
 #evidence .evidence-summary { max-width: 75ch; margin: 1rem 0; line-height: 1.65; }
 #evidence .evidence-links { display: flex; flex-wrap: wrap; gap: .6rem 2rem; color: #174cc1; font-weight: 600; }
 #evidence .evidence-links a:hover { text-decoration: underline; }
+
+.hero { position: relative; border-bottom: 0; }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(10%, 52px);
+  background: linear-gradient(transparent, var(--bg-paper));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .finding-col.enter { animation: finding-in .5s ease-out backwards; }
+  .finding-col:nth-child(2) { animation-delay: 90ms; }
+  .finding-col:nth-child(3) { animation-delay: 180ms; }
+  .finding-stat a { display: inline-block; transition: transform .2s ease; }
+  .finding-stat a:is(:hover, :focus-visible) { transform: translateX(4px); }
+}
+@keyframes finding-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  background: radial-gradient(ellipse 36% 64% at 71% 48%, #bdcfe6 0%, #d2e1f2 53%, #edf4fc 100%);
+}
+video.forecast {
+  height:auto; aspect-ratio:16/9; object-fit:contain; max-height:none; mix-blend-mode:normal;
+  mask-image:linear-gradient(90deg, transparent, #0002 7%, #0009 18%, black 29% 84%, #000b 90%, #0002 97%, transparent),
+    linear-gradient(transparent, #0006 2%, black 5% 85%, #0009 91%, #0002 97%, transparent),
+    radial-gradient(ellipse 52% 67% at 57% 59%, black 72%, #000b 81%, #0002 95%, transparent);
+  mask-composite:intersect, intersect;
+}
+@media(max-width:740px){
+  .hero {background:radial-gradient(ellipse 60% 28% at 50% 80%, #bdcfe6, #edf4fc)}
+}
