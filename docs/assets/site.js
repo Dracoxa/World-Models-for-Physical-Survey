@@ -271,7 +271,9 @@
                 <div class="cov-bar-comp" style="width:${compPct}%"></div>
               </div>
               <div class="cov-nums">
-                <b>${row.core_papers}</b> core · <b>${row.execution_papers}</b> exec · <b>${compCount}</b> comp${diffBadge}
+                <span><b>${row.core_papers}</b> core</span>
+                <span><b>${row.execution_papers}</b> exec</span>
+                <span><b>${compCount}</b> comp${diffBadge}</span>
               </div>
             </div>
           `;
@@ -372,7 +374,7 @@
                 <button type="button" class="comp-summary" data-comp-id="${c.id}" aria-expanded="${isOpen}">
                   <div class="comp-paper-col">
                     <strong>${esc(c.authors || c.key)} (${esc(c.year || '—')})</strong>
-                    <span>${c.alias ? `${esc(c.alias)} · ` : ''}${esc(c.key)} · ${esc(c.record_id || `#${c.id}`)}</span>
+                    <span>${esc(c.record_id || `#${c.id}`)} · ${esc(c.alias || c.key)}</span>
                   </div>
                   <div><span class="badge badge-use">${esc(c.use_label)}</span></div>
                   <div class="comp-contrast-col">

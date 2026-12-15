@@ -74,14 +74,13 @@
 
           <div class="cov-footnote">
             <span id="cov-total-note">Loading totals…</span>
-            <span class="mono">Source: analysis/summary.csv, coding_decisions.csv &amp; shared_arms.csv</span>
           </div>
         </div>
 
         <div class="explorer-box" id="explorer">
           <div class="explorer-controls">
             <div class="explorer-row-1">
-              <input type="search" id="exp-search" class="search-input" placeholder="Search by study, system alias (e.g. GeoBoN, Fast-WAM, Aegis-VLA, FoveaWAM), or R-id…" aria-label="Search 105 comparisons">
+              <input type="search" id="exp-search" class="search-input" placeholder="Search study, alias (Fast-WAM, GeoBoN), or R001…" aria-label="Search 105 comparisons">
               <select id="exp-direction" class="select-control" aria-label="Filter by outcome direction">
                 <option value="all">All directions (105)</option>
                 <option value="improves">Improves</option>
@@ -90,18 +89,18 @@
                 <option value="worsens">Worsens</option>
                 <option value="unclear">Unclear</option>
               </select>
-              <label class="check-pill"><input type="checkbox" id="exp-exec-only"> Execution outcomes (63 papers)</label>
-              <label class="check-pill"><input type="checkbox" id="exp-comp-only"> Component tests only (36)</label>
-              <label class="check-pill"><input type="checkbox" id="exp-strict-only"> Strict 33-paper set</label>
+              <label class="check-pill"><input type="checkbox" id="exp-exec-only"> Execution (63)</label>
+              <label class="check-pill"><input type="checkbox" id="exp-comp-only"> Component (36)</label>
+              <label class="check-pill"><input type="checkbox" id="exp-strict-only"> Strict (33)</label>
             </div>
 
             <div class="use-tabs" id="use-tabs" role="tablist" aria-label="Filter by predictive use">
-              <button type="button" class="use-tab active" data-use="all">All uses (105)</button>
-              <button type="button" class="use-tab" data-use="train">Policy training (30)</button>
-              <button type="button" class="use-tab" data-use="generate">Action generation (25)</button>
-              <button type="button" class="use-tab" data-use="plan">Planning &amp; selection (20)</button>
+              <button type="button" class="use-tab active" data-use="all">All (105)</button>
+              <button type="button" class="use-tab" data-use="train">Training (30)</button>
+              <button type="button" class="use-tab" data-use="generate">Action gen. (25)</button>
+              <button type="button" class="use-tab" data-use="plan">Planning (20)</button>
               <button type="button" class="use-tab" data-use="representation">Representation (11)</button>
-              <button type="button" class="use-tab" data-use="execute">Execution &amp; intervention (11)</button>
+              <button type="button" class="use-tab" data-use="execute">Runtime (11)</button>
               <button type="button" class="use-tab" data-use="assess">Assessment (8)</button>
             </div>
           </div>
@@ -109,6 +108,14 @@
           <div class="explorer-meta">
             <span id="exp-count">Loading comparisons…</span>
             <button type="button" id="exp-reset" style="border:none;background:none;color:var(--cobalt);cursor:pointer;font-size:0.82rem;font-weight:550;">Reset filters</button>
+          </div>
+
+          <div class="comp-head" aria-hidden="true">
+            <span>Study</span>
+            <span>Use</span>
+            <span>Comparison</span>
+            <span>Outcome &amp; status</span>
+            <span></span>
           </div>
 
           <div class="comp-list" id="comp-list">
