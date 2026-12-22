@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/home.css">
+  <link rel="preload" as="image" href="assets/forecast.webp" type="image/webp" fetchpriority="high">
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>
@@ -44,7 +45,10 @@
             <a class="btn" href="https://github.com/Dracoxa/World-Models-for-Physical-Survey#contents">Paper list ↗</a>
           </div>
         </div>
-        <img class="forecast" src="assets/forecast.png" alt="Illustration of a robot gripper and a cube’s predicted path" fetchpriority="high">
+        <picture style="display:contents">
+          <source srcset="assets/forecast.webp" type="image/webp">
+          <img class="forecast" src="assets/forecast.jpg" width="1400" height="933" decoding="async" alt="Illustration of a Franka Panda robotic arm and a cube’s predicted path" fetchpriority="high">
+        </picture>
       </div>
     </section>
 
@@ -104,7 +108,7 @@
                 data-fig-webp="assets/figure-03.webp"
                 data-fig-pdf="assets/figure-03.pdf"
                 data-fig-w="3638" data-fig-h="1906"
-                data-fig-cap="Figure 3 (§2). Data sources, predictive representations, and downstream uses of world models. Generalization and adaptation settings are shown below.">Fig. 3 · Data &amp; Use</button>
+                data-fig-cap="Figure 3 (§2). Data sources, predictive representations, and downstream uses of world models.">Fig. 3 · Data &amp; Use</button>
               <button type="button" class="fig-tab" data-fig-tab="4"
                 data-fig-num="4"
                 data-fig-src="assets/figure-04.png"
