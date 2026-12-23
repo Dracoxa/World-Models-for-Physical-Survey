@@ -7,8 +7,13 @@
 .hero h1 em{display:block;font-size:.49em;letter-spacing:-.02em;line-height:1.14;margin:16px 0;color:#2056a6;text-wrap:balance}
 .intro p{font-size:17px;line-height:1.52;max-width:440px;color:#364c63;margin:20px 0 26px}
 .forecast{position:absolute;width:65%;max-width:none;left:44%;height:100%;object-fit:cover;object-position:center;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 85%,transparent)}
-.hero-cta .btn{padding:10px 15px;border-radius:7px;font-size:14px;box-shadow:none}
-.hero-cta .btn.btn-primary{background:#174db8;border-color:#174db8}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-cta .btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:550;letter-spacing:-.01em;background:rgba(255,255,255,.78);border:1px solid rgba(19,34,56,.14);color:#132238;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 2px rgba(16,31,53,.05);transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+.hero-cta .btn:hover{transform:translateY(-1px);background:#fff;border-color:rgba(23,77,184,.32);box-shadow:0 4px 12px rgba(16,31,53,.08)}
+.hero-cta .btn svg{flex:0 0 auto;opacity:.88}
+.hero-cta .btn.btn-primary{background:#174db8;border-color:#174db8;color:#fff;box-shadow:0 2px 8px rgba(23,77,184,.24)}
+.hero-cta .btn.btn-primary:hover{background:#123f99;border-color:#123f99;box-shadow:0 6px 16px rgba(23,77,184,.30)}
+.hero-cta .btn.btn-primary svg{opacity:.95}
 .counts{display:flex;justify-content:space-between;padding-block:23px;color:#45556a;border-bottom:1px solid var(--hairline)}
 .counts b{font:500 32px var(--font-serif);color:#132238;margin-right:7px;vertical-align:middle}
 section.band{padding:44px 0}
@@ -32,8 +37,8 @@ section.band{padding:44px 0}
  .intro p{margin:16px auto;font-size:16px}
  .hero h1{font-size:clamp(38px,10vw,48px)}
  .hero h1 em{font-size:24px}
- .hero-cta{justify-content:center;gap:6px}
- .hero-cta .btn{font-size:12px;padding:9px}
+ .hero-cta{justify-content:center;gap:8px}
+ .hero-cta .btn{height:34px;font-size:12.5px;padding:0 13px;gap:6px}
  .forecast{display:block;position:static;width:100%;max-height:300px;object-fit:contain;margin:0 auto;mask-image:linear-gradient(transparent,#000 15%);mix-blend-mode:normal}
  .counts{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px}
  .counts b{font-size:25px}
